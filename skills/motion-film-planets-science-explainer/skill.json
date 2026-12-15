@@ -1,0 +1,203 @@
+{
+  "slug": "motion-film-planets-science-explainer",
+  "category": "create",
+  "kind": "video",
+  "tier": "free",
+  "name_en": "Planets Science Explainer",
+  "name_zh": "星球科普小课堂",
+  "summary_en": "A 17-second kids' science explainer. A little astronaut measures the giant Sun against tiny Earth, the eight planets line up to true scale with labels that draw in, a fact counter rolls up, and the end card teases the next question.",
+  "summary_zh": "一条 17 秒的少儿科普短片，小宇航员拿着卷尺对比巨大的太阳和小小的地球，接着按真实比例排开八大行星并画出标签，再用数字滚动揭晓趣味事实，最后预告下一期问题。",
+  "tagline": {
+    "zh": "做一条给孩子看的科学问答短片",
+    "en": "Make a kids' science explainer that answers one big question"
+  },
+  "you_get": {
+    "zh": [
+      "带光影的行星插画：土星环、木星大红斑、地球云层、太阳日冕和米粒组织",
+      "可爱的小宇航员角色和按比例的行星排队图",
+      "数字滚动事实、三张趣味事实卡和下期预告结尾"
+    ],
+    "en": [
+      "Shaded planets with Saturn's rings, Jupiter's red spot, Earth's clouds and a granulated Sun with corona",
+      "A cute astronaut mascot and a true-to-scale planet lineup",
+      "A rolling fact counter, three fact cards and a next-episode end card"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "少儿科普频道",
+      "课堂导入视频",
+      "科技馆和教育 App 宣传"
+    ],
+    "en": [
+      "Kids' science channels",
+      "Classroom lesson openers",
+      "Science centres and learning apps"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "严肃的学术报告",
+      "需要真实天文照片的内容"
+    ],
+    "en": [
+      "Serious academic talks",
+      "Content that needs real telescope imagery"
+    ]
+  },
+  "style_tags": [
+    "Kids",
+    "Space",
+    "Illustrated",
+    "Playful"
+  ],
+  "roles": [
+    {
+      "zh": "科普博主",
+      "en": "Science creator"
+    },
+    {
+      "zh": "小学老师",
+      "en": "Primary teacher"
+    },
+    {
+      "zh": "教育产品经理",
+      "en": "EdTech product manager"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "做一期\"木星有多大？\"的科普短片，事实换成木星的",
+      "en": "Make an episode called How big is Jupiter? with Jupiter facts"
+    },
+    {
+      "zh": "把频道名改成\"星星小问号\"，下期问题是\"为什么天是蓝的\"",
+      "en": "Rename the channel Starry Questions and tease: Why is the sky blue?"
+    },
+    {
+      "zh": "给三年级科学课做个太阳系开场视频",
+      "en": "Make a solar system opener for a third-grade science class"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 17,
+    "type": "film"
+  },
+  "variables": [
+    {
+      "id": "channel",
+      "type": "string",
+      "label": "Channel name"
+    },
+    {
+      "id": "episode",
+      "type": "string",
+      "label": "Episode tag"
+    },
+    {
+      "id": "topic",
+      "type": "string",
+      "label": "Topic line"
+    },
+    {
+      "id": "question1",
+      "type": "string",
+      "label": "Question line 1"
+    },
+    {
+      "id": "question2",
+      "type": "string",
+      "label": "Question line 2 (accent)"
+    },
+    {
+      "id": "hereLabel",
+      "type": "string",
+      "label": "Earth label"
+    },
+    {
+      "id": "lineupHead",
+      "type": "string",
+      "label": "Lineup headline (| marks accent)"
+    },
+    {
+      "id": "lineupSub",
+      "type": "string",
+      "label": "Lineup subline"
+    },
+    {
+      "id": "planets",
+      "type": "string",
+      "label": "Planet labels (name|diameter)"
+    },
+    {
+      "id": "counterKicker",
+      "type": "string",
+      "label": "Counter kicker"
+    },
+    {
+      "id": "counter",
+      "type": "number",
+      "label": "Counter value"
+    },
+    {
+      "id": "counterLabel",
+      "type": "string",
+      "label": "Counter label"
+    },
+    {
+      "id": "bars",
+      "type": "string",
+      "label": "Width bars (label|value|relative)"
+    },
+    {
+      "id": "factsHead",
+      "type": "string",
+      "label": "Facts headline (| marks accent)"
+    },
+    {
+      "id": "facts",
+      "type": "string",
+      "label": "Facts (value|label)"
+    },
+    {
+      "id": "nextLabel",
+      "type": "string",
+      "label": "Next label"
+    },
+    {
+      "id": "nextQuestion",
+      "type": "string",
+      "label": "Next question"
+    },
+    {
+      "id": "cta",
+      "type": "string",
+      "label": "Call to action"
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "Accent (sun yellow)"
+    },
+    {
+      "id": "accent2",
+      "type": "color",
+      "label": "Accent 2"
+    }
+  ],
+  "tier_if_approved": "free"
+}

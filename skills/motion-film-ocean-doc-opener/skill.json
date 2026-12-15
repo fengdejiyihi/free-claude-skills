@@ -1,0 +1,183 @@
+{
+  "slug": "motion-film-ocean-doc-opener",
+  "category": "create",
+  "kind": "video",
+  "tier": "free",
+  "name_en": "Ocean Documentary Series Opener",
+  "name_zh": "海洋纪录片片头",
+  "summary_en": "A 17-second nature documentary opener. The camera sinks from sunlit shafts at the surface past kelp and coral while a humpback whale glides behind an elegant serif title. Then an episode card with a depth counter, narration lines and a premiere end title.",
+  "summary_zh": "一段 17 秒的自然纪录片片头，镜头从海面光柱中缓缓下潜，穿过海藻林和珊瑚礁，一头座头鲸从衬线大标题后游过。之后是集数卡、深度计数、旁白字幕和首播信息结尾。",
+  "tagline": {
+    "zh": "做一段电影感的纪录片系列片头",
+    "en": "Make a cinematic opener for a documentary series"
+  },
+  "you_get": {
+    "zh": [
+      "多层次手绘海底场景：光柱、浮游微粒、海藻、座头鲸、三层珊瑚礁",
+      "优雅衬线系列标题、集数卡和深度计数器",
+      "三句旁白字幕、旁白署名和首播结尾卡"
+    ],
+    "en": [
+      "A layered illustrated underwater world with light shafts, marine snow, kelp, a humpback whale and three depths of coral reef",
+      "An elegant serif series title, episode card and animated depth gauge",
+      "Three narration lines, a narrator credit and a premiere end title"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "自然、科普或旅行纪录片系列",
+      "播客或视频栏目的片头",
+      "环保组织和海洋馆宣传"
+    ],
+    "en": [
+      "Nature, science or travel documentary series",
+      "Openers for video shows and podcasts",
+      "Ocean charities and aquarium campaigns"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "需要真实拍摄素材的预告片",
+      "节奏很快的促销广告"
+    ],
+    "en": [
+      "Trailers that need real footage",
+      "Fast-cut sales promos"
+    ]
+  },
+  "style_tags": [
+    "Cinematic",
+    "Underwater",
+    "Serif Titles",
+    "Illustrated"
+  ],
+  "roles": [
+    {
+      "zh": "纪录片导演",
+      "en": "Documentary director"
+    },
+    {
+      "zh": "视频栏目制作人",
+      "en": "Video series producer"
+    },
+    {
+      "zh": "公益机构传播",
+      "en": "Nonprofit communications"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "给我的珊瑚礁纪录片第二集做个片头，标题叫\"珊瑚之城\"",
+      "en": "Make an opener for episode 2 of my coral reef series called City of Coral"
+    },
+    {
+      "zh": "做一个海洋保护公益片的开场，旁白写三句",
+      "en": "Make an opening for an ocean conservation film with three narration lines"
+    },
+    {
+      "zh": "把片头的金色换成银白色，首播时间改成周六晚 8 点",
+      "en": "Change the gold to silver and set the premiere to Saturday 8 PM"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 17,
+    "type": "film"
+  },
+  "variables": [
+    {
+      "id": "presenter",
+      "type": "string",
+      "label": "Presenter line"
+    },
+    {
+      "id": "narration1",
+      "type": "string",
+      "label": "Narration line 1"
+    },
+    {
+      "id": "seriesTitle1",
+      "type": "string",
+      "label": "Series title line 1"
+    },
+    {
+      "id": "seriesTitle2",
+      "type": "string",
+      "label": "Series title line 2 (accent)"
+    },
+    {
+      "id": "seriesLine",
+      "type": "string",
+      "label": "Series subline"
+    },
+    {
+      "id": "episodeNumber",
+      "type": "string",
+      "label": "Episode number"
+    },
+    {
+      "id": "episodeTitle",
+      "type": "string",
+      "label": "Episode title (use | for the accent word)"
+    },
+    {
+      "id": "narration2",
+      "type": "string",
+      "label": "Narration line 2"
+    },
+    {
+      "id": "depth",
+      "type": "number",
+      "label": "Depth figure"
+    },
+    {
+      "id": "depthLabel",
+      "type": "string",
+      "label": "Depth label"
+    },
+    {
+      "id": "narration3",
+      "type": "string",
+      "label": "Narration line 3"
+    },
+    {
+      "id": "narrator",
+      "type": "string",
+      "label": "Narrator credit"
+    },
+    {
+      "id": "premiere",
+      "type": "string",
+      "label": "Premiere line"
+    },
+    {
+      "id": "studio",
+      "type": "string",
+      "label": "Studio / channel"
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "Accent (gold)"
+    },
+    {
+      "id": "deepColor",
+      "type": "color",
+      "label": "Deep water colour"
+    }
+  ],
+  "tier_if_approved": "pro"
+}

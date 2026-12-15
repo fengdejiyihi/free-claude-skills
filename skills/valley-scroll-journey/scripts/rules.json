@@ -1,0 +1,41 @@
+{
+  "required": [
+    "brand",
+    "nav",
+    "cta_nav",
+    "cta_primary",
+    "chapters",
+    "chapters[].name",
+    "chapters[].time",
+    "chapters[].title",
+    "chapters[].body",
+    "chapters[].image",
+    "chapters[].image.wide",
+    "chapters[].elev"
+  ],
+  "text_limits": {
+    "chapters[].title[]": 22,
+    "chapters[].body": 125,
+    "chapters[].name": 8,
+    "cta_primary": 22,
+    "brand": 16
+  },
+  "contrast_pairs": [],
+  "desktop_times": [
+    1.3,
+    2.8,
+    4.4,
+    6.6
+  ],
+  "mobile_times": [
+    2.8,
+    6.6
+  ],
+  "cover_time": 6.6,
+  "gallery_times": [
+    1.3,
+    2.8,
+    4.4
+  ],
+  "gallery_mobile_time": 6.6
+}

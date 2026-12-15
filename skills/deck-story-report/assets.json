@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "skill": "deck-story-report",
+  "note": "Showcase assets are hosted on AI Relay. Before running this Skill, run scripts/fetch_assets.py if it exists; otherwise download every file below into this Skill folder at its path (skip files that already exist with the right sha256) and check each sha256. No key is needed.",
+  "base_url": "https://relay.dreamcavy.com",
+  "total_bytes": 697689,
+  "files": [
+    {
+      "path": "template/assets/03.jpg",
+      "sha256": "3d72fbc678827061bb69ca55508f57125db45371d1121faa50cd88668e7e4753",
+      "bytes": 236072,
+      "url": "https://relay.dreamcavy.com/skills/deck-story-report/assets/3d72fbc678827061bb69ca55508f57125db45371d1121faa50cd88668e7e4753"
+    },
+    {
+      "path": "template/assets/04.jpg",
+      "sha256": "98caadb6ac201e9f076c14088e5cd6ce68bbb23d525f4baefdb805171479ed03",
+      "bytes": 290656,
+      "url": "https://relay.dreamcavy.com/skills/deck-story-report/assets/98caadb6ac201e9f076c14088e5cd6ce68bbb23d525f4baefdb805171479ed03"
+    },
+    {
+      "path": "template/assets/02.jpg",
+      "sha256": "adc84f3cc4933dee8ae5b6b5614db1f6e87d34d3778bb311451c654e7b77e8fe",
+      "bytes": 170961,
+      "url": "https://relay.dreamcavy.com/skills/deck-story-report/assets/adc84f3cc4933dee8ae5b6b5614db1f6e87d34d3778bb311451c654e7b77e8fe"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "slug": "motion-film-plush-mascot-launch",
+  "category": "create",
+  "kind": "video",
+  "tier": "free",
+  "name_en": "Plush Mascot Launch Film",
+  "name_zh": "毛绒吉祥物发布片",
+  "summary_en": "Bun the bunny, Toto the bear and Pip the chick show how your product helps in four chat bubbles and three feature cards. Customize the headline, dialogue, cards, brand and accent color for a silent 16.5-second launch film.",
+  "summary_zh": "兔子 Bun、小熊 Toto 和小鸡 Pip 靠四句对话讲清产品能帮上什么忙，再举起三张功能卡。换上品牌名、标题、对话和强调色，就能做一条 16.5 秒的横屏无声发布片。",
+  "tagline": {
+    "zh": "做一条毛绒公仔吉祥物出镜的产品发布片",
+    "en": "Make a launch film starring a crew of plush mascots"
+  },
+  "you_get": {
+    "zh": [
+      "三只立体毛绒吉祥物（缝线、绒面纹理、高光、接触阴影、挤压弹跳）",
+      "四句聊天气泡对话和三张带迷你界面的产品卡",
+      "推移、色块擦除、穿越缩放三种转场和弹跳字标结尾"
+    ],
+    "en": [
+      "Three soft 3D-looking plush mascots with seams, fabric texture, highlights and squash-and-stretch bounces",
+      "Four lines of chat-bubble banter and three product cards with mini UIs",
+      "Push, blob-wipe and zoom-through transitions with a bouncy wordmark end card"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "面向家庭或年轻用户的 App 发布",
+      "品牌吉祥物介绍",
+      "社媒新功能预告"
+    ],
+    "en": [
+      "Consumer and family app launches",
+      "Brand mascot introductions",
+      "Playful social feature teasers"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "严肃的金融或医疗品牌",
+      "需要真实产品实拍的广告"
+    ],
+    "en": [
+      "Serious finance or medical brands",
+      "Ads that need real product footage"
+    ]
+  },
+  "style_tags": [
+    "Plush 3D",
+    "Mascot",
+    "Playful",
+    "Pastel"
+  ],
+  "roles": [
+    {
+      "zh": "App 创始人",
+      "en": "App founder"
+    },
+    {
+      "zh": "品牌营销",
+      "en": "Brand marketer"
+    },
+    {
+      "zh": "社媒运营",
+      "en": "Social media manager"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "给我们的宠物喂食提醒 App 做个吉祥物发布片",
+      "en": "Make a mascot launch film for our pet feeding reminder app"
+    },
+    {
+      "zh": "让三个吉祥物聊聊我们的新功能：共享相册、语音便签、提醒",
+      "en": "Have the three mascots chat about our new shared albums, voice notes and reminders"
+    },
+    {
+      "zh": "做个薄荷绿主色的学习打卡 App 宣传视频",
+      "en": "Make a mint green promo for a study streak app"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.1",
+  "updated": "2026-12-12",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 16.5,
+    "type": "film"
+  },
+  "variables": [
+    {
+      "id": "brand",
+      "type": "string",
+      "label": "Brand name"
+    },
+    {
+      "id": "tag",
+      "type": "string",
+      "label": "Cover tag"
+    },
+    {
+      "id": "head1",
+      "type": "string",
+      "label": "Headline line 1"
+    },
+    {
+      "id": "head2",
+      "type": "string",
+      "label": "Headline line 2 (*accent*)"
+    },
+    {
+      "id": "chat",
+      "type": "string",
+      "label": "4 chat lines (speaker|text)"
+    },
+    {
+      "id": "cardsTitle",
+      "type": "string",
+      "label": "Cards headline"
+    },
+    {
+      "id": "cards",
+      "type": "string",
+      "label": "3 product cards (title|line)"
+    },
+    {
+      "id": "endLine",
+      "type": "string",
+      "label": "End line"
+    },
+    {
+      "id": "cta",
+      "type": "string",
+      "label": "End button"
+    },
+    {
+      "id": "accent",
+      "type": "color",
+      "label": "Accent"
+    }
+  ],
+  "tier_if_approved": "pro"
+}

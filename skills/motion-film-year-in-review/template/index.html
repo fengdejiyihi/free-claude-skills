@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Year in Review Film</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #fff6ea; }
+      #root {
+        --pk: #ff4f9a; --or: #ff9f1c; --ye: #ffe14d; --mi: #3ddc97; --vi: #7b5cff; --ink: #24133d; --cream: #fff6ea;
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--cream); color: var(--ink);
+        font-family: "Nunito", sans-serif;
+      }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .pop { font-family: "Poppins", sans-serif; font-weight: 900; letter-spacing: -.03em; }
+      .conf { position: absolute; inset: 0; pointer-events: none; }
+      .conf i { position: absolute; display: block; }
+      .sticker { display: inline-block; padding: 14px 34px; border-radius: 99px; background: var(--ink); color: #fff; font: 900 34px "Nunito"; }
+
+      /* S1 */
+      #s1 { background: linear-gradient(130deg, var(--pk) 0%, var(--or) 100%); }
+      #s1-hi { position: absolute; left: 0; right: 0; top: 190px; text-align: center; }
+      #s1-year { position: absolute; left: 0; right: 0; top: 300px; text-align: center; font-size: 400px; line-height: 1; color: #fff; text-shadow: 0 18px 0 rgba(36,19,61,.25); }
+      #s1-year span { display: inline-block; }
+      #s1-sub { position: absolute; left: 0; right: 0; top: 770px; text-align: center; font: 900 72px "Nunito"; color: var(--ink); }
+      #s1-iris { position: absolute; inset: 0; background: linear-gradient(135deg, var(--vi), var(--pk)); clip-path: circle(0% at 50% 50%); }
+
+      /* S2 numbers */
+      .bg { position: absolute; inset: 0; }
+      #bg1 { background: linear-gradient(135deg, var(--vi), var(--pk)); }
+      #bg2 { background: linear-gradient(135deg, var(--or), var(--pk)); opacity: 0; }
+      #bg3 { background: linear-gradient(135deg, var(--mi), #1fb6c9); opacity: 0; }
+      #s2-blob { position: absolute; left: 560px; top: 150px; width: 800px; height: 800px; }
+      #s2-idx { position: absolute; left: 120px; top: 90px; font: 900 34px "Nunito"; color: #fff; letter-spacing: .1em; }
+      #s2-yr { position: absolute; right: 120px; top: 90px; font: 900 34px "Nunito"; color: #fff; letter-spacing: .1em; }
+      .stat { position: absolute; left: 0; right: 0; top: 270px; text-align: center; opacity: 0; }
+      .stat .num { font-size: 380px; line-height: 1; color: #fff; text-shadow: 0 20px 0 rgba(36,19,61,.22); white-space: nowrap; }
+      .stat .lab { margin-top: 40px; }
+      .stat .lab .sticker { font-size: 48px; padding: 18px 46px; }
+      #s2-wipe { position: absolute; inset: 0; }
+      #s3-wm { position: absolute; right: 100px; bottom: -60px; font-size: 360px; line-height: 1; color: rgba(255,79,154,.08); }
+      #s2-wipe b { position: absolute; top: -300px; height: 1700px; width: 360px; transform: rotate(18deg); }
+
+      /* S3 timeline */
+      #s3 { background: var(--cream); }
+      #s3-title { position: absolute; left: 120px; top: 90px; font-size: 96px; line-height: 1; }
+      #s3-title em { font-style: normal; color: var(--pk); }
+      #s3-track { position: absolute; left: 140px; top: 560px; width: 1640px; height: 12px; border-radius: 6px; background: rgba(36,19,61,.12); }
+      #s3-prog { position: absolute; left: 140px; top: 560px; width: 1640px; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--pk), var(--or), var(--ye), var(--mi), var(--vi)); transform-origin: 0 50%; }
+      .mo { position: absolute; top: 541px; width: 50px; height: 50px; margin-left: -25px; border-radius: 50%; background: #fff; border: 6px solid var(--ink); }
+      .ml { position: absolute; top: 610px; width: 100px; margin-left: -50px; text-align: center; font: 900 28px "Nunito"; color: var(--ink); opacity: .6; }
+      .ev { position: absolute; width: 330px; margin-left: -165px; padding: 22px 24px; border-radius: 26px; background: #fff; box-shadow: 0 14px 0 rgba(36,19,61,.12); border: 4px solid var(--ink); }
+      .ev b { display: block; font: 900 34px/1.15 "Nunito"; }
+      .ev small { display: block; margin-top: 6px; font: 700 26px "Nunito"; opacity: .65; }
+      .ev .tag { position: absolute; left: 24px; top: -22px; padding: 4px 16px; border-radius: 99px; font: 900 24px "Nunito"; color: #fff; }
+      .ev.up { top: 300px; } .ev.dn { top: 690px; }
+      .stem { position: absolute; width: 4px; margin-left: -2px; background: var(--ink); }
+
+      /* S4 top moments */
+      #s4 { background: linear-gradient(160deg, #ffe8f2 0%, #fff6ea 60%, #fff3c4 100%); }
+      #s4-title { position: absolute; left: 0; right: 0; top: 80px; text-align: center; font-size: 100px; line-height: 1; }
+      .tm { position: absolute; top: 280px; width: 500px; height: 640px; border-radius: 36px; background: #fff; border: 5px solid var(--ink); box-shadow: 16px 16px 0 var(--ink); padding: 24px; }
+      .tm .th { position: relative; height: 360px; border-radius: 22px; overflow: hidden; }
+      .tm .rk { position: absolute; left: -30px; top: -34px; width: 96px; height: 96px; border-radius: 50%; background: var(--ye); border: 5px solid var(--ink);
+        display: flex; align-items: center; justify-content: center; font: 900 44px "Poppins"; z-index: 2; }
+      .tm b { display: block; margin-top: 28px; font: 900 40px/1.12 "Nunito"; }
+      .tm small { display: block; margin-top: 12px; font: 800 30px "Nunito"; color: var(--pk); }
+      #tm1 { left: 170px; } #tm2 { left: 710px; } #tm3 { left: 1250px; }
+
+      /* S5 */
+      #s5 { background: linear-gradient(135deg, var(--pk) 0%, var(--vi) 100%); }
+      #s5-in { position: absolute; inset: 0; }
+      #s5-ty { position: absolute; left: 0; right: 0; top: 230px; text-align: center; font-size: 280px; line-height: 1; color: #fff; text-shadow: 0 18px 0 rgba(36,19,61,.25); }
+      #s5-ty span { display: inline-block; }
+      #s5-line { position: absolute; left: 0; right: 0; top: 600px; text-align: center; font: 900 64px "Nunito"; color: var(--ye); }
+      #s5-sig { position: absolute; left: 0; right: 0; top: 760px; text-align: center; }
+      #s5-sig .sticker { background: #fff; color: var(--ink); font-size: 40px; padding: 18px 44px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="year-in-review-film" data-start="0" data-duration="18" data-width="1920" data-height="1080"
+      data-composition-variables='[
+        {"id":"brand","type":"string","label":"Brand or creator","default":"Crumb Club"},
+        {"id":"year","type":"string","label":"Year","default":"2026"},
+        {"id":"hello","type":"string","label":"Opening sticker","default":"Crumb Club wrapped"},
+        {"id":"hook","type":"string","label":"Hook line","default":"What a year we baked together."},
+        {"id":"stat1","type":"string","label":"Stat 1 (number|suffix|label|decimals)","default":"2.4|M|views on our recipes|1"},
+        {"id":"stat2","type":"string","label":"Stat 2 (number|suffix|label|decimals)","default":"84||brand-new recipes|0"},
+        {"id":"stat3","type":"string","label":"Stat 3 (number|suffix|label|decimals)","default":"38000||new club members|0"},
+        {"id":"timelineTitle","type":"string","label":"Timeline title","default":"Month by month"},
+        {"id":"events","type":"string","label":"Timeline events (month 1-12|title|note, 5 lines)","default":"2|First live bake-along|4,100 ovens on\n4|100K subscribers|Cake for everyone\n7|Cookbook announced|Crumbs, out in May\n9|Osaka pop-up|Sold out in 2 hours\n12|Club hits 1M|You did this"},
+        {"id":"momentsTitle","type":"string","label":"Top moments title","default":"Top moments"},
+        {"id":"moments","type":"string","label":"Top moments (title|stat, 3 lines)","default":"The 3-ingredient brownie|612K views\nMochi donut disaster|488K views\nGrandma Sato’s milk bread|402K views"},
+        {"id":"thanks","type":"string","label":"Thank-you line","default":"Thank you"},
+        {"id":"outro","type":"string","label":"Outro line","default":"See you in the kitchen in 2027"},
+        {"id":"handle","type":"string","label":"Handle","default":"@crumbclub"},
+        {"id":"colorA","type":"color","label":"Pink","default":"#ff4f9a"},
+        {"id":"colorB","type":"color","label":"Orange","default":"#ff9f1c"},
+        {"id":"colorC","type":"color","label":"Violet","default":"#7b5cff"},
+        {"id":"colorD","type":"color","label":"Mint","default":"#3ddc97"}
+      ]'>
+
+      <!-- S1 hook -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3" data-track-index="1">
+        <div class="conf" id="cf1"></div>
+        <div id="s1-hi"><span class="sticker" data-var-text="hello">Crumb Club wrapped</span></div>
+        <div id="s1-year" class="pop"></div>
+        <div id="s1-sub" data-var-text="hook">What a year we baked together.</div>
+        <div id="s1-iris"></div>
+      </div>
+
+      <!-- S2 counting numbers -->
+      <div id="s2" class="scene clip" data-start="3" data-duration="4.8" data-track-index="1">
+        <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div>
+        <svg id="s2-blob" viewBox="-100 -100 200 200"><path id="blobp" fill="rgba(255,255,255,.14)" d=""/></svg>
+        <div class="conf" id="cf2"></div>
+        <div id="s2-idx"><span id="idx">01</span> / 03</div>
+        <div id="s2-yr"></div>
+        <div class="stat" id="st1"><div class="num pop"></div><div class="lab"><span class="sticker"></span></div></div>
+        <div class="stat" id="st2"><div class="num pop"></div><div class="lab"><span class="sticker"></span></div></div>
+        <div class="stat" id="st3"><div class="num pop"></div><div class="lab"><span class="sticker"></span></div></div>
+        <div id="s2-wipe"><b style="left:-4300px;background:var(--cream);width:2900px"></b><b style="left:-1400px;background:var(--vi)"></b><b style="left:-1040px;background:var(--pk)"></b><b style="left:-680px;background:var(--ye)"></b></div>
+      </div>
+
+      <!-- S3 month timeline -->
+      <div id="s3" class="scene clip" data-start="7.8" data-duration="3.9" data-track-index="1">
+        <div id="s3-wm" class="pop"></div>
+        <div id="s3-title" class="pop" data-var-text="timelineTitle">Month by month</div>
+        <div id="s3-track"></div>
+        <div id="s3-prog"></div>
+        <div id="s3-marks"></div>
+      </div>
+
+      <!-- S4 top moments -->
+      <div id="s4" class="scene clip" data-start="11.7" data-duration="3.4" data-track-index="1">
+        <div class="conf" id="cf4"></div>
+        <div id="s4-title" class="pop" data-var-text="momentsTitle">Top moments</div>
+        <div class="tm" id="tm1"><div class="rk">1</div><div class="th" style="background:linear-gradient(135deg,var(--pk),var(--or))">
+          <svg width="452" height="360" viewBox="0 0 452 360"><circle cx="370" cy="70" r="90" fill="rgba(255,255,255,.18)"/>
+            <rect x="126" y="150" width="200" height="150" rx="18" fill="#5a2d1a"/><rect x="126" y="150" width="200" height="40" rx="18" fill="#3e1d10"/>
+            <rect x="150" y="190" width="40" height="40" rx="6" fill="#6f3a22"/><rect x="214" y="230" width="40" height="40" rx="6" fill="#6f3a22"/><rect x="270" y="196" width="34" height="34" rx="6" fill="#6f3a22"/>
+            <circle cx="220" cy="120" r="10" fill="#fff"/><circle cx="252" cy="104" r="7" fill="var(--ye)"/></svg></div>
+          <b></b><small></small></div>
+        <div class="tm" id="tm2"><div class="rk">2</div><div class="th" style="background:linear-gradient(135deg,var(--vi),var(--pk))">
+          <svg width="452" height="360" viewBox="0 0 452 360"><circle cx="80" cy="300" r="100" fill="rgba(255,255,255,.15)"/>
+            <circle cx="226" cy="190" r="110" fill="#ffd2a8"/><circle cx="226" cy="190" r="42" fill="url(#none)" style="fill:var(--vi)"/>
+            <path d="M126 160 C150 90 300 90 326 160 C300 140 270 170 240 150 C210 170 170 140 126 160 Z" fill="var(--pk)"/>
+            <rect x="170" y="110" width="10" height="24" rx="5" fill="var(--ye)" transform="rotate(30 175 122)"/><rect x="260" y="112" width="10" height="24" rx="5" fill="#fff" transform="rotate(-40 265 124)"/><rect x="215" y="96" width="10" height="24" rx="5" fill="var(--mi)"/>
+            <path d="M330 80 l14 -30 M350 96 l30 -10 M320 60 l-4 -30" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg></div>
+          <b></b><small></small></div>
+        <div class="tm" id="tm3"><div class="rk">3</div><div class="th" style="background:linear-gradient(135deg,var(--mi),#1fb6c9)">
+          <svg width="452" height="360" viewBox="0 0 452 360"><circle cx="380" cy="300" r="110" fill="rgba(255,255,255,.15)"/>
+            <path d="M120 280 V180 C120 110 170 90 196 120 C210 80 250 80 262 120 C290 90 336 110 336 180 V280 Z" fill="#fff1d6" stroke="#c98a4b" stroke-width="8"/>
+            <path d="M196 125 V280 M262 125 V280" stroke="#e8c79b" stroke-width="6"/>
+            <path d="M150 70 q10 -20 0 -40 M226 60 q10 -20 0 -40 M300 70 q10 -20 0 -40" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></svg></div>
+          <b></b><small></small></div>
+      </div>
+
+      <!-- S5 thank you -->
+      <div id="s5" class="scene clip" data-start="15.1" data-duration="2.9" data-track-index="1">
+        <div class="conf" id="cf5"></div>
+        <div id="s5-in">
+          <div id="s5-ty" class="pop"></div>
+          <div id="s5-line" data-var-text="outro">See you in the kitchen in 2027</div>
+          <div id="s5-sig"><span class="sticker" data-var-text="handle">@crumbclub</span></div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          var V = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+          function v(id, d) { return V[id] === undefined || V[id] === "" ? d : V[id]; }
+          var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return document.querySelectorAll(s); };
+          var root = $("#root");
+          root.style.setProperty("--pk", v("colorA", "#ff4f9a")); root.style.setProperty("--or", v("colorB", "#ff9f1c"));
+          root.style.setProperty("--vi", v("colorC", "#7b5cff")); root.style.setProperty("--mi", v("colorD", "#3ddc97"));
+          var seed = 2026;
+          function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+          var cc = ["var(--pk)", "var(--or)", "var(--ye)", "var(--mi)", "var(--vi)", "#ffffff"];
+          function confetti(id, n, palette) {
+            var h = "";
+            for (var i = 0; i < n; i++) {
+              var w = 14 + rnd() * 20, tall = rnd() < .5, c = palette[Math.floor(rnd() * palette.length)];
+              var shape = rnd() < .3 ? "border-radius:50%;width:" + w + "px;height:" + w + "px" : "border-radius:4px;width:" + (tall ? w * .5 : w) + "px;height:" + (tall ? w * 1.4 : w * .5) + "px";
+              h += '<i data-x="' + (rnd() * 1920).toFixed(0) + '" data-d="' + (rnd()).toFixed(3) + '" data-s="' + (0.6 + rnd() * 0.8).toFixed(3) + '" style="left:0;top:0;background:' + c + ";" + shape + '"></i>';
+            }
+            $(id).innerHTML = h;
+            return $(id).querySelectorAll("i");
+          }
+          // falling confetti: one tween per piece, positions seeded
+          function rain(tl, pieces, t0, dur) {
+            pieces.forEach(function (p) {
+              var x = +p.dataset.x, d = +p.dataset.d, s = +p.dataset.s;
+              tl.fromTo(p, { x: x, y: -80 - d * 1100, rotation: d * 360 }, { x: x + (d - .5) * 200, y: 1200 - d * 1100 + 1100 * s * .6, rotation: d * 360 + 540 * s, duration: dur, ease: "none", immediateRender: true }, t0);
+            });
+          }
+          // burst confetti from a point
+          function burst(tl, pieces, t0, cx, cy) {
+            pieces.forEach(function (p, i) {
+              var a = (+p.dataset.d) * Math.PI * 2, r = 300 + (+p.dataset.s) * 650;
+              tl.fromTo(p, { x: cx, y: cy, scale: 0, rotation: 0 }, { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * .75 + 120, scale: 1, rotation: 400 * (+p.dataset.s), duration: 1.4, ease: "power3.out", immediateRender: true }, t0);
+            });
+          }
+
+          var year = String(v("year", "2026"));
+          $("#s1-year").innerHTML = year.split("").map(function (c) { return "<span>" + c + "</span>"; }).join("");
+          $("#s3-wm").textContent = year;
+          $("#s2-yr").textContent = v("brand", "Crumb Club") + " · " + year;
+          $("#s5-ty").innerHTML = String(v("thanks", "Thank you")).split("").map(function (c) { return "<span>" + (c === " " ? "&nbsp;" : c) + "</span>"; }).join("");
+
+          // stats
+          function fmtN(n, dec) { var s = n.toFixed(dec), p = s.split("."); p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ","); return p.join("."); }
+          var stats = ["stat1", "stat2", "stat3"].map(function (id, i) {
+            var p = String(v(id, ["2.4|M|views on our recipes|1", "84||brand-new recipes|0", "38000||new club members|0"][i])).split("|");
+            var o = { n: parseFloat(p[0]) || 0, suf: p[1] || "", lab: p[2] || "", dec: parseInt(p[3] || "0", 10) || 0, el: $("#st" + (i + 1)) };
+            o.el.querySelector(".sticker").textContent = o.lab;
+            var len = fmtN(o.n, o.dec).length + o.suf.length;
+            o.el.querySelector(".num").style.fontSize = Math.min(380, Math.floor(1600 / (len * 0.62))) + "px";
+            o.el.querySelector(".num").textContent = fmtN(0, o.dec) + o.suf;
+            return o;
+          });
+          // blob
+          var bp = $("#blobp");
+          function blob(t) {
+            var d = "", n = 8, pts = [];
+            for (var i = 0; i < n; i++) { var a = i / n * Math.PI * 2, r = 80 + 12 * Math.sin(t * 2 + i * 1.7) + 8 * Math.cos(t * 1.3 + i * 2.3); pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+            for (var j = 0; j < n; j++) {
+              var p0 = pts[j], p1 = pts[(j + 1) % n], m = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+              if (j === 0) { var pl = pts[n - 1]; d += "M" + ((pl[0] + p0[0]) / 2).toFixed(1) + " " + ((pl[1] + p0[1]) / 2).toFixed(1); }
+              d += " Q" + p0[0].toFixed(1) + " " + p0[1].toFixed(1) + " " + m[0].toFixed(1) + " " + m[1].toFixed(1);
+            }
+            bp.setAttribute("d", d + " Z");
+          }
+          blob(0);
+
+          // timeline events
+          var evs = String(v("events", "")).split("\n").slice(0, 6);
+          var months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+          var X = function (m) { return 140 + 40 + (m - 1) * (1560 / 11); };
+          var mh = "";
+          months.forEach(function (m, i) { mh += '<div class="mo" style="left:' + X(i + 1) + 'px"></div>'; });
+          var tagc = ["var(--pk)", "var(--or)", "var(--vi)", "var(--mi)", "var(--pk)", "var(--or)"];
+          evs.forEach(function (l, i) {
+            var p = l.split("|"), m = Math.max(1, Math.min(12, parseInt(p[0], 10) || 1)), up = i % 2 === 0;
+            var x = Math.max(310, Math.min(1610, X(m)));
+            mh += '<div class="stem" data-m="' + m + '" style="left:' + X(m) + 'px;' + (up ? "top:430px;height:118px" : "top:648px;height:46px") + '"></div>';
+            mh += '<div class="ev ' + (up ? "up" : "dn") + '" data-m="' + m + '" style="left:' + x + 'px"><span class="tag" style="background:' + tagc[i] + '">' + months[m - 1] + '</span><b>' + (p[1] || "") + "</b><small>" + (p[2] || "") + "</small></div>";
+          });
+          $("#s3-marks").innerHTML = mh;
+          // month labels only where no lower card sits
+          var lab = "";
+          months.forEach(function (m, i) { lab += '<div class="ml" style="left:' + X(i + 1) + 'px">' + m + "</div>"; });
+          $("#s3-marks").insertAdjacentHTML("afterbegin", lab);
+
+          String(v("moments", "")).split("\n").slice(0, 3).forEach(function (l, i) {
+            var p = l.split("|"); $("#tm" + (i + 1) + " b").innerHTML = p[0] || ""; $("#tm" + (i + 1) + " small").textContent = p[1] || "";
+          });
+
+          var c1 = confetti("#cf1", 70, cc), c2 = confetti("#cf2", 60, ["var(--ye)", "#ffffff", "var(--mi)", "var(--or)"]), c4 = confetti("#cf4", 40, cc), c5 = confetti("#cf5", 90, ["var(--ye)", "#ffffff", "var(--mi)", "var(--or)"]);
+
+          gsap.set(".sticker", { rotation: -4 });
+          var tl = gsap.timeline({ paused: true });
+          // S1
+          rain(tl, c1, 0, 3);
+          tl.from("#s1-hi .sticker", { scale: 0, rotation: -40, duration: .5, ease: "back.out(2)" }, .1)
+            .from("#s1-year span", { y: 420, rotation: function (i) { return (i % 2 ? 1 : -1) * 20; }, duration: .7, ease: "back.out(1.4)", stagger: .1 }, .25)
+            .from("#s1-sub", { y: 40, opacity: 0, duration: .5, ease: "power3.out" }, 1.0)
+            .to("#s1-year span", { y: -24, duration: .25, ease: "power2.out", stagger: .06 }, 1.5)
+            .to("#s1-year span", { y: 0, duration: .35, ease: "bounce.out", stagger: .06 }, 1.75)
+            .to("#s1-iris", { clipPath: "circle(75% at 50% 50%)", duration: .55, ease: "power3.in" }, 2.45);
+          // S2 numbers in sequence
+          var bt = { t: 0 };
+          tl.to(bt, { t: 4.8, duration: 4.8, ease: "none", onUpdate: function () { blob(bt.t); var k = bt.t < 1.55 ? 1 : bt.t < 2.95 ? 2 : 3; $("#idx").textContent = "0" + k; } }, 3)
+            .to("#s2-blob", { rotation: 90, duration: 4.8, ease: "none" }, 3)
+            .from("#s2-idx, #s2-yr", { y: -30, opacity: 0, duration: .4 }, 3.05);
+          var slots = [3.1, 4.6, 6.0];
+          stats.forEach(function (s, i) {
+            var t = slots[i], k = { n: 0 }, num = s.el.querySelector(".num");
+            tl.fromTo(s.el, { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: .45, ease: "back.out(1.4)", immediateRender: false }, t)
+              .to(k, { n: s.n, duration: 1.0, ease: "power3.out", onUpdate: function () { num.textContent = fmtN(k.n, s.dec) + s.suf; } }, t)
+              .from(s.el.querySelector(".sticker"), { scale: 0, rotation: 20, duration: .4, ease: "back.out(2.5)" }, t + .45)
+              ;
+            if (i > 0) tl.to("#bg" + (i + 1), { opacity: 1, duration: .4 }, t - .05);
+            if (i < 2) tl.to(s.el, { y: -220, opacity: 0, duration: .35, ease: "power2.in" }, slots[i + 1] - .3);
+          });
+          burst(tl, c2, 3.55, 960, 420);
+          tl.to("#s2-wipe", { x: 3700, duration: .75, ease: "power2.inOut" }, 7.05);
+          // S3 timeline
+          tl.from("#s3-title", { x: -60, opacity: 0, duration: .5, ease: "power3.out" }, 7.85)
+            .from("#s3-prog", { scaleX: 0, duration: 2.4, ease: "power1.inOut" }, 8.0)
+            .from(".mo", { scale: 0, duration: .3, ease: "back.out(3)", stagger: .19 }, 8.0)
+            .from(".ml", { opacity: 0, y: 10, duration: .3, stagger: .19 }, 8.0);
+          $$(".ev").forEach(function (e, i) {
+            var m = +e.dataset.m, t = 8.0 + (m - 1) * .19 + .1;
+            tl.from(e, { scale: 0, y: e.classList.contains("up") ? 60 : -60, duration: .45, ease: "back.out(1.8)" }, t);
+          });
+          $$(".stem").forEach(function (e) { tl.from(e, { scaleY: 0, transformOrigin: e.style.top === "430px" ? "50% 100%" : "50% 0", duration: .25 }, 8.0 + (+e.dataset.m - 1) * .19); });
+          tl.to("#s3-marks, #s3-track, #s3-prog", { x: -20, duration: 2, ease: "sine.inOut" }, 9.6);
+          // S4 moments: hard cut + confetti pop
+          burst(tl, c4, 11.7, 960, 560);
+          tl.from("#s4-title", { scale: 1.6, opacity: 0, duration: .45, ease: "power3.out" }, 11.7)
+            .fromTo("#tm1", { y: 900, rotation: -30 }, { y: 0, rotation: -4, duration: .7, ease: "back.out(1.2)", immediateRender: true }, 11.85)
+            .fromTo("#tm2", { y: 900, rotation: 20 }, { y: -20, rotation: 2, duration: .7, ease: "back.out(1.2)", immediateRender: true }, 12.05)
+            .fromTo("#tm3", { y: 900, rotation: 30 }, { y: 0, rotation: 5, duration: .7, ease: "back.out(1.2)", immediateRender: true }, 12.25)
+            .from(".tm .rk", { scale: 0, duration: .4, ease: "back.out(3)", stagger: .2 }, 12.4)
+            .to(".tm", { y: "-=16", duration: 1.6, ease: "sine.inOut", stagger: .1 }, 13.0)
+            .to(".tm", { y: -1200, rotation: function (i) { return [-20, 6, 24][i]; }, duration: .5, ease: "power3.in", stagger: .06 }, 14.6)
+            .to("#s4-title", { y: -200, opacity: 0, duration: .4, ease: "power2.in" }, 14.65);
+          // S5 thank you
+          burst(tl, c5, 15.15, 960, 380);
+          tl.from("#s5-ty span", { y: 300, scale: .4, opacity: 0, duration: .55, ease: "back.out(1.7)", stagger: .05 }, 15.15)
+            .from("#s5-line", { y: 40, opacity: 0, duration: .5, ease: "power3.out" }, 15.75)
+            .from("#s5-sig .sticker", { scale: 0, rotation: -40, duration: .5, ease: "back.out(2.2)" }, 16.0)
+            .to("#s5-in", { scale: 1.04, duration: 2, ease: "sine.inOut" }, 16.0);
+          if (tl.duration() < 18) tl.to({}, { duration: 18 - tl.duration() });
+          window.__timelines["year-in-review-film"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

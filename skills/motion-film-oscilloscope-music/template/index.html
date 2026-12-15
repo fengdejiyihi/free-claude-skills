@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1920">
+<title>LUMA VEX · AFTERGLOW</title>
+<style>
+@font-face{font-family:Plex;src:url('fonts/ibmplexmono.woff2')}
+html,body,#root,.scene{margin:0;width:1920px;height:1080px;overflow:hidden;background:#010302;position:relative}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head><body>
+<div id="root" data-composition-id="film" data-start="0" data-duration="35" data-width="1920" data-height="1080" data-composition-variables='[]'>
+  <canvas id="phosphor" class="scene clip" data-start="0" data-duration="35" data-track-index="1" width="1920" height="1080"></canvas>
+</div>
+<script>
+window.__CUES = [
+  {"id":"sine","t":0},{"id":"lissajous","t":4},{"id":"pluck","t":7.5},
+  {"id":"cube","t":8},{"id":"petals","t":14},{"id":"breath","t":19.5},
+  {"id":"profile","t":20},{"id":"collapse","t":26.5},{"id":"silence","t":27},
+  {"id":"burst","t":28},{"id":"artist","t":30,"type":"title","text":"LUMA VEX","end":35},
+  {"id":"title","t":30,"type":"title","text":"AFTERGLOW","end":35},
+  {"id":"date","t":30,"type":"title","text":"OUT FRIDAY","end":35}
+];
+</script>
+<script src="./drawing.js"></script>
+<script>
+const surface=(width,height)=>Object.assign(document.createElement('canvas'),{width,height});
+document.fonts.load('58px Plex');
+window.__timelines=window.__timelines||{};
+window.__timelines.film=timeline(gsap,document.querySelector('canvas'),surface,window.__CUES,35);
+</script></body></html>

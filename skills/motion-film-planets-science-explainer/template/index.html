@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>How Big Is the Sun? Science Explainer</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1030; }
+      #root { --y: var(--acc, #ffd23f); --c: var(--acc2, #ff6b4a); position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #0b1030; color: #f6f3ff; font-family: "Nunito", "Poppins", sans-serif; }
+      #space { position: absolute; inset: 0; z-index: 0; }
+      #space svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+      .scene { position: absolute; inset: 0; z-index: 10; }
+      .pl { position: absolute; overflow: visible; }
+      .tag { position: absolute; font-weight: 800; white-space: nowrap; }
+      .mono { font-family: "Space Mono", monospace; }
+
+      /* S1 hero */
+      #sun1 { left: 1060px; top: -80px; width: 1300px; height: 1300px; }
+      #s1-ep { position: absolute; left: 140px; top: 120px; font-size: 28px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #b9b3ff; }
+      #s1-ep b { display: inline-block; background: var(--c); color: #fff; padding: 6px 16px; border-radius: 12px; margin-right: 14px; letter-spacing: .08em; }
+      #s1-q1 { position: absolute; left: 130px; top: 200px; font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -.02em; }
+      #s1-q2 { position: absolute; left: 124px; top: 350px; font-size: 250px; font-weight: 900; line-height: 1; letter-spacing: -.03em; color: var(--y); text-shadow: 0 10px 0 #c7741a, 0 30px 60px rgba(0,0,0,.35); }
+      #s1-q1 .w, #s1-q2 .w { display: inline-block; }
+      #astro { position: absolute; left: 230px; top: 640px; width: 330px; height: 400px; }
+      #earth1 { left: 900px; top: 760px; width: 80px; height: 80px; }
+      #tape { position: absolute; left: 520px; top: 800px; width: 430px; height: 40px; transform-origin: left center; }
+      #s1-here { position: absolute; left: 990px; top: 870px; font-size: 30px; font-weight: 800; color: #9fe3ff; }
+
+      /* S2 lineup */
+      #s2-head { position: absolute; left: 0; right: 0; top: 90px; text-align: center; font-size: 74px; font-weight: 900; }
+      #s2-head i { font-style: normal; color: var(--y); }
+      #s2-sub { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font-size: 30px; color: #b9b3ff; font-weight: 700; }
+      #sunEdge { left: -2300px; top: -710px; width: 2620px; height: 2620px; }
+      #lineup .pl { transform-origin: 50% 50%; }
+      #lbls { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+      .lbl { position: absolute; text-align: center; transform: translateX(-50%); }
+      .lbl b { display: block; font-size: 32px; font-weight: 900; }
+      .lbl span { display: block; font-family: "Space Mono"; font-size: 26px; color: #b9b3ff; }
+
+      /* S3 counter */
+      #sun3 { left: 980px; top: 110px; width: 860px; height: 860px; }
+      #earth3 { left: 820px; top: 520px; width: 24px; height: 24px; }
+      #s3-k { position: absolute; left: 140px; top: 200px; font-size: 34px; font-weight: 800; color: #b9b3ff; letter-spacing: .1em; text-transform: uppercase; }
+      #s3-num { position: absolute; left: 130px; top: 260px; font-size: 170px; font-weight: 900; line-height: 1; color: var(--y); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+      #s3-lab { position: absolute; left: 140px; top: 460px; width: 820px; font-size: 52px; font-weight: 800; line-height: 1.15; }
+      #s3-bar { position: absolute; left: 140px; top: 700px; width: 700px; }
+      #s3-bar .row { display: flex; white-space: nowrap; align-items: center; gap: 20px; margin-bottom: 26px; font-size: 30px; font-weight: 800; }
+      #s3-bar .row i { display: block; height: 26px; border-radius: 13px; }
+      #s3-bar .row .lab { width: 120px; color: #b9b3ff; }
+      #s3-earthTag { position: absolute; left: 740px; top: 470px; font-size: 28px; font-weight: 800; color: #9fe3ff; white-space: nowrap; }
+
+      /* S4 facts */
+      #s4-head { position: absolute; left: 0; right: 0; top: 110px; text-align: center; font-size: 80px; font-weight: 900; }
+      #s4-head i { font-style: normal; color: var(--y); }
+      .fact { position: absolute; top: 300px; width: 500px; height: 560px; border-radius: 48px; background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04)); border: 2px solid rgba(255,255,255,.14); padding: 40px 40px; text-align: center; }
+      .fact svg { width: 220px; height: 220px; display: block; margin: 0 auto 10px; overflow: visible; }
+      .fact b { display: block; font-size: 84px; font-weight: 900; line-height: 1; color: var(--y); }
+      .fact span { display: block; margin-top: 18px; font-size: 32px; font-weight: 700; line-height: 1.25; color: #e6e2ff; }
+      #f1 { left: 160px; } #f2 { left: 710px; } #f3 { left: 1260px; }
+
+      /* S5 end */
+      #moon5 { left: 1180px; top: 150px; width: 560px; height: 560px; }
+      #astro5 { position: absolute; left: 1080px; top: 520px; width: 330px; height: 400px; }
+      #s5-next { position: absolute; left: 150px; top: 230px; font-size: 34px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+      #s5-q { position: absolute; left: 140px; top: 290px; width: 960px; font-size: 104px; font-weight: 900; line-height: 1.02; letter-spacing: -.02em; }
+      #s5-ch { position: absolute; left: 150px; top: 690px; display: flex; align-items: center; gap: 22px; font-size: 44px; font-weight: 900; }
+      #s5-ch .logo { width: 84px; height: 84px; }
+      #s5-cta { position: absolute; left: 150px; top: 820px; padding: 22px 40px; border-radius: 999px; background: var(--y); color: #1b1440; font-size: 34px; font-weight: 900; white-space: nowrap; box-shadow: 0 10px 0 #c7741a; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="planets-science-explainer" data-start="0" data-duration="17" data-width="1920" data-height="1080"
+      data-composition-variables='[
+        {"id":"channel","type":"string","label":"Channel name","default":"Little Big Universe"},
+        {"id":"episode","type":"string","label":"Episode tag","default":"Ep. 12"},
+        {"id":"topic","type":"string","label":"Topic line","default":"Space questions"},
+        {"id":"question1","type":"string","label":"Question line 1","default":"How big is"},
+        {"id":"question2","type":"string","label":"Question line 2 (accent)","default":"the Sun?"},
+        {"id":"hereLabel","type":"string","label":"Earth label","default":"← us!"},
+        {"id":"lineupHead","type":"string","label":"Lineup headline (| marks accent)","default":"Every planet, |to scale"},
+        {"id":"lineupSub","type":"string","label":"Lineup subline","default":"The Sun is the giant on the left. Find the Earth!"},
+        {"id":"planets","type":"string","label":"Planet labels (name|diameter)","default":"Mercury|4,879 km\nVenus|12,104 km\nEarth|12,742 km\nMars|6,779 km\nJupiter|139,820 km\nSaturn|116,460 km\nUranus|50,724 km\nNeptune|49,244 km"},
+        {"id":"counterKicker","type":"string","label":"Counter kicker","default":"Fun fact"},
+        {"id":"counter","type":"number","label":"Counter value","default":1300000},
+        {"id":"counterLabel","type":"string","label":"Counter label","default":"Earths could fit inside the Sun"},
+        {"id":"bars","type":"string","label":"Width bars (label|value|relative)","default":"Sun|1,392,700 km|109\nEarth|12,742 km|1"},
+        {"id":"factsHead","type":"string","label":"Facts headline (| marks accent)","default":"Three more |sunny facts"},
+        {"id":"facts","type":"string","label":"Facts (value|label)","default":"8 min|for sunlight to reach Earth\n5,500 °C|on the surface of the Sun\n99.8%|of all the mass in our solar system"},
+        {"id":"nextLabel","type":"string","label":"Next label","default":"Next question"},
+        {"id":"nextQuestion","type":"string","label":"Next question","default":"Why does the Moon change shape?"},
+        {"id":"cta","type":"string","label":"Call to action","default":"New question every Friday"},
+        {"id":"accent","type":"color","label":"Accent (sun yellow)","default":"#ffd23f"},
+        {"id":"accent2","type":"color","label":"Accent 2","default":"#ff6b4a"}
+      ]'>
+
+      <!-- shared defs + starfield background -->
+      <div id="space" class="clip" data-start="0" data-duration="17" data-track-index="0">
+        <svg viewBox="0 0 1920 1080">
+          <defs>
+            <radialGradient id="gSpace" cx=".3" cy=".4" r=".9"><stop offset="0" stop-color="#232a6e"/><stop offset=".55" stop-color="#121848"/><stop offset="1" stop-color="#080b24"/></radialGradient>
+            <radialGradient id="gNeb1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff5fa2" stop-opacity=".35"/><stop offset="1" stop-color="#ff5fa2" stop-opacity="0"/></radialGradient>
+            <radialGradient id="gNeb2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4fd6ff" stop-opacity=".28"/><stop offset="1" stop-color="#4fd6ff" stop-opacity="0"/></radialGradient>
+            <filter id="fNeb"><feTurbulence type="fractalNoise" baseFrequency=".004 .007" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .4  0 0 0 0 1  0 0 0 1.1 -.45"/></filter>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#gSpace)"/>
+          <rect width="1920" height="1080" filter="url(#fNeb)" opacity=".5"/>
+          <ellipse cx="420" cy="300" rx="700" ry="420" fill="url(#gNeb1)"/>
+          <ellipse cx="1500" cy="860" rx="760" ry="420" fill="url(#gNeb2)"/>
+          <g id="starsA" fill="#fff"></g>
+          <g id="starsB" fill="#fff"></g>
+        </svg>
+      </div>
+
+      <!-- S1: hero question -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.3" data-track-index="1">
+        <svg id="sun1" class="pl" data-planet="sun" viewBox="0 0 400 400"></svg>
+        <div id="s1-ep"><b data-var-text="episode">Ep. 12</b><span data-var-text="topic">Space questions</span></div>
+        <div id="s1-q1"></div>
+        <div id="s1-q2"></div>
+        <svg id="tape" viewBox="0 0 430 40"><rect x="0" y="8" width="430" height="24" rx="3" fill="#ffd23f" class="yf"/><g id="ticks" stroke="#7a4a00" stroke-width="2"></g></svg>
+        <svg id="earth1" class="pl" data-planet="earth" viewBox="0 0 400 400"></svg>
+        <div id="s1-here" data-var-text="hereLabel">← us!</div>
+        <svg id="astro" class="astro" viewBox="0 0 330 400"></svg>
+      </div>
+
+      <!-- S2: lineup to scale -->
+      <div id="s2" class="scene clip" data-start="4.3" data-duration="3.7" data-track-index="1">
+        <svg id="sunEdge" class="pl" data-planet="sun" viewBox="0 0 400 400"></svg>
+        <div id="s2-head"></div>
+        <div id="s2-sub" data-var-text="lineupSub">The Sun is the giant on the left. Find the Earth!</div>
+        <div id="lineup">
+          <svg class="pl" data-planet="mercury" viewBox="0 0 400 400"></svg>
+          <svg class="pl" data-planet="venus" viewBox="0 0 400 400"></svg>
+          <svg class="pl" data-planet="earth" viewBox="0 0 400 400"></svg>
+          <svg class="pl" data-planet="mars" viewBox="0 0 400 400"></svg>
+          <svg class="pl" data-planet="jupiter" viewBox="0 0 400 400"></svg>
+          <svg class="pl" data-planet="saturn" viewBox="0 0 400 400"></svg>
+          <svg class="pl" data-planet="uranus" viewBox="0 0 400 400"></svg>
+          <svg class="pl" data-planet="neptune" viewBox="0 0 400 400"></svg>
+        </div>
+        <svg id="lbls" viewBox="0 0 1920 1080"><g id="leaders" stroke="#b9b3ff" stroke-width="2.5" fill="none"></g></svg>
+        <div id="lblTxt"></div>
+      </div>
+
+      <!-- S3: fact counter -->
+      <div id="s3" class="scene clip" data-start="8.0" data-duration="3.5" data-track-index="1">
+        <svg id="sun3" class="pl" data-planet="sun" viewBox="0 0 400 400"></svg>
+        <div id="s3-k" data-var-text="counterKicker">Fun fact</div>
+        <div id="s3-num">0</div>
+        <div id="s3-lab" data-var-text="counterLabel">Earths could fit inside the Sun</div>
+        <div id="s3-bar"></div>
+        <svg id="earth3" class="pl" data-planet="earth" viewBox="0 0 400 400"></svg>
+      </div>
+
+      <!-- S4: three facts -->
+      <div id="s4" class="scene clip" data-start="11.5" data-duration="3.1" data-track-index="1">
+        <div id="s4-head"></div>
+        <div class="fact" id="f1"><svg viewBox="0 0 220 220">
+          <circle cx="40" cy="110" r="34" fill="#ffd23f" class="yf"/><circle cx="40" cy="110" r="48" fill="#ffd23f" opacity=".25" class="yf"/>
+          <path id="ray" d="M80 110 H 170" stroke="#ffe999" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 14"/>
+          <circle cx="188" cy="110" r="18" fill="#2f7de1"/><path d="M178 102 q8 -6 14 2 q-4 10 -12 6z" fill="#4cc36a"/>
+          <circle cx="110" cy="190" r="22" fill="none" stroke="#b9b3ff" stroke-width="5"/><path d="M110 176 V190 L120 196" stroke="#b9b3ff" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg><b></b><span></span></div>
+        <div class="fact" id="f2"><svg viewBox="0 0 220 220">
+          <rect x="94" y="20" width="32" height="140" rx="16" fill="#fff" opacity=".9"/><circle cx="110" cy="170" r="34" fill="#ff6b4a" class="cf"/>
+          <rect id="merc" x="102" y="60" width="16" height="110" rx="8" fill="#ff6b4a" class="cf"/>
+          <g stroke="#1b1440" stroke-width="3" opacity=".5"><path d="M126 50 h12 M126 80 h12 M126 110 h12 M126 140 h12"/></g>
+          <path d="M40 60 q10 -14 0 -28 M60 70 q10 -14 0 -28 M170 60 q10 -14 0 -28" stroke="#ffd23f" stroke-width="5" fill="none" stroke-linecap="round" class="ys"/>
+        </svg><b></b><span></span></div>
+        <div class="fact" id="f3"><svg viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="80" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="30"/>
+          <circle id="ringF" cx="110" cy="110" r="80" fill="none" stroke="#ffd23f" stroke-width="30" stroke-linecap="round" stroke-dasharray="502.6" stroke-dashoffset="502.6" transform="rotate(-90 110 110)" class="ys"/>
+          <circle cx="110" cy="110" r="38" fill="#ffd23f" class="yf"/><circle cx="96" cy="96" r="10" fill="#fff" opacity=".5"/>
+        </svg><b></b><span></span></div>
+      </div>
+
+      <!-- S5: end card -->
+      <div id="s5" class="scene clip" data-start="14.6" data-duration="2.4" data-track-index="1">
+        <svg id="moon5" class="pl" data-planet="moon" viewBox="0 0 400 400"></svg>
+        <svg id="astro5" class="astro" viewBox="0 0 330 400"></svg>
+        <div id="s5-next" data-var-text="nextLabel">Next question</div>
+        <div id="s5-q" data-var-text="nextQuestion">Why does the Moon change shape?</div>
+        <div id="s5-ch"><svg class="logo" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#ff6b4a" class="cf"/><circle cx="42" cy="42" r="18" fill="#ffd23f" class="yf"/><ellipse cx="42" cy="42" rx="36" ry="10" fill="none" stroke="#fff" stroke-width="4" transform="rotate(-24 42 42)"/></svg><span data-var-text="channel">Little Big Universe</span></div>
+        <div id="s5-cta" data-var-text="cta">New question every Friday</div>
+      </div>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          var V = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+          function v(id, d) { return V[id] === undefined || V[id] === "" ? d : V[id]; }
+          var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return document.querySelectorAll(s); };
+          var NS = "http://www.w3.org/2000/svg";
+          function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+          var seed = 4411; function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+          var Y = v("accent", "#ffd23f"), C = v("accent2", "#ff6b4a");
+          $("#root").style.setProperty("--acc", Y); $("#root").style.setProperty("--acc2", C);
+          $$(".yf").forEach(function (e) { e.setAttribute("fill", Y); }); $$(".ys").forEach(function (e) { e.setAttribute("stroke", Y); }); $$(".cf").forEach(function (e) { e.setAttribute("fill", C); });
+          function wordsInto(node, t) { node.innerHTML = String(t).split(" ").map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" "); }
+          function accent(t) { var p = String(t).split("|"); return p[0] + (p[1] ? "<i>" + p[1] + "</i>" : ""); }
+          wordsInto($("#s1-q1"), v("question1", "How big is")); wordsInto($("#s1-q2"), v("question2", "the Sun?"));
+          $("#s2-head").innerHTML = accent(v("lineupHead", "Every planet, |to scale"));
+          $("#s4-head").innerHTML = accent(v("factsHead", "Three more |sunny facts"));
+          String(v("facts", "8 min|for sunlight to reach Earth\n5,500 °C|on the surface of the Sun\n99.8%|of all the mass in our solar system")).split("\n").slice(0, 3).forEach(function (l, i) {
+            var p = l.split("|"); $("#f" + (i + 1) + " b").textContent = p[0]; $("#f" + (i + 1) + " span").textContent = p[1] || ""; });
+          var bars = String(v("bars", "Sun|1,392,700 km|109\nEarth|12,742 km|1")).split("\n").map(function (l) { return l.split("|"); });
+          var bmax = Math.max.apply(null, bars.map(function (b) { return +b[2] || 1; }));
+          $("#s3-bar").innerHTML = bars.map(function (b, i) { var w = Math.max(14, 560 * (+b[2] || 1) / bmax);
+            return '<div class="row"><span class="lab">' + b[0] + '</span><i style="width:' + w + 'px;background:' + (i ? "#4fb3ff" : Y) + '"></i><span class="mono" style="font-size:26px;color:#e6e2ff;white-space:nowrap">' + b[1] + "</span></div>"; }).join("");
+
+          // ---------- stars ----------
+          for (var i = 0; i < 220; i++) el("circle", { cx: (rnd() * 1920).toFixed(1), cy: (rnd() * 1080).toFixed(1), r: (rnd() * 1.6 + .4).toFixed(2), opacity: (rnd() * .7 + .2).toFixed(2) }, $("#starsA"));
+          for (i = 0; i < 26; i++) { var sx = rnd() * 1920, sy = rnd() * 1080, sr = 2 + rnd() * 3;
+            el("path", { "class": "twk", d: "M" + sx + " " + (sy - sr * 3) + " Q" + sx + " " + sy + " " + (sx + sr * 3) + " " + sy + " Q" + sx + " " + sy + " " + sx + " " + (sy + sr * 3) + " Q" + sx + " " + sy + " " + (sx - sr * 3) + " " + sy + " Q" + sx + " " + sy + " " + sx + " " + (sy - sr * 3) + "Z", fill: i % 3 ? "#fff" : "#ffe9a8" }, $("#starsB")); }
+
+          // ---------- planet painter (shaded spheres, bands, rings, atmospheres) ----------
+          var uid = 0;
+          function grad(defs, type, id, stops, attrs) { var g = el(type, Object.assign({ id: id }, attrs || {}), defs); stops.forEach(function (s) { el("stop", { offset: s[0], "stop-color": s[1], "stop-opacity": s[2] === undefined ? 1 : s[2] }, g); }); return g; }
+          function paint(svg, kind) {
+            var id = "p" + (uid++), d = el("defs", {}, svg), cx = 200, cy = 200, R = kind === "saturn" ? 88 : kind === "uranus" ? 150 : 170;
+            var clip = el("clipPath", { id: id + "c" }, d); el("circle", { cx: cx, cy: cy, r: R }, clip);
+            grad(d, "radialGradient", id + "sh", [[0, "#000", 0], [.55, "#000", 0], [1, "#050320", .78]], { cx: .32, cy: .3, r: .85 });
+            grad(d, "radialGradient", id + "hl", [[0, "#fff", .55], [1, "#fff", 0]], { cx: .5, cy: .5, r: .5 });
+            var P = {
+              mercury: [["#d9d3cc", "#9b928a", "#5d5752"], null], venus: [["#ffe7b0", "#e4b36a", "#9a6a30"], "#ffd98a"], earth: [["#7fd0ff", "#2f7de1", "#103b8a"], "#8fd6ff"],
+              mars: [["#ffb07a", "#d8653a", "#7a2c18"], "#ff9a6a"], jupiter: [["#fbe3c4", "#d7a77a", "#8a5a3a"], "#ffe2bd"], saturn: [["#fff0c8", "#e2c486", "#9c7a40"], "#ffeec2"],
+              uranus: [["#d7fbff", "#8fe0ea", "#3f9cb0"], "#b8f6ff"], neptune: [["#9ab8ff", "#3c66e0", "#172e8a"], "#7fa0ff"], moon: [["#f6f3ea", "#c9c4b8", "#7c786f"], null],
+              sun: [["#fffbe0", "#ffd23f", "#ff8a1f"], "#ffb13a"] }[kind];
+            grad(d, "radialGradient", id + "b", [[0, P[0][0]], [.55, P[0][1]], [1, P[0][2]]], { cx: .36, cy: .32, r: .8 });
+            if (kind === "saturn") {
+              grad(d, "linearGradient", id + "r", [[0, "#c9a86a", .9], [.3, "#f2dfb2", .95], [.5, "#8f7448", .6], [.62, "#e8d2a0", .9], [1, "#b49460", .8]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+              var rb = el("g", { transform: "rotate(-18 200 200)" }, svg);
+              el("ellipse", { cx: 200, cy: 200, rx: 190, ry: 44, fill: "none", stroke: "url(#" + id + "r)", "stroke-width": 34, opacity: .9 }, rb);
+              el("ellipse", { cx: 200, cy: 200, rx: 150, ry: 33, fill: "none", stroke: "#6e5a3a", "stroke-width": 6, opacity: .5 }, rb);
+            }
+            if (P[1]) { grad(d, "radialGradient", id + "a", [[.78, P[1], 0], [.86, P[1], .55], [1, P[1], 0]], { cx: .5, cy: .5, r: .5 });
+              el("circle", { cx: cx, cy: cy, r: kind === "sun" ? R * 1.18 : R * 1.12, fill: "url(#" + id + "a)" }, svg); }
+            if (kind === "sun") { grad(d, "radialGradient", id + "co", [[.5, "#ffb13a", .5], [1, "#ff8a1f", 0]], { cx: .5, cy: .5, r: .5 }); el("circle", { "class": "corona", cx: cx, cy: cy, r: R * 1.45, fill: "url(#" + id + "co)" }, svg); }
+            var g = el("g", { "clip-path": "url(#" + id + "c)" }, svg);
+            el("circle", { cx: cx, cy: cy, r: R, fill: "url(#" + id + "b)" }, g);
+            var k, rr = function (a, b) { return a + rnd() * (b - a); };
+            if (kind === "jupiter" || kind === "saturn") {
+              var cols = kind === "jupiter" ? ["#b9764a", "#f6dcb8", "#c98a5a", "#e9c79e", "#a5653e", "#f3d6b0", "#c1845a"] : ["#d8b878", "#f3e2b8", "#c9a76a", "#efd9a6", "#d1b27a"];
+              for (k = 0; k < 16; k++) { var yy = cy - R + k * (2 * R / 16) + rr(-4, 4);
+                el("path", { d: "M" + (cx - R) + " " + yy + " Q " + cx + " " + (yy + rr(-8, 8)) + " " + (cx + R) + " " + yy + " V " + (yy + rr(6, 2 * R / 16)) + " Q " + cx + " " + (yy + 10) + " " + (cx - R) + " " + (yy + 10) + " Z", fill: cols[k % cols.length], opacity: .75 }, g); }
+              if (kind === "jupiter") { el("ellipse", { cx: cx + 50, cy: cy + 52, rx: 34, ry: 20, fill: "#c4512e" }, g); el("ellipse", { cx: cx + 50, cy: cy + 52, rx: 22, ry: 11, fill: "#e0794e" }, g); }
+            }
+            if (kind === "earth") {
+              var land = ["M120 90 C 160 70 210 90 220 130 C 230 170 190 180 180 220 C 170 260 130 250 120 210 C 110 180 80 160 90 130 Z", "M250 200 C 290 190 330 210 330 250 C 330 300 290 330 260 320 C 240 300 250 270 235 245 Z", "M60 250 C 90 240 110 270 100 300 C 90 320 60 310 55 290 Z"];
+              land.forEach(function (p) { el("path", { d: p, fill: "#4cc36a" }, g); el("path", { d: p, fill: "#2d8a46", transform: "translate(6 8)", opacity: .35 }, g); });
+              el("path", { d: "M110 60 C 170 40 260 50 300 70", stroke: "#fff", "stroke-width": 16, fill: "none", opacity: .85, "stroke-linecap": "round" }, g);
+              el("path", { d: "M60 180 C 120 160 160 170 200 160 M210 290 C 250 270 300 280 340 260", stroke: "#fff", "stroke-width": 12, fill: "none", opacity: .7, "stroke-linecap": "round" }, g);
+              el("ellipse", { cx: 200, cy: 40, rx: 120, ry: 22, fill: "#f4fbff", opacity: .9 }, g);
+            }
+            if (kind === "mars") { el("ellipse", { cx: 200, cy: 38, rx: 70, ry: 16, fill: "#fff3ea" }, g); el("path", { d: "M80 220 C 160 200 240 240 320 210", stroke: "#8a3420", "stroke-width": 14, fill: "none", opacity: .5 }, g); }
+            if (kind === "mercury" || kind === "moon" || kind === "mars") for (k = 0; k < 12; k++) { var x0 = rr(70, 330), y0 = rr(70, 330), r0 = rr(8, 30);
+              el("circle", { cx: x0, cy: y0, r: r0, fill: "#000", opacity: .14 }, g); el("circle", { cx: x0 - r0 * .2, cy: y0 - r0 * .2, r: r0 * .75, fill: "#fff", opacity: .12 }, g); }
+            if (kind === "venus") for (k = 0; k < 7; k++) el("path", { d: "M40 " + (90 + k * 34) + " Q 200 " + (60 + k * 40) + " 360 " + (100 + k * 32), stroke: "#fff3d0", "stroke-width": 10, fill: "none", opacity: .35 }, g);
+            if (kind === "neptune") { el("ellipse", { cx: 150, cy: 230, rx: 40, ry: 18, fill: "#0d1d66", opacity: .7 }, g); el("path", { d: "M60 150 Q 200 130 340 160", stroke: "#cfe0ff", "stroke-width": 6, opacity: .5, fill: "none" }, g); }
+            if (kind === "uranus") for (k = 0; k < 4; k++) el("path", { d: "M40 " + (130 + k * 46) + " Q 200 " + (120 + k * 46) + " 360 " + (130 + k * 46), stroke: "#e9ffff", "stroke-width": 8, opacity: .25, fill: "none" }, g);
+            if (kind === "sun") {
+              var gf = el("filter", { id: id + "gr", x: 0, y: 0, width: 1, height: 1 }, d); el("feTurbulence", { type: "fractalNoise", baseFrequency: .06, numOctaves: 2, seed: 5 }, gf);
+              el("feColorMatrix", { values: "0 0 0 0 1  0 0 0 0 .55  0 0 0 0 .05  0 0 0 .9 -.25" }, gf);
+              el("rect", { x: 0, y: 0, width: 400, height: 400, filter: "url(#" + id + "gr)", opacity: .55, style: "mix-blend-mode:multiply" }, g);
+              [[260, 150, 9], [275, 160, 5], [150, 260, 7], [120, 140, 5]].forEach(function (s) { el("circle", { cx: s[0], cy: s[1], r: s[2], fill: "#a8400e", opacity: .7 }, g); });
+            }
+            if (kind !== "sun") el("circle", { cx: cx, cy: cy, r: R, fill: "url(#" + id + "sh)" }, g);
+            el("ellipse", { cx: cx - R * .38, cy: cy - R * .42, rx: R * .32, ry: R * .2, fill: "url(#" + id + "hl)", transform: "rotate(-30 " + (cx - R * .38) + " " + (cy - R * .42) + ")", opacity: kind === "sun" ? .6 : 1 }, g);
+            if (kind === "sun") { // prominences
+              var pg = el("g", { "class": "prom", fill: "none", stroke: "#ff8a1f", "stroke-width": 6, "stroke-linecap": "round", opacity: .9 }, svg);
+              el("path", { d: "M70 110 C 30 80 40 40 90 50", stroke: "#ffb13a" }, pg); el("path", { d: "M330 300 C 380 320 380 360 330 360" }, pg); el("path", { d: "M40 230 C 0 230 0 270 36 270" }, pg);
+            }
+            if (kind === "saturn") { // front half of the rings over the planet
+              var rf = el("g", { transform: "rotate(-18 200 200)" }, svg); var fc = el("clipPath", { id: id + "f" }, d); el("rect", { x: 0, y: 200, width: 400, height: 200 }, fc);
+              el("ellipse", { cx: 200, cy: 200, rx: 190, ry: 44, fill: "none", stroke: "url(#" + id + "r)", "stroke-width": 34, "clip-path": "url(#" + id + "f)" }, rf);
+              el("ellipse", { cx: 200, cy: 200, rx: 150, ry: 33, fill: "none", stroke: "#6e5a3a", "stroke-width": 6, opacity: .5, "clip-path": "url(#" + id + "f)" }, rf);
+            }
+            if (kind === "uranus") el("ellipse", { cx: 200, cy: 200, rx: 40, ry: 190, fill: "none", stroke: "#cfefff", "stroke-width": 4, opacity: .5, transform: "rotate(-8 200 200)" }, svg);
+          }
+          $$(".pl").forEach(function (s) { paint(s, s.dataset.planet); });
+
+          // ---------- astronaut kid ----------
+          function astro(svg) {
+            var id = "a" + (uid++), d = el("defs", {}, svg);
+            grad(d, "linearGradient", id + "s", [[0, "#ffffff"], [.6, "#e3e6f3"], [1, "#a9aecb"]], { x1: 0, y1: 0, x2: 1, y2: 1 });
+            grad(d, "radialGradient", id + "v", [[0, "#3a4ea8"], [1, "#141a4a"]], { cx: .4, cy: .35, r: .8 });
+            grad(d, "radialGradient", id + "f", [[0, "#ffe0c4"], [1, "#f0b38c"]], { cx: .45, cy: .4, r: .7 });
+            var S = "url(#" + id + "s)", g = el("g", { "class": "astroIn" }, svg);
+            el("rect", { x: 80, y: 170, width: 170, height: 150, rx: 30, fill: "#c9cde0" }, g); // backpack
+            el("path", { d: "M110 360 L 100 392 H 150 L 148 330 Z", fill: S }, g); el("path", { d: "M190 330 L 186 392 H 238 L 226 360 Z", fill: S }, g); // legs
+            el("rect", { x: 92, y: 372, width: 64, height: 26, rx: 12, fill: C }, g); el("rect", { x: 182, y: 372, width: 64, height: 26, rx: 12, fill: C }, g); // boots
+            el("rect", { x: 100, y: 200, width: 140, height: 150, rx: 50, fill: S }, g); // body
+            el("rect", { x: 132, y: 240, width: 76, height: 52, rx: 12, fill: "#dfe3f2", stroke: "#a9aecb", "stroke-width": 3 }, g);
+            el("circle", { cx: 150, cy: 258, r: 7, fill: C }, g); el("circle", { cx: 172, cy: 258, r: 7, fill: Y }, g); el("circle", { cx: 194, cy: 258, r: 7, fill: "#4fb3ff" }, g);
+            el("rect", { x: 146, y: 274, width: 48, height: 8, rx: 4, fill: "#a9aecb" }, g);
+            el("rect", { x: 100, y: 318, width: 140, height: 14, fill: "#c9cde0" }, g);
+            el("path", { d: "M106 232 C 70 250 60 290 70 320", stroke: S, "stroke-width": 34, "stroke-linecap": "round", fill: "none" }, g); // left arm
+            el("circle", { cx: 70, cy: 324, r: 20, fill: C }, g);
+            el("path", { "class": "armR", d: "M232 232 C 270 230 290 200 300 170", stroke: S, "stroke-width": 34, "stroke-linecap": "round", fill: "none" }, g); // waving arm
+            el("circle", { cx: 302, cy: 162, r: 20, fill: C }, g);
+            // helmet
+            el("circle", { cx: 170, cy: 120, r: 104, fill: S }, g);
+            el("circle", { cx: 170, cy: 120, r: 104, fill: "none", stroke: "#a9aecb", "stroke-width": 5 }, g);
+            el("ellipse", { cx: 170, cy: 126, rx: 80, ry: 70, fill: "url(#" + id + "v)" }, g);
+            // face behind the visor
+            el("ellipse", { cx: 170, cy: 134, rx: 58, ry: 54, fill: "url(#" + id + "f)" }, g);
+            el("path", { d: "M112 120 C 116 76 220 70 228 122 C 210 100 190 96 170 104 C 150 92 126 100 112 120 Z", fill: "#5a3a2a" }, g);
+            el("ellipse", { cx: 148, cy: 136, rx: 8, ry: 11, fill: "#1b1440" }, g); el("ellipse", { cx: 192, cy: 136, rx: 8, ry: 11, fill: "#1b1440" }, g);
+            el("circle", { cx: 151, cy: 132, r: 3, fill: "#fff" }, g); el("circle", { cx: 195, cy: 132, r: 3, fill: "#fff" }, g);
+            el("ellipse", { cx: 134, cy: 156, rx: 10, ry: 6, fill: "#ff8a8a", opacity: .6 }, g); el("ellipse", { cx: 206, cy: 156, rx: 10, ry: 6, fill: "#ff8a8a", opacity: .6 }, g);
+            el("path", { d: "M156 160 Q 170 176 184 160 Q 170 168 156 160 Z", fill: "#8a2a2a", stroke: "#8a2a2a", "stroke-width": 3, "stroke-linejoin": "round" }, g);
+            // glass reflection
+            el("path", { d: "M110 96 C 120 70 150 60 176 60", stroke: "#fff", "stroke-width": 10, "stroke-linecap": "round", fill: "none", opacity: .55 }, g);
+            el("circle", { cx: 222, cy: 92, r: 7, fill: "#fff", opacity: .5 }, g);
+            // antenna
+            el("path", { d: "M226 36 L 246 4", stroke: "#a9aecb", "stroke-width": 5 }, g); el("circle", { "class": "ant", cx: 248, cy: 2, r: 9, fill: C }, g);
+          }
+          $$(".astro").forEach(astro);
+          for (i = 0; i <= 43; i++) el("line", { x1: i * 10, y1: 8, x2: i * 10, y2: i % 5 ? 16 : 22 }, $("#ticks"));
+
+          // ---------- lineup layout (true relative sizes) ----------
+          var E = 12, sizes = { mercury: .38, venus: .95, earth: 1, mars: .53, jupiter: 11.2, saturn: 9.45, uranus: 4.0, neptune: 3.88 };
+          var names = String(v("planets", "Mercury|4,879 km\nVenus|12,104 km\nEarth|12,742 km\nMars|6,779 km\nJupiter|139,820 km\nSaturn|116,460 km\nUranus|50,724 km\nNeptune|49,244 km")).split("\n");
+          var px = 250, cyL = 600, lbl = "", ldr = $("#leaders");
+          $$("#lineup .pl").forEach(function (s, j) {
+            var k = s.dataset.planet, r = sizes[k] * E, R = k === "saturn" ? 88 : k === "uranus" ? 150 : 170, box = 400 * r / R;
+            var half = k === "saturn" ? r * 2.3 : r; px += half;
+            s.style.left = (px - box / 2) + "px"; s.style.top = (cyL - box / 2) + "px"; s.style.width = box + "px"; s.style.height = box + "px";
+            var up = j % 2 === 0, ly = up ? cyL - Math.max(r, 40) - 150 : cyL + Math.max(r, 40) + 120, nm = (names[j] || "").split("|");
+            if (k === "jupiter" || k === "saturn" || k === "uranus" || k === "neptune") ly = up ? 330 : 830;
+            el("path", { "class": "ld", d: "M" + px + " " + (up ? cyL - r - 8 : cyL + r + 8) + " L" + px + " " + (up ? ly + 84 : ly - 10) }, ldr);
+            lbl += '<div class="lbl" style="left:' + px + 'px;top:' + ly + 'px"><b>' + (nm[0] || "") + "</b><span>" + (nm[1] || "") + "</span></div>";
+            px += half + (j < 4 ? 70 : 44);
+          });
+          $("#lblTxt").innerHTML = lbl;
+          $$(".ld").forEach(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+
+          // ---------- timeline ----------
+          var tl = gsap.timeline({ paused: true });
+          $$(".twk").forEach(function (s, j) { tl.to(s, { opacity: .2, duration: .7 + (j % 4) * .25, ease: "sine.inOut", yoyo: true, repeat: 11 }, (j % 6) * .2); });
+          tl.to("#starsA", { x: -60, duration: 17, ease: "none" }, 0).to("#starsB", { x: -120, duration: 17, ease: "none" }, 0);
+          $$(".corona").forEach(function (c) { tl.fromTo(c, { scale: .96, transformOrigin: "50% 50%" }, { scale: 1.04, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 11 }, 0); });
+          $$(".astroIn").forEach(function (a) { tl.fromTo(a, { y: 0, rotation: 0 }, { y: -18, rotation: 3, svgOrigin: "165 200", duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 9 }, 0); });
+          // S1 hero
+          tl.from("#sun1", { x: 600, y: 300, scale: .6, duration: 1.6, ease: "power3.out" }, 0)
+            .to("#sun1", { rotation: 8, duration: 4.3, ease: "none" }, 0)
+            .from("#s1-ep", { y: -30, opacity: 0, duration: .5 }, .4)
+            .from("#s1-q1 .w", { y: 80, opacity: 0, rotation: -6, duration: .55, stagger: .1, ease: "back.out(2)" }, .6)
+            .from("#s1-q2 .w", { y: 120, scale: .6, opacity: 0, duration: .7, stagger: .14, ease: "back.out(2.2)" }, 1.05)
+            .from("#astro", { x: -500, y: 200, rotation: -30, duration: 1.1, ease: "power3.out" }, .9)
+            .from("#earth1", { scale: 0, duration: .6, ease: "back.out(3)" }, 1.6)
+            .fromTo("#tape", { scaleX: 0 }, { scaleX: 1, duration: .8, ease: "power2.out" }, 1.9)
+            .from("#s1-here", { opacity: 0, x: -20, duration: .4 }, 2.3)
+            .to("#s1-q1, #s1-q2, #s1-ep, #s1-here", { opacity: 0, y: -50, duration: .35, ease: "power2.in" }, 3.95)
+            .to("#sun1", { x: -1700, scale: 2.4, duration: .7, ease: "power3.in" }, 3.65)
+            .to("#astro, #tape, #earth1", { x: -400, opacity: 0, duration: .4, ease: "power2.in" }, 3.9);
+          // S2 lineup: whip from the sun to the row of planets
+          tl.from("#sunEdge", { x: -300, duration: .8, ease: "power3.out" }, 4.3)
+            .from("#s2-head", { y: -40, opacity: 0, duration: .5, ease: "power3.out" }, 4.4)
+            .from("#s2-sub", { opacity: 0, duration: .5 }, 4.7)
+            .from("#lineup .pl", { scale: 0, opacity: 0, duration: .55, stagger: .1, ease: "back.out(2)" }, 4.5)
+            .to(".ld", { strokeDashoffset: 0, duration: .45, stagger: .1, ease: "power2.out" }, 5.1)
+            .from(".lbl", { opacity: 0, y: 14, duration: .35, stagger: .1 }, 5.35)
+            .to("#lineup, #lbls, #lblTxt", { scale: 1.03, transformOrigin: "30% 55%", duration: 2.4, ease: "none" }, 5.4)
+            .to("#s2", { x: 400, opacity: 0, duration: .4, ease: "power2.in" }, 7.65);
+          // S3 counter: sun lands, tiny earth beside it
+          tl.from("#sun3", { scale: .2, opacity: 0, rotation: -40, duration: .8, ease: "power3.out" }, 8.0)
+            .from("#earth3", { scale: 0, duration: .5, ease: "back.out(3)" }, 8.5)
+            .from("#s3-k", { opacity: 0, x: -30, duration: .4 }, 8.15)
+            .from("#s3-num", { opacity: 0, scale: .7, transformOrigin: "0% 50%", duration: .5, ease: "back.out(2)" }, 8.25)
+            .from("#s3-lab", { opacity: 0, y: 20, duration: .5 }, 8.6)
+            .from("#s3-bar .row", { opacity: 0, x: -30, duration: .4, stagger: .15 }, 9.0)
+            .from("#s3-bar .row i", { width: 0, duration: .9, stagger: .15, ease: "power3.out" }, 9.05);
+          var cv = { v: 0 }, target = +v("counter", 1300000);
+          tl.to(cv, { v: target, duration: 2.0, ease: "power3.out", onUpdate: function () { $("#s3-num").textContent = Math.round(cv.v).toLocaleString("en-US"); } }, 8.3)
+            .to("#s3", { y: -1080, duration: .5, ease: "power3.in" }, 11.0);
+          // S4 facts: cards rise from below (continuing the upward move)
+          tl.from("#s4-head", { y: 300, opacity: 0, duration: .55, ease: "power3.out" }, 11.5)
+            .from(".fact", { y: 700, duration: .7, stagger: .12, ease: "power3.out" }, 11.55)
+            .from(".fact b", { scale: .5, opacity: 0, duration: .4, stagger: .12, ease: "back.out(3)" }, 12.1)
+            .fromTo("#ray", { strokeDashoffset: 56 }, { strokeDashoffset: 0, duration: .4, ease: "none", repeat: 5 }, 12.0)
+            .from("#merc", { attr: { y: 150, height: 20 }, duration: 1.0, ease: "power2.out" }, 12.2)
+            .to("#ringF", { attr: { "stroke-dashoffset": 502.6 * .02 }, duration: 1.2, ease: "power3.out" }, 12.3)
+            .to(".fact", { scale: .9, opacity: 0, duration: .35, stagger: .05, ease: "power2.in" }, 14.25)
+            .to("#s4-head", { opacity: 0, duration: .3 }, 14.3);
+          // S5 end
+          tl.from("#moon5", { x: 400, rotation: 40, opacity: 0, duration: .8, ease: "power3.out" }, 14.6)
+            .from("#astro5", { x: 300, y: 300, rotation: 20, duration: .9, ease: "power3.out" }, 14.75)
+            .from("#s5-next", { opacity: 0, y: 20, duration: .4 }, 14.8)
+            .from("#s5-q", { opacity: 0, y: 40, duration: .55, ease: "power3.out" }, 14.95)
+            .from("#s5-ch", { opacity: 0, x: -30, duration: .45 }, 15.3)
+            .from("#s5-cta", { scale: .6, opacity: 0, duration: .5, ease: "back.out(2.5)" }, 15.5);
+          if (tl.duration() < 17) tl.to({}, { duration: 17 - tl.duration() });
+          window.__timelines["planets-science-explainer"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "historyId": "d81d6f50-2245-4bdc-92e9-56e0a7f51c78",
+  "currentRevision": "fd8695de-b497-4fd3-8ea0-435c64b11ad6",
+  "pendingChanges": false,
+  "files": {
+    "index.html": {
+      "hash": "4fa7f6532184581c305582f33aa6bbfb632e7908ba0786cb573902b45d0365c3",
+      "content": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/4f/4fa7f6532184581c305582f33aa6bbfb632e7908ba0786cb573902b45d0365c3"
+    },
+    "skill.yaml": {
+      "hash": "bcf9b9cae78a9d20f06674a016b46ab0210b87377d8ec0b6f7cbbe9cebd5d6f0",
+      "content": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/bc/bcf9b9cae78a9d20f06674a016b46ab0210b87377d8ec0b6f7cbbe9cebd5d6f0"
+    }
+  },
+  "revisions": {
+    "bd5f6ae2-4732-4357-b1b7-d8fa46c237da": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796903879818,
+      "endedAt": 1796903879820,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/30/30791552e70ec8a17cb2bd3b89937f400906453857e7a16b6189d2a7f8d62105",
+          "after": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/28/28382dd684497e94297546e463306265c97a8b87aab78e6149b6f553cf6b3e85"
+        }
+      }
+    },
+    "70efa5a1-83eb-4d0e-bde7-cc89494e23d2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796905266020,
+      "endedAt": 1796905266023,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/28/28382dd684497e94297546e463306265c97a8b87aab78e6149b6f553cf6b3e85",
+          "after": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/f4/f4be0de186afe3382fca587837936920b64b39a20c0f217d72cde212a8db6951"
+        },
+        "skill.yaml": {
+          "before": null,
+          "after": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/67/6771f19630611b12658b9f750c35bd939b59a516efa1ca0ade5b339021c471ab"
+        }
+      }
+    },
+    "fd8695de-b497-4fd3-8ea0-435c64b11ad6": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796906588885,
+      "endedAt": 1796906588889,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/f4/f4be0de186afe3382fca587837936920b64b39a20c0f217d72cde212a8db6951",
+          "after": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/4f/4fa7f6532184581c305582f33aa6bbfb632e7908ba0786cb573902b45d0365c3"
+        },
+        "skill.yaml": {
+          "before": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/67/6771f19630611b12658b9f750c35bd939b59a516efa1ca0ade5b339021c471ab",
+          "after": "/root/.cache/hyperframes/history/d81d6f50-2245-4bdc-92e9-56e0a7f51c78/blobs/bc/bcf9b9cae78a9d20f06674a016b46ab0210b87377d8ec0b6f7cbbe9cebd5d6f0"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "2f1e601f-de60-4373-ba2b-3524c1f79fdf",
+      "completedAt": 1796907300072,
+      "output": "/home/claude/skill-factory/films/_out/work/motion-film-travel-diary.v0.mp4",
+      "status": "completed",
+      "revision": "fd8695de-b497-4fd3-8ea0-435c64b11ad6"
+    },
+    "retainedRevisions": [
+      "fd8695de-b497-4fd3-8ea0-435c64b11ad6",
+      "70efa5a1-83eb-4d0e-bde7-cc89494e23d2"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

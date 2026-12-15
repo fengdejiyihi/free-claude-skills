@@ -1,0 +1,20 @@
+valley-scroll-journey self-check
+date: 2026-12-12
+command: python3 scripts/check.py examples/vael-ridge.json
+
+1. config
+  ok    12 required keys present
+  ok    text lengths checked: chapters[].title[] <= 22, chapters[].body <= 125, chapters[].name <= 8, cta_primary <= 22, brand <= 16
+2. colour
+  ok    text sits on fixed dark scrims; checked visually in the stills
+3. build
+  ok    out/vael-ridge/index.html is self-contained (2379 KB, no external requests)
+4. render
+  ok    1440x810 t=1.30s rendered, text inside the viewport
+  ok    1440x810 t=2.80s rendered, text inside the viewport
+  ok    1440x810 t=4.40s rendered, text inside the viewport
+  ok    1440x810 t=6.60s rendered, text inside the viewport
+  ok    390x844 t=2.80s rendered, text inside the viewport
+  ok    390x844 t=6.60s rendered, text inside the viewport
+
+CHECK OK

@@ -1,0 +1,200 @@
+{
+  "slug": "exploded-earbuds-hero",
+  "category": "work",
+  "kind": "generator",
+  "tier": "free",
+  "name_en": "Exploded Earbuds Hero",
+  "name_zh": "耳机爆炸图首屏",
+  "summary_en": "Open a wireless earbud in seven layers with a drag, then watch the parts click back into place.",
+  "summary_zh": "拖动拆开一只无线耳机，查看七层部件，再看它们依次扣回原位。",
+  "tagline_en": "From the first tap to the last millimetre of silicone.",
+  "tagline_zh": "从指尖触控到耳边的硅胶耳塞。",
+  "description_en": "Give visitors an earbud they can take apart. The touch plate lifts first, revealing a coin cell, a populated board and a copper coil inside a silver shell. Each label stays attached as the view turns.\n\nOne JSON file controls the name, finish, component captions, performance figures, camera angles and timing. A portrait layout leaves room for fingers by showing three key labels. A seven-second demo opens and closes the stack for visitors who prefer to watch.\n\nThe example is a single offline HTML file. The package includes the source, a rebuild prompt, a preview and desktop and phone stills.",
+  "description_zh": "让访客亲手拆开一只耳机。触控面板先移开，银色外壳里的电池、主板与铜线圈依次露出。镜头绕转时，每条引线都跟着对应部件移动。\n\n品牌、配色、零件参数、性能数字、机位和节奏都由一份 JSON 控制。竖屏只保留三个重点标注，给手指留出操作空间。七秒演示可自动走完拆解和合拢。\n\n示例是一个可离线运行的 HTML 文件。包内附源码、重建提示词、预览视频及桌面和手机视口截图。",
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "en": "Let shoppers pull our earbuds apart on the launch page.",
+      "zh": "新品页上想让顾客自己把耳机拆开看。"
+    },
+    {
+      "en": "Show where the driver sits inside the housing.",
+      "zh": "让大家看清驱动单元在外壳里的位置。"
+    },
+    {
+      "en": "Build a hands-on audio demo for a booth with no Wi-Fi.",
+      "zh": "展台没有网络，做一个能上手玩的耳机演示。"
+    },
+    {
+      "en": "Can the engineering labels follow the parts when I scroll?",
+      "zh": "滚动拆解时，能让参数标注跟着零件走吗？"
+    }
+  ],
+  "roles": [
+    {
+      "en": "Hardware designer",
+      "zh": "硬件设计师"
+    },
+    {
+      "en": "Product marketer",
+      "zh": "产品营销"
+    },
+    {
+      "en": "Exhibition producer",
+      "zh": "展览策划"
+    },
+    {
+      "en": "Web developer",
+      "zh": "网页开发者"
+    }
+  ],
+  "for_who": [
+    "Audio teams introducing a compact earbud concept",
+    "Designers explaining internal component placement",
+    "Exhibitors presenting on an offline display"
+  ],
+  "not_for": [
+    "Dimensioned engineering drawings or repair instructions",
+    "Exact replicas of a supplied CAD product without remodelling",
+    "Interactive 3D on devices without WebGL2"
+  ],
+  "inputs": [
+    {
+      "name": "brand",
+      "en": "Brand name",
+      "required": true,
+      "example": "Kestrel Audio"
+    },
+    {
+      "name": "product",
+      "en": "Short model name",
+      "required": true,
+      "example": "Arc One"
+    },
+    {
+      "name": "specs",
+      "en": "Three value and caption pairs",
+      "required": true,
+      "example": "10 mm / Dynamic driver"
+    },
+    {
+      "name": "labels",
+      "en": "Seven component and parameter pairs",
+      "required": true,
+      "example": "Battery / 58 mAh"
+    },
+    {
+      "name": "palette",
+      "en": "Surface, text and accent colours",
+      "required": false,
+      "example": "#caccca / #17191b / #ff5018"
+    },
+    {
+      "name": "capture_script",
+      "en": "Demo cues in milliseconds",
+      "required": false,
+      "example": "Open at 1200, hold at 3200, close at 4600"
+    }
+  ],
+  "outputs": [
+    "Responsive offline product hero with live 3D and projected labels",
+    "7 s 1440×810 60 fps H.264 preview",
+    "Static and animated WebP covers, three desktop views and a portrait phone view"
+  ],
+  "requirements": {
+    "runtime": [
+      "node>=18",
+      "esbuild@0.24.2 (npm)",
+      "three@0.169.0 (npm)",
+      "python>=3.9"
+    ],
+    "browser": false,
+    "api_keys": [],
+    "cost": "Free. All geometry and markings are generated locally in code.",
+    "optional": "Use Chrome, Playwright and Pillow for checks and media. FFmpeg and img2webp export previews and animated covers."
+  },
+  "faq": [
+    {
+      "q_en": "Can the visitor stop halfway?",
+      "q_zh": "可以停在拆到一半的位置吗？",
+      "a_en": "Yes. Drag the range to any point, pause playback or use the arrow keys to move in eighths.",
+      "a_zh": "可以。拖动进度条到任意位置，暂停演示，或用方向键每次移动八分之一。"
+    },
+    {
+      "q_en": "Can I use a different earbud shape?",
+      "q_zh": "能替换耳机造型吗？",
+      "a_en": "The JSON controls finishes, copy and motion. A new silhouette requires changes to the geometry and label anchors in the source.",
+      "a_zh": "JSON 可调材质颜色、文案和动作。改变轮廓需修改源码中的几何模型和标注锚点。"
+    },
+    {
+      "q_en": "Where do the specifications come from?",
+      "q_zh": "性能数据从哪里来？",
+      "a_en": "Arc One is a fictional design. Supply verified figures before using the page for a real product.",
+      "a_zh": "Arc One 是虚构产品。用于真实产品前请换成已核实的数据。"
+    },
+    {
+      "q_en": "How does it work on a phone?",
+      "q_zh": "手机上怎么操作？",
+      "a_en": "Swipe up to open or down to close. Portrait mode labels the battery, driver and tip and places specifications below the model.",
+      "a_zh": "上滑展开，下滑合拢。竖屏标出电池、驱动单元和耳塞，规格移到模型下方。"
+    },
+    {
+      "q_en": "Does the page need an internet connection?",
+      "q_zh": "打开页面需要联网吗？",
+      "a_en": "No. The HTML embeds the engine, geometry code and Latin fonts. Without WebGL2 the page presents the component list.",
+      "a_zh": "不需要。引擎、建模代码和拉丁字体都在 HTML 内。没有 WebGL2 时会显示部件清单。"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "PROMPT.md",
+    "package.json",
+    "src/page.html",
+    "src/app.js",
+    "src/model.js",
+    "src/base.js",
+    "scripts/build.py",
+    "scripts/check.py",
+    "scripts/media.py",
+    "scripts/capture_pw.js",
+    "scripts/rules.json",
+    "examples/kestrel-audio.json",
+    "out/kestrel-audio/index.html",
+    "out/preview.mp4",
+    "cover.anim.webp",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE",
+    "CHECK.txt"
+  ],
+  "runs_on": [
+    "Claude Code",
+    "Claude.ai (code execution)",
+    "Codex CLI",
+    "Cursor",
+    "any agent with Node + Python"
+  ],
+  "cover": "cover.webp",
+  "gallery": [
+    "gallery/01.webp",
+    "gallery/02.webp",
+    "gallery/03.webp",
+    "gallery/04-phone.webp"
+  ],
+  "format": {
+    "width": 1440,
+    "height": 810,
+    "responsive_min_width": 390,
+    "preview_duration_s": 7
+  },
+  "tested": {
+    "date": "2026-12-12",
+    "command": "python3 scripts/check.py examples/kestrel-audio.json",
+    "result": "CHECK OK"
+  },
+  "license": "MIT",
+  "version": "1.0.0",
+  "updated": "2026-12-12"
+}

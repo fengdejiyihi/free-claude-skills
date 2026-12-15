@@ -1,0 +1,66 @@
+{
+  "duration": 35,
+  "cues": [
+    {
+      "id": "sine",
+      "t": 0
+    },
+    {
+      "id": "lissajous",
+      "t": 4
+    },
+    {
+      "id": "pluck",
+      "t": 7.5
+    },
+    {
+      "id": "cube",
+      "t": 8
+    },
+    {
+      "id": "petals",
+      "t": 14
+    },
+    {
+      "id": "breath",
+      "t": 19.5
+    },
+    {
+      "id": "profile",
+      "t": 20
+    },
+    {
+      "id": "collapse",
+      "t": 26.5
+    },
+    {
+      "id": "silence",
+      "t": 27
+    },
+    {
+      "id": "burst",
+      "t": 28
+    },
+    {
+      "id": "artist",
+      "t": 30,
+      "type": "title",
+      "text": "LUMA VEX",
+      "end": 35
+    },
+    {
+      "id": "title",
+      "t": 30,
+      "type": "title",
+      "text": "AFTERGLOW",
+      "end": 35
+    },
+    {
+      "id": "date",
+      "t": 30,
+      "type": "title",
+      "text": "OUT FRIDAY",
+      "end": 35
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+import json, re, sys
+from pathlib import Path
+
+p = Path(sys.argv[1] if len(sys.argv)>1 else '.')
+doc = json.loads((p/'cues.json' if p.is_dir() else p).read_text())
+failed = []
+for c in doc['cues']:
+    if 'text' not in c and c.get('type') not in ('subtitle', 'title'):
+        continue
+    text = c['text'].strip()
+    zh = len(re.findall(r'[\u3400-\u9fff]', text))
+    en = len(re.findall(r'[A-Za-z0-9]', text))
+    need = max({'title':4,'subtitle':1.8}.get(c.get('type'),0), 1.5 + en/15 + zh/4.5)
+    hold = c['end'] - c['t']
+    print(f"{c['id']} {hold:.3f}s / required {need:.3f}s")
+    if not text or not (0 <= c['t'] < c['end'] <= doc['duration']) or hold + 1e-8 < need:
+        failed.append(c['id'])
+if failed:
+    sys.exit('Reading time failed: ' + ', '.join(failed))
+
+def stamp(t):
+    seconds, ms = divmod(round(1000*t),1000)
+    minutes, seconds = divmod(seconds,60)
+    return f'00:{minutes:02d}:{seconds:02d},{ms:03d}'
+
+subtitles = [c for c in doc['cues'] if c.get('type')=='subtitle']
+if subtitles:
+    dst = (p if p.is_dir() else p.parent)/'subtitles_en.srt'
+    dst.write_text(''.join(f"{i}\n{stamp(c['t'])} --> {stamp(c['end'])}\n{c['text']}\n\n"
+                           for i,c in enumerate(subtitles,1)),encoding='utf-8')

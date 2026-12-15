@@ -1,0 +1,102 @@
+{
+  "slug": "deck-marker-sketchnote",
+  "category": "create",
+  "kind": "slides",
+  "tier": "free",
+  "name_en": "Marker Sketchnote Deck",
+  "name_zh": "马克笔手绘笔记演示稿",
+  "summary_en": "Tell a team retrospective in 10 hand-drawn slides. Yellow highlights, a road map, a bar chart and a weekly timeline show how a release process changed. Edit in the browser, present full screen and export to PowerPoint or PDF.",
+  "summary_zh": "用 10 页手绘笔记讲清一次团队复盘。黄色荧光笔圈出重点，路线图、柱状图和一周时间线串起发布流程。可在网页里编辑、全屏演示，导出 PowerPoint 或 PDF。",
+  "tagline": {
+    "zh": "做一份黄黑马克笔手绘风的分享演示稿",
+    "en": "Make a yellow-and-black marker sketchnote slide deck"
+  },
+  "you_get": {
+    "zh": [
+      "用 10 页手绘笔记讲清一次团队复盘。黄色荧光笔圈出重点，路线图、柱状图和一周时间线串起发布流程。",
+      "每页配有可编辑的演讲者备注",
+      "内置编辑器和全屏演示，支持 PowerPoint 和 PDF 导出"
+    ],
+    "en": [
+      "Tell a team retrospective in 10 hand-drawn slides. Yellow highlights, a road map, a bar chart and a weekly timeline show how a release process changed.",
+      "Editable speaker notes on every slide",
+      "In-page editing, full-screen presentations and PowerPoint and PDF downloads"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "团队复盘和内部分享",
+      "工作坊和培训开场",
+      "轻松的方法论讲解"
+    ],
+    "en": [
+      "Team retros and internal talks",
+      "Workshop and training kick-offs",
+      "Friendly how-we-work explainers"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "正式的财报或投资人路演",
+      "需要大量照片的内容"
+    ],
+    "en": [
+      "Formal financial reports or investor pitches",
+      "Photo-heavy content"
+    ]
+  },
+  "style_tags": [
+    "Sketchnote",
+    "Hand-drawn",
+    "Highlighter",
+    "Doodle"
+  ],
+  "roles": [
+    {
+      "zh": "工程经理",
+      "en": "Engineering manager"
+    },
+    {
+      "zh": "培训讲师",
+      "en": "Workshop facilitator"
+    },
+    {
+      "zh": "产品经理",
+      "en": "Product manager"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "把我们从季度发布改到每周发布的经历做成手绘复盘，标出回滚率。",
+      "en": "Sketch our move from quarterly to weekly releases and highlight the rollback rate."
+    },
+    {
+      "zh": "用十页手绘笔记讲新人第一周的安排，最后留三张提醒便签。",
+      "en": "Map the first week for new hires in ten slides and end with three sticky notes."
+    },
+    {
+      "zh": "把五次用户访谈的发现做成工作坊开场，用柱状图比较常见问题。",
+      "en": "Open our workshop with findings from five interviews and chart the most common problems."
+    }
+  ],
+  "styles": null,
+  "version": "1.0.1",
+  "updated": "2026-12-12",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "duration_s": null,
+    "type": "deck"
+  },
+  "variables": [],
+  "tier_if_approved": "free"
+}

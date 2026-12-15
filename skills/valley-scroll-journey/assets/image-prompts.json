@@ -1,0 +1,22 @@
+{
+  "skill": "valley-scroll-journey",
+  "save_to": "~/skill-factory-images/web/valley-scroll-journey/",
+  "rules": [
+    "Original images only. Fictional place, fictional lodge. No text, logos, signs, watermarks, real landmarks or recognisable real mountains.",
+    "All 8 images show the SAME place: one alpine valley with a turquoise glacial river, larch and spruce forest, granite peaks with snow, and one long dark-timber lodge with a stone base and a pitched slate roof on a grassy shelf above the river, with two small cabins beside it.",
+    "Style for every image: cinematic landscape photograph, full-frame camera, natural light, fine detail, gentle film grain, no HDR look, no oversaturation, no people facing the camera.",
+    "Composition for the 16:9 images: keep the left 45% calm and darker (sky, shadowed slope or mist) because white headline text sits there; put the main subject in the right half; horizon in the upper third.",
+    "Composition for the 2:3 phone images: main subject in the top 55%; the bottom 40% calm and darker for text.",
+    "Largest size the image tool allows. File names exactly as below, PNG."
+  ],
+  "images": [
+    {"file": "01-dawn-wide.png", "ratio": "16:9", "prompt": "Dawn above a sea of low cloud filling an alpine valley. Viewpoint high on a ridge looking down the valley; snowy granite peaks catch the first peach and rose light, the sky shifts from deep blue at the top to warm apricot at the horizon, a low sun just rising behind a notch in the peaks on the right. In the right half, far below, the long timber lodge on its grassy shelf just above the cloud layer, two windows glowing faintly warm. Soft mist curls through dark spruce in the foreground lower left. Quiet, cold, still air."},
+    {"file": "02-noon-wide.png", "ratio": "16:9", "prompt": "Clear midday in the same alpine valley. Viewpoint low, about four metres above a wide turquoise glacial river that bends from the bottom right into the distance, with pale gravel banks and a narrow hiking trail along the right bank. Dense larch and spruce forest on both slopes, bright green meadow patches, a hanging glacier and snowfields on the peaks at the end of the valley under a deep blue sky with a few high clouds. Crisp light, small white water ripples, inviting and fresh."},
+    {"file": "03-dusk-wide.png", "ratio": "16:9", "prompt": "Dusk in the same alpine valley, alpenglow. Viewpoint from across the river, looking at the long dark-timber lodge on its grassy shelf in the right half of the frame; its windows glow warm amber, a thin line of wood smoke rises from the chimney, a long wooden table with lanterns on the terrace. Behind it the granite peaks glow pink and violet against a fading lilac and orange sky. The valley floor is already in soft blue shadow, a little mist on the river."},
+    {"file": "04-night-wide.png", "ratio": "16:9", "prompt": "Clear moonless night in the same alpine valley. The long timber lodge and its two cabins sit small in the lower right third, every window glowing warm orange, a faint warm light spilling onto the snow-dusted grass. Above, a dense starry sky with the Milky Way rising diagonally over the dark silhouettes of the peaks, faint blue starlight on the snowfields, deep navy sky. Long exposure feel, sharp stars, no light pollution, calm and remote."},
+    {"file": "01-dawn-phone.png", "ratio": "2:3", "prompt": "Same scene and light as 01-dawn-wide, recomposed vertically: snowy peaks catching first peach light and the lodge above the sea of cloud in the top half; the lower part is soft cloud and dark spruce, calm and darker."},
+    {"file": "02-noon-phone.png", "ratio": "2:3", "prompt": "Same scene and light as 02-noon-wide, recomposed vertically: the glacier and peaks at the top, the turquoise river bending toward the viewer through the middle; the lower part is shaded riverbank and forest, calm and darker."},
+    {"file": "03-dusk-phone.png", "ratio": "2:3", "prompt": "Same scene and light as 03-dusk-wide, recomposed vertically: the pink peaks and the glowing lodge with its lantern-lit terrace in the top half; the lower part is the river in blue shadow with a little mist, calm and darker."},
+    {"file": "04-night-phone.png", "ratio": "2:3", "prompt": "Same scene and light as 04-night-wide, recomposed vertically: the Milky Way and stars over the peaks fill the top half, the glowing lodge sits around the middle; the lower part is dark meadow, calm and darker."}
+  ]
+}

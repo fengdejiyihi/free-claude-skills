@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{TITLE}}</title>
+<!--FONTS: instrument-serif-latin-400-normal.woff2, instrument-serif-latin-400-italic.woff2, inter-latin-400-normal.woff2, dm-mono-latin-400-normal.woff2-->
+<style>
+/*FONT_FACES*/
+*{box-sizing:border-box}
+:root{--gap:5vw;--serif:'Instrument Serif',serif;--mono:'Dm Mono',monospace}
+body{margin:0;background:var(--dark);color:var(--ink);font:400 15px Inter,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+button{transition:opacity .2s,transform .25s}
+button:hover{opacity:.84}
+.capture *, .capture *::before, .capture *::after{transition:none!important}
+#stage,canvas,#still,#shade{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;touch-action:pinch-zoom}
+#still{object-fit:cover}
+#shade{background:linear-gradient(180deg,rgba(19,11,1,.52),transparent 22%,transparent 70%,rgba(16,8,2,.6)),linear-gradient(90deg,rgba(21,11,2,.53),rgba(21,11,2,.24) 32%,transparent 62%)}
+header,footer{position:absolute;left:var(--gap);right:var(--gap);display:flex;align-items:center;justify-content:space-between}
+header{top:max(env(safe-area-inset-top),5.2%)}footer{bottom:max(env(safe-area-inset-bottom),6%)}
+#home,#nav,#menu,#index,#hint,#book,.meta{display:flex;align-items:center}
+#home{font:400 clamp(28px,2.6vw,46px)/1 var(--serif);letter-spacing:-.025em;gap:.38em}
+#home svg{width:.96em;height:1.25em;color:var(--accent)}
+#nav{margin-left:auto;gap:3vw;font-size:14px}
+#nav button{position:relative;height:44px;text-shadow:0 1px 6px #241a10}
+#nav button:after{content:'';position:absolute;bottom:6px;left:0;width:100%;height:1px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
+#nav button:is(:hover,[aria-current=true]):after{transform:scaleX(1)}
+#menu{margin-left:3.6vw;width:46px;height:46px;border-radius:50%;border:1px solid #fff8;justify-content:center}
+#menu:hover,#book:hover{transform:scale(1.045)}
+main{position:absolute;top:50%;left:var(--gap);transform:translateY(-50%);width:48vw}
+.meta,#hint{text-transform:uppercase;font:400 12px var(--mono);letter-spacing:.18em;gap:16px}
+.meta b{height:1px;width:52px;background:var(--accent)}
+.meta time{color:var(--accent)}
+h1{font:400 min(10vw,21vh)/1.18 var(--serif);letter-spacing:-.032em;margin:.03em 0 .08em -.035em;white-space:nowrap;width:max-content;padding:0 .09em 0 .02em;overflow:hidden}
+h1 span{display:inline-block;white-space:pre}
+h1 i{font-weight:400;margin-left:.055em}
+h1 .word{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .1em;margin:0 -.1em}
+@media(min-aspect-ratio:86/100) and (min-width:701px) and (min-height:511px){
+ h1.long{font-size:min(8.45vw,14vh);margin:.16em 0 .23em -.035em}
+ h1.long i{display:block;margin:-.12em 0 0 .04em}
+ h1.long .space{display:none}
+}
+#detail{font-size:clamp(15px,1.18vw,20px);line-height:1.58;max-width:23em;margin:0;text-wrap:balance;text-shadow:0 1px 7px #28130280}
+#index{position:relative;--step:clamp(52px,4.6vw,80px);margin-left:calc(22px - var(--step)/2)}
+#index button{width:var(--step);height:46px;font:400 14px var(--mono);opacity:.78}
+#index button:is(:hover,[aria-current=true]){opacity:1}
+#marker{position:absolute;left:0;top:0;width:var(--step);height:100%;pointer-events:none}
+#marker:before{content:'';display:block;margin:auto;width:44px;height:44px;border:1px solid var(--accent);border-radius:50%}
+#hint{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;gap:12px;min-height:44px}
+#hint svg{color:var(--accent)}
+#book,#plan{border-radius:99px;background:var(--paper);color:var(--dark);height:56px;padding:0 26px;gap:26px;font-size:15px}
+dialog{color:var(--dark);background:var(--paper);border:0;border-radius:4px;padding:36px;width:min(90vw,410px);max-height:90dvh}
+dialog::backdrop{background:#190e0599;backdrop-filter:blur(8px)}
+dialog h2{font:400 42px/1.1 var(--serif);margin:0 26px 22px 0}
+.close{position:absolute;right:12px;top:12px;width:44px;height:44px;font-size:24px}
+#rooms button:not(.close){display:block;text-align:left;padding:15px 0;border-top:1px solid #27130333;width:100%;font:400 28px var(--serif)}
+label{display:block;margin-top:14px}
+input{display:block;padding:10px;margin-top:5px;border:1px solid #27130355;width:100%;background:transparent}
+#plan{background:var(--dark);color:var(--paper);width:100%;margin-top:20px}
+#message{font-size:14px;line-height:1.5;margin-bottom:0}
+@media(max-aspect-ratio:85/100),(max-width:700px){
+ :root{--gap:6vw}
+ #nav,#hint{display:none}
+ #shade{background:linear-gradient(180deg,#190d0599,transparent 23%,transparent 37%,#130b0577 60%,#160b04d6)}
+ header{top:max(4.6%,env(safe-area-inset-top))}
+ footer{bottom:max(4.6%,env(safe-area-inset-bottom))}
+ #home{font-size:30px}
+ main{width:88vw;transform:none;top:auto;bottom:18%}
+ h1{font-size:min(20vw,12vh);margin:.08em 0 .12em -.04em}
+ .meta{font-size:11px;gap:12px}
+ #detail{font-size:15px;max-width:22em}
+ #index{--step:clamp(35px,11.5vw,58px);margin-left:-4px}
+ #index button{font-size:12px}
+ #marker:before{width:min(9vw,40px);height:min(9vw,40px)}
+ #marker{display:grid;place-items:center}
+ #book{height:46px;padding:0 16px;gap:12px;font-size:13px}
+}
+@media(max-width:360px){#book{padding:0 11px;gap:6px}}
+@media(max-height:510px){
+ header{top:3%}footer{bottom:3%}#nav,#hint{display:none}
+ main{top:50%;transform:translateY(-50%);bottom:auto;width:58vw}
+ h1{font-size:16vh;margin:0}
+ #detail{font-size:13px;line-height:1.35}
+ .meta{font-size:10px}
+ #home{font-size:25px}#book{height:40px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<script id="config" type="application/json">{{CONFIG}}</script>
+<div id="stage">
+<img id="still" alt="" hidden>
+<canvas aria-hidden="true"></canvas>
+<div id="shade"></div>
+<header>
+<button id="home">
+<svg viewBox="0 0 36 46" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+<path d="M2 42V19a16 16 0 0 1 32 0v23zM6 38V19a12 12 0 0 1 24 0v19zM6 32h24M6 35h24M11 32a7 7 0 0 1 14 0M18 22V12m-4 11-3.4-7.4M22 23l3.4-7.4M11 25l-5-5m19 5 5-5M9 28l-3-1m21 1 3-1"/>
+</svg><span></span></button>
+<nav id="nav"></nav>
+<button id="menu" aria-haspopup="dialog"><svg width="22" height="12" stroke="currentColor" aria-hidden="true"><path d="M0 3H22M0 9H22"/></svg></button>
+</header>
+<main aria-live="polite" aria-atomic="true">
+<div class="meta"><span></span><b></b><time></time></div>
+<h1></h1><p id="detail"></p>
+</main>
+<footer>
+<nav id="index"><div id="marker"></div></nav>
+<button id="hint"><svg width="14" height="24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 1v21M1 16l6 6 6-6"/></svg><span></span></button>
+<button id="book" aria-haspopup="dialog"><span></span><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 15 15 2M3 2h12v12"/></svg></button>
+</footer>
+</div>
+<dialog id="rooms" aria-labelledby="directory"><button class="close">×</button><h2 id="directory"></h2></dialog>
+<dialog id="stay" aria-labelledby="stayTitle">
+<button class="close">×</button><h2 id="stayTitle"></h2>
+<form><label><span></span><input type="date" required></label><label><span></span><input type="date" required></label><label><span></span><input type="number" min="1" max="8" value="2" required></label><button id="plan"></button><p id="message" role="status"></p></form>
+</dialog>
+<script>{{SCRIPT}}</script>
+</body>
+</html>

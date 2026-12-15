@@ -1,0 +1,93 @@
+{
+  "slug": "motion-film-oscilloscope-music",
+  "aspects": [
+    [
+      1920,
+      1080
+    ]
+  ],
+  "duration": 35,
+  "version": "1.0.0",
+  "category": "create",
+  "tier": "pro",
+  "kind": "video",
+  "acts": false,
+  "name_en": "Oscilloscope Music Film",
+  "name_zh": "示波器音画短片",
+  "summary_en": "Make a 35-second music teaser with a green beam that draws in time with the track. A 120 BPM electronic score meets sampled vibraphone, celesta, plucked double bass and drums.",
+  "summary_zh": "做一条 35 秒的示波器音乐预告。绿光随 120 BPM 的电子乐变形，真实采样的颤音琴、钢片琴、拨奏低音提琴和架子鼓逐层进入。",
+  "about_en": "## What it makes\nA single point of light writes a music release across curved glass. In AFTERGLOW, a sine wave knots into a Lissajous figure, folds into a rotating cube and blooms into a face. One second of silence separates the face from the title.\n\n## Process\nChoose a final silhouette, trace its outline and map a new instrument to each change. Draw the trail from earlier positions, cut the room sound with the beam and bring the title in with the kick.\n\n## Environment\nA HyperFrames composition with GSAP and Canvas, a CPU rendering option, Python audio tools and FFmpeg. The first build downloads samples.\n\n## Tips\nGive the trace a short uppercase title. Use the two smaller lines for the artist and release date.\n\n## Notes\nThis instrumental example uses fictional release details. The shapes and original score share a cue sheet. Adapting another track involves marking its beats and changing the paths.",
+  "about_zh": "## 它做什么\n一束绿光在弧面玻璃上画出新歌预告。示例中，正弦波绕成利萨如图形，折成立方体，再开成花，花瓣伸出一张闭眼侧脸。一秒静默后，光点炸开成片名。\n\n## 流程\n先选出观众要记住的轮廓，再给每次形变配一件新乐器。用光点走过的位置重绘余辉，坍缩时切断混响，底鼓回来时展开字骨。\n\n## 环境\n使用 HyperFrames 工程、GSAP 和 Canvas，可用 CPU 渲染。声音由 Python 与 FFmpeg 合成，首次构建需联网下载采样。\n\n## 小贴士\n片名用简短的大写英文，上下两行分别放艺人和发行信息。\n\n## 说明\n示例为虚构单曲，无旁白。原创配乐和图形共用时间表。替换为其他歌曲时需要重新标记节拍并调整曲线。",
+  "price_en": "Pro",
+  "price_zh": "Pro 会员",
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "en": "Tease our electronic single TIDAL by drawing a wave that coils into a shell on an oscilloscope.",
+      "zh": "给我们的电子单曲 TIDAL 做一条示波器预告，让海浪卷成一枚贝壳。"
+    },
+    {
+      "en": "Open our technology conference with a green beam folding a prism into a microchip.",
+      "zh": "给科技发布会做开场，让绿色示波器光束把棱镜折成芯片。"
+    },
+    {
+      "en": "Make a 35-second math animation showing how two frequency ratios change a Lissajous curve.",
+      "zh": "给数学科普做 35 秒示波器动画，用两组频率比展示利萨如曲线的变化。"
+    }
+  ],
+  "prep": {
+    "en": [
+      {
+        "label": "Your material",
+        "text": "A short title, two lines of release copy and one subject the beam can draw."
+      },
+      {
+        "label": "Dependencies",
+        "text": "Bash, Node 22+, npm, curl, Python 3.12 with audio requirements, FFmpeg and FFprobe. Use Skia or HyperFrames with Chromium."
+      },
+      {
+        "label": "External costs",
+        "text": "No paid generation or voice service. The initial build fetches free recordings and runtime dependencies."
+      },
+      {
+        "label": "Output",
+        "text": "35 seconds at 1920×1080 and 30 fps with H.264 video and stereo AAC."
+      },
+      {
+        "label": "Last tested",
+        "text": "Local CPU canvas render and stereo mix took 2 min 7 s on 2026-12-13. Allow extra time for the first sample download."
+      }
+    ],
+    "zh": [
+      {
+        "label": "你需要提供",
+        "text": "短片名、两行发行信息和一个想让光束画出的主体。"
+      },
+      {
+        "label": "依赖项",
+        "text": "Bash、Node 22 以上、npm、curl、Python 3.12 与音频依赖、FFmpeg、FFprobe。可用 Skia 或 HyperFrames 加 Chromium。"
+      },
+      {
+        "label": "外部成本",
+        "text": "不调用付费生图或配音，首次运行需下载免费采样和运行依赖。"
+      },
+      {
+        "label": "产出",
+        "text": "35 秒，1920×1080，30 帧每秒，H.264 视频与 AAC 立体声。"
+      },
+      {
+        "label": "最近实测",
+        "text": "2026-12-13 本地 CPU 画布渲染与立体声混音约 2 分 7 秒，首次下载采样另需时间。"
+      }
+    ]
+  },
+  "license": "Written by the AI Relay team. HyperFrames Apache-2.0, GSAP Standard, IBM Plex Mono OFL, Skia host MIT. Versilian Studios VSCO 2 CE and VCSL, Neil Bickford celesta (CC0). MuldjordKit by Lars Muldjord via FreePats (CC BY 4.0). Audio tools adapted from lemo-opuscar (MIT). See NOTICE.",
+  "made_with": [
+    "agent",
+    "HyperFrames",
+    "CC0 instrument samples"
+  ]
+}

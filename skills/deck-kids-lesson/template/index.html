@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where does rain come from? — kids lesson deck</title>
+<style id="slideStyle">
+
+  :root { --navy:#1d2b53; --sky:#8fdcff; --blue:#2a7de1; --sun:#ffc928; --grass:#5cc46b; --coral:#ff6b6b; --purple:#7b5cff; --cream:#fff8ec; --pink:#ff8fb1; }
+  html, body { margin:0; padding:0; background:#1d2b53; }
+  body:not(.print) { overflow:hidden; width:100vw; height:100vh; }
+  .slide { width:1920px; height:1080px; position:relative; overflow:hidden; box-sizing:border-box; background:var(--cream); color:var(--navy);
+    font-family:'Nunito', 'Arial Rounded MT Bold', sans-serif; font-weight:700; }
+  body:not(.print) .slide { position:absolute; left:0; top:0; transform-origin:0 0; display:none; }
+  body:not(.print) .slide.active { display:block; }
+  body.print { background:#fff; }
+  body.print .slide { display:block; }
+  .art { position:absolute; left:0; top:0; width:1920px; height:1080px; z-index:1; overflow:visible; }
+  .t { position:absolute; z-index:2; }
+  h1, h2, p { margin:0; font-weight:inherit; }
+  .bal { font-family:'Baloo 2', 'Nunito', sans-serif; font-weight:800; letter-spacing:-.5px; }
+  .bal em, h1 em, h2 em { font-style:normal; color:var(--blue); }
+  h2.title { font-family:'Baloo 2', sans-serif; font-weight:800; font-size:100px; line-height:1; }
+  .pill { display:inline-block; font-family:'Nunito', sans-serif; font-weight:900; font-size:30px; letter-spacing:.06em; text-transform:uppercase; color:#fff; background:var(--coral); border-radius:40px; padding:8px 28px 10px; border:4px solid var(--navy); box-shadow:0 6px 0 var(--navy); }
+  .body { font-size:40px; line-height:1.3; }
+  .slide .card { background:#fff; border:5px solid var(--navy); border-radius:36px; box-shadow:0 10px 0 var(--navy); box-sizing:border-box; }
+  .pg { position:absolute; z-index:3; right:60px; bottom:40px; width:84px; height:84px; border-radius:50%; background:var(--sun); border:5px solid var(--navy);
+    display:flex; align-items:center; justify-content:center; font-family:'Baloo 2', sans-serif; font-weight:800; font-size:40px; box-shadow:0 6px 0 var(--navy); }
+
+:root{--acc:#2a7de1;--sans:'Nunito',sans-serif;--mono:monospace}
+.slide{--blue:var(--acc)}
+.slide.night{--cream:#19264d}
+.slide.night .art>rect:first-child[width="1920"]{fill:#19264d}
+.slide.night:not(.title)>.H:not(p), .slide.night:is(.waffle,.step,.closing) > p:not(.body:last-of-type),
+.slide.night:is(.step,.quiz) > p, .slide.night .lead{color:#fff!important}
+.slide.night.step p:last-of-type,.slide.night.waffle p:last-of-type{color:var(--navy)!important}
+.slide.night.activity>p,.slide.night.activity>div[style*="top:985px"]{color:white!important}
+.slide.night .H em,.slide.night.step p.body em{color:#90dbff}
+.slide.night.title .H em{color:var(--acc)}
+
+.slide [data-look=headline]{font-weight:800!important;letter-spacing:-.03em;font-family:var(--sans)!important}
+.slide [data-look=body]{font-weight:400!important;letter-spacing:normal;font-family:var(--sans)!important}
+.slide [data-look=accent],.slide [data-look=accent] em{color:var(--acc)!important;fill:var(--acc)!important}
+</style>
+<style>
+html,body{margin:0;padding:0;height:100%}
+body{overflow:hidden}
+body.print{overflow:auto;height:auto}
+:where(#deck,#deck *:not(.slide,.slide *)){box-sizing:border-box;margin:0;padding:0}
+
+[hidden],body:not(.editing) .editor,body:not(.reader) #pill,body:not(.present) #nav{display:none!important}
+#deck{height:100%;background:#f4f4f3;font:500 12px system-ui,sans-serif;color:#242321;--edge:#e4e3e0;--side:208px;--bar:60px}
+button{border:1px solid transparent;font:600 13px system-ui,sans-serif;cursor:pointer;background:none;color:inherit;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:0 11px;height:36px;white-space:nowrap}
+button:hover:not(:disabled){background:#0000000a}
+button:focus-visible,input:focus,textarea:focus{outline:2px solid #a94724;outline-offset:1px}
+button:disabled{opacity:.34;cursor:default}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#screen{height:100%;overflow:auto;overflow-anchor:none;scrollbar-width:thin}
+#stage{position:relative;inset:auto;height:auto;width:100%;max-width:1200px;margin:auto;padding:40px 0 92px}
+.sheet,.mini{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:13px;box-shadow:0 0 0 1px #dacfc0,0 9px 28px #3a260a0a}
+.slide{font-size:16px;text-align:left;white-space:normal;transform-origin:0 0;transform:scale(var(--zoom,1))}
+.reader #screen{padding:0 3vw}
+.reader .page+.page{margin-top:28px}
+#pill,#nav{display:flex;align-items:center;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:6px;gap:5px;background:#272625b5;color:white;border:1px solid #fff5;border-radius:16px;box-shadow:0 8px 28px #0002;backdrop-filter:blur(16px)}
+#pill button{min-width:77px;height:37px;border-radius:10px}
+#pill #edit{background:white;color:#211f1d}
+#pill #present:hover,#nav button:hover{background:#fff2}
+#bar,#tools,#railhead,#tools>div,#listcap{display:flex;align-items:center}
+#bar{height:var(--bar);background:white;padding:0 22px;border-bottom:1px solid var(--edge);gap:14px;position:relative;z-index:3}
+#bar .icon{width:17px}
+#notice{margin-right:auto;color:#67645f;font-size:11px}
+.divider{height:20px;width:1px;background:var(--edge)}
+#bar #play,#menu,#panel,.add,#toolsRail,#styles button,#papers button{background:white;border:1px solid var(--edge)}
+#bar #play:hover,#styles button:hover,#papers button:hover,.add:hover{background:#faf7f3;border-color:#b3aea7}
+#exports{position:relative}
+#bar #export{background:#242321;color:white}
+#bar #export:hover{background:#43413d}
+#menu,#message{position:absolute;right:0;top:44px;width:202px;padding:6px;border-radius:12px;box-shadow:0 10px 28px #18161022}
+#menu button{width:100%;justify-content:space-between}
+#menu small{font:500 11px var(--mono);color:#706c64}
+#message{background:white;color:#9f3411}
+#message:empty{display:none}
+#sidebar{position:absolute;top:var(--bar);bottom:0;width:var(--side);background:#fafafa;border-right:1px solid var(--edge);display:flex;flex-direction:column}
+#listcap{font-size:11px;color:#66635f;justify-content:space-between;padding:0 20px;flex:none;height:49px}
+#rail{overflow:auto;scrollbar-width:none;padding:0 14px 24px}
+.thumb{display:block;width:100%;height:auto;padding:8px;gap:0;margin-bottom:9px;border-radius:11px;font:500 11px system-ui;cursor:grab}
+.thumb[aria-current=true]{background:#ececeb;border-color:#aaa8a3}
+.thumb.over{box-shadow:inset 0 -3px var(--acc)}
+.thumb>*{pointer-events:none}
+.mini{display:block;border-radius:4px;box-shadow:0 0 0 1px #0002}
+.caption{display:flex;align-items:center;gap:8px;margin-top:8px;line-height:15px}
+.caption small{color:#777;font-size:11px}
+.caption span,#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editing #workspace{position:absolute;inset:var(--bar) 0 0 var(--side);padding:53px 0 0}
+.editing #screen{padding:0 118px 0 32px}
+.editing #stage{padding:11px 0 68px;max-width:1200px}
+#tools{position:absolute;inset:0 118px auto 32px;height:53px;justify-content:space-between;gap:14px;max-width:1200px;margin:auto}
+#tools>div{gap:6px;min-width:0}
+#crumb{flex:none;color:#706e6b}
+#tools #actions{flex:none}
+#actions button,#close,#toolsRail button,#nav button{padding:0;width:33px;height:33px}
+#actions .divider{margin-right:3px}
+.gap{height:76px;padding-bottom:6px;display:grid;place-items:center}
+.add{height:29px;width:34px;padding:0}
+#toolsRail{position:absolute;right:14px;top:50%;transform:translateY(-50%);border-radius:14px;box-shadow:0 6px 22px #0001;display:grid;gap:6px;padding:7px 4px;color:#686764}
+#toolsRail .icon{width:20px;height:20px}
+#toolsRail button{height:35px;width:34px}
+#toolsRail .divider{height:1px;width:24px;margin:2px auto}
+#panel{position:absolute;right:14px;top:16px;bottom:16px;width:300px;max-width:94vw;border-radius:17px;box-shadow:0 14px 42px #0001;padding:14px 18px;overflow:auto}
+#railhead{justify-content:space-between;font-size:14px;margin:0 -3px 18px 0}
+#panel p{color:#6b6760;line-height:1.55;margin-bottom:14px;overflow-wrap:anywhere}
+#panel h4{font-size:12px;margin:22px 0 12px}
+#styles button,#hits button{justify-content:flex-start;width:100%;margin-bottom:8px}
+#styles button{height:52px}
+#headline{font-size:19px;font-weight:800}
+#bodyText{font-size:15px;font-weight:400}
+#accentText{color:var(--acc)}
+#palette,#papers{display:flex;gap:12px;padding:2px}
+#palette button{width:34px;height:34px;border-radius:50%;background:var(--swatch)}
+#panel [aria-pressed=true]{outline:1.5px solid #242321;outline-offset:3px}
+#papers button{flex:1}
+#papers #dark{background:#242321;color:white}
+textarea,input{background:white;border:1px solid #d9d7d3;border-radius:9px;width:100%;padding:11px;font:400 14px/1.55 system-ui;color:inherit}
+textarea{height:calc(100vh - 245px);min-height:90px;resize:none}
+#hits{margin-top:14px}
+#hits button{white-space:normal;height:auto;min-height:38px;text-align:left;padding:8px;font-size:12px;overflow-wrap:anywhere}
+[contenteditable]{cursor:text;caret-color:var(--acc)}
+[contenteditable]:empty{min-width:8px;min-height:1em}
+[contenteditable]:hover,[contenteditable]:focus{outline:2px solid var(--acc);outline-offset:5px}
+[contenteditable]:hover:not(:focus){outline-style:dashed}
+.chart-edit{position:absolute;white-space:nowrap;min-width:30px}
+.reader #workspace{height:100%}
+.present #deck{background:black}
+.present #screen{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.present #stage{width:min(100vw,177.77778vh);max-width:none;padding:0}
+.present .page:not(.current){display:none}
+.present .sheet{box-shadow:none;border-radius:0}
+#nav{bottom:18px;padding:5px 9px;font-size:12px;background:#232222b8}
+#nav #exit{width:auto;padding:0 9px;font-size:12px}
+#count{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.print #deck,.print #workspace,.print #screen{display:contents}
+.print #stage{padding:0;max-width:none}
+.print .slide{transform:none}
+@media(max-width:900px){
+ #deck{--side:150px}
+ #bar{gap:3px;padding:0 8px}
+ #bar button{padding:0 7px}
+ .editing #screen{padding:0 72px 0 15px}
+ #tools{left:15px;right:72px}
+ #crumb,#sort{display:none}
+}
+@media(max-width:650px){
+ #deck{--side:0px;--bar:80px}
+ #sidebar,#bar .divider,#tools>div:first-child{display:none}
+ #bar{flex-wrap:wrap;justify-content:center}
+ #notice{width:100%;text-align:center}
+ #bar button{padding:0 5px;font-size:12px;gap:3px}
+ #bar .icon{width:14px}
+ #play .icon,#export .icon{display:none}
+ #tools{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc7ff"/><stop offset=".7" stop-color="#bdeeff"/><stop offset="1" stop-color="#e8fbff"/></linearGradient>
+    <linearGradient id="dropG" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#8fe3ff"/><stop offset=".55" stop-color="#3fa8f5"/><stop offset="1" stop-color="#1f6fd8"/></linearGradient>
+    <radialGradient id="sunG" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#ffd23a"/><stop offset="1" stop-color="#ffaa1d"/></radialGradient>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fb7f0"/><stop offset="1" stop-color="#1f6fd8"/></linearGradient>
+    <linearGradient id="mtnA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9a8ff"/><stop offset="1" stop-color="#d8ccff"/></linearGradient>
+    <linearGradient id="mtnB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c8fe0"/><stop offset="1" stop-color="#8fb8f0"/></linearGradient>
+    <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ee07a"/><stop offset="1" stop-color="#5cc46b"/></linearGradient>
+    <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc46b"/><stop offset="1" stop-color="#36a35a"/></linearGradient>
+    <linearGradient id="cloudG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f8ff"/><stop offset="1" stop-color="#cfe6ff"/></linearGradient>
+    <linearGradient id="greyCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9eefb"/><stop offset="1" stop-color="#a9b8d8"/></linearGradient>
+    <linearGradient id="iceG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#9fdcf5"/></linearGradient>
+    <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".5" stop-color="#e9f6ff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity=".9"/></linearGradient>
+    <radialGradient id="bgDots" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <pattern id="confetti" width="160" height="160" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="30" r="7" fill="#ffc928"/><rect x="90" y="20" width="16" height="8" rx="4" fill="#ff6b6b" transform="rotate(30 98 24)"/>
+      <circle cx="130" cy="100" r="6" fill="#7b5cff"/><rect x="40" y="110" width="16" height="8" rx="4" fill="#5cc46b" transform="rotate(-25 48 114)"/>
+      <path d="M100 140 l6 -12 l6 12z" fill="#2a7de1"/>
+    </pattern>
+    <pattern id="dotsBg" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="4" fill="#1d2b53" opacity=".06"/><circle cx="40" cy="40" r="4" fill="#1d2b53" opacity=".06"/></pattern>
+  </defs>
+</svg>
+
+<div id="deck">
+  <header id="bar" class="editor">
+    <span id="notice"></span>
+    <button id="undo"></button><button id="redo"></button><i class="divider"></i>
+    <button id="language"></button><button id="done"></button><button id="play"></button>
+    <div id="exports">
+      <button id="export" aria-expanded="false" aria-controls="menu"></button>
+      <div id="menu" hidden>
+        <button id="pptx">PowerPoint <small>.pptx</small></button>
+        <button id="pdf">PDF <small>.pdf</small></button>
+      </div>
+      <div id="message" role="status"></div>
+    </div>
+  </header>
+  <aside id="sidebar" class="editor">
+    <div id="listcap"><span id="total"></span><span id="sort"></span></div>
+    <div id="rail"></div>
+  </aside>
+  <main id="workspace">
+    <div class="editor" id="tools">
+      <div><span id="crumb"></span><strong id="title"></strong></div>
+      <div id="actions">
+        <button id="speaker"></button><i class="divider"></i><button id="up"></button><button id="down"></button>
+        <button id="duplicate"></button><button id="delete"></button>
+      </div>
+    </div>
+    <div id="screen"><div id="stage"></div></div>
+    <div id="toolsRail" class="editor">
+      <button id="find"></button><button id="text"></button><i class="divider"></i>
+      <button id="theme"></button><button id="notes"></button>
+    </div>
+    <aside id="panel" class="editor" hidden>
+      <div id="railhead"><strong id="panelTitle"></strong><button id="close"></button></div>
+      <div id="styles"><p id="hint"></p><button id="headline"></button><button id="bodyText"></button><button id="accentText"></button></div>
+      <div id="colors"><h4 id="colorLabel"></h4><div id="palette"></div><h4 id="paperLabel"></h4><div id="papers"><button id="light"></button><button id="dark"></button></div></div>
+      <div id="memo"><p id="subject"></p><textarea id="note" spellcheck="false"></textarea></div>
+      <div id="search"><input type="search" id="query"><div id="hits"></div></div>
+    </aside>
+  </main>
+  <div id="pill"><button id="edit"></button><button id="present"></button></div>
+  <div id="nav"><button id="prev"></button><output id="count"></output><button id="next"></button><i class="divider"></i><button id="exit"></button></div>
+</div>
+<script src="vendor/media.js"></script>
+<script src="vendor/pptxgen.bundle.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+
+<script>
+
+/* =====================================================================
+   DECK DATA — edit this object only.
+   *word* = blue highlight word · \n = line break
+   ===================================================================== */
+const DECK = {
+  lesson: "Science · Lesson 4",
+  class: "Class 3B · Ms. Okafor",
+  slides: [
+    { notes: "Ask where the last puddle they saw might have gone. Introduce Drip and invite the class to follow one drop on its journey.", type: "title",
+      tag: "Science · Ages 7–10",
+      title: "Where does\n*rain* come from?",
+      sub: "A trip around the water cycle with Drip",
+      teacher: "Ms. Okafor · Class 3B" },
+    { notes: "Let each table pick one question. Ask them to listen for clues and share their answer at the end.", type: "goals",
+      title: "Today we'll find out…",
+      items: [
+        { text: "Why puddles disappear on sunny days", icon: "sun" },
+        { text: "How clouds are made", icon: "cloud" },
+        { text: "Why rain falls down", icon: "rain" },
+        { text: "Where the water goes next", icon: "sea" }
+      ],
+      drip: "Hi! I'm Drip. Follow me!" },
+    { notes: "Water moves between places and changes state. The dinosaur story is a way to imagine how long water has circulated.", type: "fact",
+      tag: "Wow fact!",
+      text: "The water in your glass may once have been drunk by a *dinosaur*!",
+      sub: "Earth keeps using the same water again and again — for millions of years." },
+    { notes: "Compare two wet towels, one in the sun and one in the shade. Ask which dries first. Water vapour is invisible.", type: "step",
+      tag: "Step 1",
+      title: "Evaporation",
+      say: "ee-vap-or-AY-shun",
+      text: "The sun warms up seas, lakes and puddles. Tiny bits of water float up into the sky as an invisible gas called *water vapour*.",
+      tip: "That's why wet washing dries in the sun!" },
+    { notes: "Have pupils name a solid, a liquid and a gas. The visible mist above a kettle is made of tiny liquid droplets.", type: "states",
+      title: "Water can change *shape*!",
+      cols: [
+        { kind: "ice", head: "Solid", text: "Ice, snow and hail. Cold and hard.", color: "#8fdcff" },
+        { kind: "water", head: "Liquid", text: "Rain, rivers and the sea. It flows!", color: "#2a7de1" },
+        { kind: "steam", head: "Gas", text: "Water vapour. Invisible and floaty.", color: "#7b5cff" }
+      ] },
+    { notes: "Count a row, then the whole grid. The drops are a simplified model. The last drop stands for other fresh water, which can still need treatment.", type: "waffle",
+      title: "Where is Earth's *water*?",
+      sub: "If all of Earth's water were 100 drops…",
+      groups: [
+        { n: 97, label: "Salty seas & oceans", color: "#2a7de1" },
+        { n: 2, label: "Frozen ice", color: "#bdeeff" },
+        { n: 1, label: "Fresh water we can drink", color: "#ffc928" }
+      ],
+      note: "Only 1 drop out of 100! Let's not waste it." },
+    { notes: "Ask for a second journey Drip could have taken. Which parts of the story require freezing or melting?", type: "quote",
+      quote: "I've been a cloud, a puddle, a snowflake and a cup of tea. And I'm older than the mountains!",
+      who: "Drip",
+      role: "Raindrop · about 4 billion years old" },
+    { notes: "Trace the arrows together. Pause at the cloud and explain that cooling vapour forms tiny droplets which can join and fall.", type: "cycle",
+      title: "The water *cycle*",
+      steps: [
+        { head: "Evaporation", text: "Sun warms water — it rises" },
+        { head: "Condensation", text: "Vapour cools into clouds" },
+        { head: "Precipitation", text: "Clouds get heavy — rain!" },
+        { head: "Collection", text: "Water flows back to the sea" }
+      ] },
+    { notes: "Invite a vote before revealing B, precipitation. Ask why the other two words describe different stages.", type: "quiz",
+      tag: "Quick quiz!",
+      question: "What do we call water falling from the clouds?",
+      options: ["Evaporation", "Precipitation", "Condensation"],
+      answer: 1,
+      hint: "Hint: it starts with a P…" },
+    { notes: "Have an adult handle the jar. Add colour slowly and watch it sink. This models droplets falling, not the full process of cloud formation.", type: "activity",
+      tag: "Try it at home",
+      title: "Make a rain cloud\nin a *jar*",
+      materials: [ ["jar", "A big glass jar"], ["water", "Water"], ["foam", "Shaving foam"], ["dropper", "Blue food colour + dropper"] ],
+      steps: [ "Fill the jar ¾ with water.", "Squirt a foam ‘cloud’ on top.", "Drip blue colour onto the cloud.", "Watch it ‘rain’ when the cloud is full!" ],
+      safety: "Ask a grown-up to help you." },
+    { notes: "Invite each pupil to draw the next stop on the journey. Collect one question about the sea for next time.", type: "closing",
+      title: "Great job,\nwater *scientists*!",
+      sub: "Next lesson: Why is the sea salty?",
+      badge: "Water Cycle Expert" }
+  ]
+};
+
+/* ======================= helpers ======================= */
+const NAVY = '#1d2b53', BLUE = '#2a7de1', SUN = '#ffc928', GRASS = '#5cc46b', CORAL = '#ff6b6b', PURPLE = '#7b5cff', CREAM = '#fff8ec', PINK = '#ff8fb1';
+let _s = 9;
+const seed = n => { _s = n * 6007 % 2147483647 || 1; };
+const rnd = () => { _s = _s * 16807 % 2147483647; return (_s - 1) / 2147483646; };
+const f1 = n => Math.round(n * 10) / 10;
+const md = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<em>$1</em>').replace(/\n/g, '<br>');
+const O = (w = 5) => ` stroke="${NAVY}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const svg = inner => `<svg class="art" viewBox="0 0 1920 1080">${inner}</svg>`;
+const pg = i => `<div class="pg">${i + 1}</div>`;
+const R = {};
+
+/* ---------- characters ---------- */
+function drip(x, y, s, o = {}) {
+  const pose = o.pose || 'wave', mood = o.mood || 'happy';
+  let g = '';
+  // arms behind body
+  const arms = {
+    wave: ['M-70 40 Q-120 50 -130 90', 'M70 30 Q120 0 128 -50', [-132, 96], [130, -58]],
+    cheer: ['M-70 30 Q-120 0 -128 -50', 'M70 30 Q120 0 128 -50', [-130, -58], [130, -58]],
+    point: ['M-70 40 Q-120 50 -130 90', 'M72 40 Q130 40 170 20', [-132, 96], [178, 16]],
+    hips: ['M-72 40 Q-120 60 -80 90', 'M72 40 Q120 60 80 90', [-78, 92], [78, 92]],
+  }[pose];
+  g += `<path d="${arms[0]}" fill="none"${O(14)}/><path d="${arms[1]}" fill="none"${O(14)}/>`;
+  g += `<path d="${arms[0]}" fill="none" stroke="#3fa8f5" stroke-width="6" stroke-linecap="round"/><path d="${arms[1]}" fill="none" stroke="#3fa8f5" stroke-width="6" stroke-linecap="round"/>`;
+  g += `<circle cx="${arms[2][0]}" cy="${arms[2][1]}" r="15" fill="#5cc0fa"${O(5)}/><circle cx="${arms[3][0]}" cy="${arms[3][1]}" r="15" fill="#5cc0fa"${O(5)}/>`;
+  // feet
+  g += `<ellipse cx="-34" cy="118" rx="28" ry="14" fill="#1f6fd8"${O(5)}/><ellipse cx="34" cy="118" rx="28" ry="14" fill="#1f6fd8"${O(5)}/>`;
+  // body
+  const body = 'M0 -150 C34 -96 92 -36 92 30 C92 88 50 118 0 118 C-50 118 -92 88 -92 30 C-92 -36 -34 -96 0 -150Z';
+  g += `<path d="${body}" fill="url(#dropG)"${O(6)}/>`;
+  g += `<path d="M60 -10 C80 30 76 80 30 104 C64 96 86 70 84 30 C82 10 74 -4 60 -10Z" fill="#1f6fd8" opacity=".35"/>`;
+  g += `<ellipse cx="-44" cy="-40" rx="14" ry="30" fill="#fff" opacity=".85" transform="rotate(28 -44 -40)"/><circle cx="-30" cy="-84" r="7" fill="#fff" opacity=".85"/>`;
+  // face
+  const ey = 12;
+  if (mood === 'wink') g += `<path d="M-46 ${ey} q14 -12 28 0" fill="none"${O(6)}/>`;
+  else g += `<ellipse cx="-30" cy="${ey}" rx="17" ry="21" fill="#fff"${O(4)}/><circle cx="-26" cy="${ey + 4}" r="10" fill="${NAVY}"/><circle cx="-22" cy="${ey - 1}" r="4" fill="#fff"/>`;
+  g += `<ellipse cx="30" cy="${ey}" rx="17" ry="21" fill="#fff"${O(4)}/><circle cx="26" cy="${ey + 4}" r="10" fill="${NAVY}"/><circle cx="30" cy="${ey - 1}" r="4" fill="#fff"/>`;
+  g += `<path d="M-48 ${ey - 32} q16 -10 30 -2 M18 ${ey - 34} q16 -8 30 2" fill="none"${O(5)}/>`;
+  g += `<ellipse cx="-58" cy="${ey + 36}" rx="13" ry="8" fill="${PINK}" opacity=".8"/><ellipse cx="58" cy="${ey + 36}" rx="13" ry="8" fill="${PINK}" opacity=".8"/>`;
+  g += mood === 'wow' ? `<ellipse cx="0" cy="${ey + 50}" rx="14" ry="18" fill="#7a1f3a"${O(5)}/>` :
+    `<path d="M-26 ${ey + 36} Q0 ${ey + 74} 26 ${ey + 36} Z" fill="#7a1f3a"${O(5)}/><path d="M-12 ${ey + 54} Q0 ${ey + 46} 12 ${ey + 54} Q0 ${ey + 64} -12 ${ey + 54}Z" fill="${CORAL}"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s}) rotate(${o.rot || 0})">${g}</g>`;
+}
+function kid(x, y, s, o = {}) {
+  const pose = o.pose || 'wave', skin = o.skin || '#a8693f', coat = o.coat || SUN;
+  let g = '';
+  // legs + boots
+  g += `<path d="M-30 180 L-34 270 M30 180 L36 270" fill="none"${O(36)}/><path d="M-30 180 L-34 270 M30 180 L36 270" fill="none" stroke="#3b5fb0" stroke-width="26" stroke-linecap="round"/>`;
+  g += `<path d="M-62 262 L-10 262 L-8 300 L-66 300 Q-72 280 -62 262Z" fill="${CORAL}"${O(5)}/><path d="M12 262 L64 262 Q74 280 68 300 L10 300Z" fill="${CORAL}"${O(5)}/>`;
+  // arms
+  const arms = {
+    wave: ['M-58 70 Q-90 130 -80 186', 'M58 70 Q110 30 116 -40', [-80, 196], [118, -52]],
+    point: ['M-58 70 Q-90 130 -80 186', 'M58 70 Q130 70 190 40', [-80, 196], [200, 36]],
+    think: ['M-58 70 Q-90 130 -80 186', 'M58 70 Q96 130 36 60', [-80, 196], [30, 46]],
+    cheer: ['M-58 70 Q-110 30 -116 -40', 'M58 70 Q110 30 116 -40', [-118, -52], [118, -52]],
+    hold: ['M-58 70 Q-80 150 -24 150', 'M58 70 Q80 150 24 150', [-18, 150], [18, 150]],
+  }[pose];
+  g += `<path d="${arms[0]}" fill="none"${O(40)}/><path d="${arms[1]}" fill="none"${O(40)}/>`;
+  g += `<path d="${arms[0]}" fill="none" stroke="${coat}" stroke-width="30" stroke-linecap="round"/><path d="${arms[1]}" fill="none" stroke="${coat}" stroke-width="30" stroke-linecap="round"/>`;
+  // coat body
+  g += `<path d="M-60 60 Q0 40 60 60 L78 200 Q0 214 -78 200Z" fill="${coat}"${O(6)}/>`;
+  g += `<path d="M0 58 L0 206" fill="none"${O(4)}/><circle cx="-14" cy="100" r="6" fill="${NAVY}"/><circle cx="-14" cy="140" r="6" fill="${NAVY}"/><circle cx="-14" cy="180" r="6" fill="${NAVY}"/>`;
+  g += `<path d="M30 140 L62 140 L62 170 L30 170Z" fill="none"${O(4)}/>`;
+  g += `<path d="M-50 58 Q-60 20 -30 10 L30 10 Q60 20 50 58 Q0 74 -50 58Z" fill="#ffb01f"${O(5)}/>`;
+  g += `<circle cx="${arms[2][0]}" cy="${arms[2][1]}" r="17" fill="${skin}"${O(5)}/><circle cx="${arms[3][0]}" cy="${arms[3][1]}" r="17" fill="${skin}"${O(5)}/>`;
+  // head
+  g += `<path d="M-14 30 L-14 54 L14 54 L14 30Z" fill="${skin}"${O(5)}/>`;
+  // hair back puffs
+  [[-62, -40, 34], [-50, -84, 36], [-10, -108, 38], [36, -100, 36], [64, -60, 34], [-68, 4, 28], [70, -10, 28]].forEach(([cx, cy, r]) => g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#2a1a14"${O(5)}/>`);
+  g += `<ellipse cx="0" cy="-26" rx="64" ry="66" fill="${skin}"${O(6)}/>`;
+  g += `<path d="M-64 -40 Q-50 -96 0 -96 Q50 -96 66 -40 Q40 -66 10 -60 Q-20 -76 -64 -40Z" fill="#2a1a14"/>`;
+  // bow
+  g += `<path d="M40 -92 L70 -112 L72 -76Z M40 -92 L10 -114 L8 -76Z" fill="${CORAL}"${O(4)}/><circle cx="40" cy="-94" r="9" fill="${CORAL}"${O(4)}/>`;
+  // face
+  g += `<ellipse cx="-24" cy="-22" rx="9" ry="12" fill="${NAVY}"/><ellipse cx="24" cy="-22" rx="9" ry="12" fill="${NAVY}"/><circle cx="-21" cy="-26" r="3.5" fill="#fff"/><circle cx="27" cy="-26" r="3.5" fill="#fff"/>`;
+  g += o.mood === 'think' ? `<path d="M-10 18 Q4 12 16 20" fill="none"${O(5)}/>` : `<path d="M-22 10 Q0 36 22 10Z" fill="#7a1f3a"${O(5)}/>`;
+  g += `<ellipse cx="-42" cy="4" rx="11" ry="7" fill="${CORAL}" opacity=".55"/><ellipse cx="42" cy="4" rx="11" ry="7" fill="${CORAL}" opacity=".55"/>`;
+  g += `<path d="M-38 -48 q12 -8 24 -2 M14 -50 q12 -6 24 2" fill="none"${O(4.5)}/>`;
+  return `<g transform="translate(${x} ${y}) scale(${o.flip ? -s : s} ${s})">${g}</g>`;
+}
+function sunFace(x, y, r, o = {}) {
+  let g = '';
+  for (let k = 0; k < 12; k++) { const a = k * 30 * Math.PI / 180, a1 = a - .13, a2 = a + .13;
+    g += `<path d="M${f1(Math.cos(a1) * r * 1.12)} ${f1(Math.sin(a1) * r * 1.12)} L${f1(Math.cos(a) * r * 1.5)} ${f1(Math.sin(a) * r * 1.5)} L${f1(Math.cos(a2) * r * 1.12)} ${f1(Math.sin(a2) * r * 1.12)}Z" fill="#ffb01f"${O(5)}/>`; }
+  g += `<circle r="${r}" fill="url(#sunG)"${O(6)}/>`;
+  if (o.face !== false) {
+    const e = r * .28;
+    g += o.shades ? `<path d="M${-e * 2} ${-e * .6} L${e * 2} ${-e * .6} L${e * 1.8} ${e * .3} Q${e} ${e * .8} ${e * .2} ${e * .1} L${-e * .2} ${e * .1} Q${-e} ${e * .8} ${-e * 1.8} ${e * .3}Z" fill="${NAVY}"/>` :
+      `<ellipse cx="${-e}" cy="${-e * .3}" rx="${r * .08}" ry="${r * .11}" fill="${NAVY}"/><ellipse cx="${e}" cy="${-e * .3}" rx="${r * .08}" ry="${r * .11}" fill="${NAVY}"/>`;
+    g += `<path d="M${-e * .9} ${e * .7} Q0 ${e * 1.7} ${e * .9} ${e * .7}" fill="none"${O(r * .06)}/>`;
+    g += `<ellipse cx="${-e * 1.6}" cy="${e * .6}" rx="${r * .1}" ry="${r * .06}" fill="${CORAL}" opacity=".6"/><ellipse cx="${e * 1.6}" cy="${e * .6}" rx="${r * .1}" ry="${r * .06}" fill="${CORAL}" opacity=".6"/>`;
+  }
+  return `<g transform="translate(${x} ${y})">${g}</g>`;
+}
+function cloud(x, y, s, o = {}) {
+  const fill = o.grey ? 'url(#greyCloud)' : 'url(#cloudG)';
+  let g = `<path d="M-150 60 C-200 60 -200 -10 -140 -10 C-150 -70 -70 -90 -40 -50 C-20 -110 80 -110 90 -40 C150 -60 190 0 150 30 C190 50 170 60 140 60Z" fill="${fill}"${O(6)}/>`;
+  g += `<path d="M-150 58 L140 58" stroke="#bcd8f5" stroke-width="10" opacity=".6"/>`;
+  if (o.face !== false) {
+    g += `<ellipse cx="-34" cy="6" rx="9" ry="12" fill="${NAVY}"/><ellipse cx="34" cy="6" rx="9" ry="12" fill="${NAVY}"/><circle cx="-31" cy="2" r="3.5" fill="#fff"/><circle cx="37" cy="2" r="3.5" fill="#fff"/>`;
+    g += o.sleepy ? `<path d="M-14 30 Q0 22 14 30" fill="none"${O(4.5)}/>` : `<path d="M-16 24 Q0 42 16 24" fill="none"${O(5)}/>`;
+    g += `<ellipse cx="-60" cy="28" rx="12" ry="7" fill="${PINK}" opacity=".7"/><ellipse cx="60" cy="28" rx="12" ry="7" fill="${PINK}" opacity=".7"/>`;
+  }
+  return `<g transform="translate(${x} ${y}) scale(${s})">${g}</g>`;
+}
+function rain(x, y, w, h, n = 12) {
+  let g = '';
+  for (let k = 0; k < n; k++) { const dx = x + rnd() * w, dy = y + rnd() * h;
+    g += `<path d="M${f1(dx)} ${f1(dy)} c6 10 10 16 10 22 a10 10 0 0 1 -20 0 c0 -6 4 -12 10 -22z" fill="#3fa8f5"${O(3)}/>`; }
+  return g;
+}
+function tree(x, y, s, col = '#3fae5a') {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-10 0 L-8 -80 L8 -80 L10 0Z" fill="#a0612f"${O(4)}/>` +
+    `<circle cx="0" cy="-120" r="56" fill="${col}"${O(5)}/><circle cx="-34" cy="-92" r="36" fill="${col}"${O(5)}/><circle cx="34" cy="-92" r="36" fill="${col}"${O(5)}/>` +
+    `<circle cx="-18" cy="-140" r="14" fill="#fff" opacity=".3"/><circle cx="14" cy="-100" r="7" fill="${CORAL}"/><circle cx="-24" cy="-104" r="7" fill="${CORAL}"/><circle cx="22" cy="-140" r="7" fill="${CORAL}"/></g>`;
+}
+function flowers(list) { return list.map(([x, y, c]) => `<g transform="translate(${x} ${y})"><path d="M0 0 V30" stroke="#2f8a47" stroke-width="5"/>${[0, 72, 144, 216, 288].map(a => `<circle cx="${f1(Math.cos(a * Math.PI / 180) * 11)}" cy="${f1(Math.sin(a * Math.PI / 180) * 11)}" r="9" fill="${c}"${O(3)}/>`).join('')}<circle r="7" fill="${SUN}"${O(3)}/></g>`).join(''); }
+function waves(x, y, w, n, col = '#ffffff') { let d = `M${x} ${y}`; const st = w / n; for (let k = 0; k < n; k++) d += ` q${st / 4} -14 ${st / 2} 0 q${st / 4} 14 ${st / 2} 0`; return `<path d="${d}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`; }
+function landscape(o = {}) {
+  let g = `<rect width="1920" height="1080" fill="url(#skyG)"/>`;
+  g += `<path d="M-20 720 L180 470 L300 580 L470 380 L640 600 L760 520 L900 720Z" fill="url(#mtnA)"${O(5)}/>`;
+  g += `<path d="M420 430 L470 380 L520 440 L496 430 L470 452 L446 428Z" fill="#fff"${O(4)}/>`;
+  g += `<path d="M300 760 L560 450 L760 690 L900 560 L1120 760Z" fill="url(#mtnB)"${O(5)}/>`;
+  g += `<path d="M508 512 L560 450 L612 512 L586 500 L560 526 L534 500Z" fill="#fff"${O(4)}/>`;
+  g += `<path d="M1000 760 L1920 740 L1920 1080 L1000 1080Z" fill="url(#seaG)"${O(5)}/>`;
+  g += waves(1100, 800, 300, 4) + waves(1500, 850, 340, 4) + waves(1200, 930, 300, 4);
+  g += `<path d="M-20 780 C200 700 420 720 620 770 C800 810 980 760 1180 800 L1180 1100 L-20 1100Z" fill="url(#hillA)"${O(5)}/>`;
+  g += `<path d="M-20 900 C180 840 420 860 640 900 C820 930 960 900 1080 920 C1160 940 1180 1000 1180 1100 L-20 1100Z" fill="url(#hillB)"${O(5)}/>`;
+  g += `<path d="M640 770 C700 820 640 880 760 920 C860 950 900 1000 940 1090" fill="none" stroke="${NAVY}" stroke-width="38" stroke-linecap="round"/><path d="M640 770 C700 820 640 880 760 920 C860 950 900 1000 940 1090" fill="none" stroke="#4fb6f5" stroke-width="28" stroke-linecap="round"/>`;
+  return g;
+}
+
+/* ---------- small icons ---------- */
+const IC = {
+  sun: () => sunFace(0, 0, 42, { face: true }),
+  cloud: () => cloud(0, 0, .42),
+  rain: () => { seed(77); return cloud(0, -20, .36, { grey: true }) + rain(-50, 10, 100, 40, 5); },
+  sea: () => `<circle r="62" fill="url(#seaG)"${O(5)}/>` + `<clipPath id="seaclip"><circle r="60"/></clipPath><g clip-path="url(#seaclip)">${waves(-70, -6, 140, 2)}${waves(-70, 20, 140, 2)}</g>` + `<path d="M-18 -30 q18 -26 36 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`,
+  jar: () => `<path d="M-46 -50 L46 -50 L52 60 Q52 74 38 74 L-38 74 Q-52 74 -52 60Z" fill="url(#glassG)"${O(5)}/><rect x="-40" y="-70" width="80" height="22" rx="6" fill="${CORAL}"${O(5)}/><path d="M-50 0 L50 0 L52 60 Q52 74 38 74 L-38 74 Q-52 74 -52 60Z" fill="#8fdcff" opacity=".7"/>`,
+  water: () => `<path d="M0 -66 C24 -30 52 0 52 26 C52 56 28 72 0 72 C-28 72 -52 56 -52 26 C-52 0 -24 -30 0 -66Z" fill="url(#dropG)"${O(5)}/><ellipse cx="-18" cy="10" rx="8" ry="16" fill="#fff" opacity=".8"/>`,
+  foam: () => `<rect x="-26" y="-20" width="52" height="96" rx="12" fill="${PURPLE}"${O(5)}/><rect x="-16" y="-44" width="32" height="26" fill="#ddd"${O(5)}/><path d="M16 -40 L40 -50" fill="none"${O(6)}/>` + cloud(4, -66, .22, { face: false }),
+  dropper: () => `<rect x="-12" y="-40" width="24" height="80" rx="8" fill="url(#glassG)"${O(5)}/><rect x="-18" y="-70" width="36" height="34" rx="14" fill="${CORAL}"${O(5)}/><path d="M-12 10 L12 10 L12 32 Q12 40 0 40 Q-12 40 -12 32Z" fill="${BLUE}"/><path d="M0 46 c4 8 8 12 8 18 a8 8 0 0 1 -16 0 c0 -6 4 -10 8 -18z" fill="${BLUE}"${O(3)}/>`,
+};
+const icon = (n, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${(IC[n] || IC.water)()}</g>`;
+function bubble(x, y, w, h, tailX, tailY, fill = '#fff') {
+  return `<path d="M${x + 40} ${y} H${x + w - 40} Q${x + w} ${y} ${x + w} ${y + 40} V${y + h - 40} Q${x + w} ${y + h} ${x + w - 40} ${y + h} H${Math.min(x + w - 80, tailX + 60)} L${tailX} ${tailY} L${Math.min(x + w - 120, tailX + 20)} ${y + h} H${x + 40} Q${x} ${y + h} ${x} ${y + h - 40} V${y + 40} Q${x} ${y} ${x + 40} ${y}Z" fill="${fill}"${O(6)}/>`;
+}
+
+/* ======================= slide templates ======================= */
+R.title = (d, i) => {
+  seed(1);
+  let a = landscape();
+  a += sunFace(1700, 190, 96, { shades: true });
+  a += cloud(1240, 210, .9) + cloud(260, 150, .6, { sleepy: true });
+  a += cloud(1460, 420, .7, { grey: true }) + rain(1380, 470, 170, 200, 9);
+  a += tree(130, 860, 1.1) + tree(260, 900, .85, '#2f9e52') + tree(1080, 830, .9);
+  a += flowers([[420, 990, CORAL], [480, 1010, PURPLE], [1020, 980, PINK], [330, 1020, SUN]]);
+  a += kid(860, 760, 1.0, { pose: 'wave' });
+  a += drip(1560, 830, .9, { pose: 'wave' });
+  // title panel
+  a += `<path d="M80 110 H1120 Q1160 110 1160 150 V500 Q1160 540 1120 540 H120 Q80 540 80 500Z" fill="#fff" opacity=".92"${O(6)}/>`;
+  return `<section class="slide">${svg(a)}
+    <div class="t" style="left:130px;top:80px"><span class="pill">${md(d.tag)}</span></div>
+    <h1 class="t bal" style="left:130px;top:160px;width:1010px;font-size:120px;line-height:1">${md(d.title)}</h1>
+    <p class="t" style="left:134px;top:420px;width:980px;font-size:44px;font-weight:800;color:#4a5a86">${md(d.sub)}</p>
+    <div class="t" style="left:1430px;top:960px;font-size:34px;font-weight:900;color:#fff;text-shadow:0 3px 0 ${NAVY}">${md(d.teacher)}</div>
+  </section>`;
+};
+
+R.goals = (d, i) => {
+  seed(2);
+  let a = `<rect width="1920" height="1080" fill="#e6f7ff"/><rect width="1920" height="1080" fill="url(#dotsBg)"/>`;
+  a += `<path d="M0 960 C300 920 600 990 960 960 C1300 930 1600 990 1920 950 L1920 1080 L0 1080Z" fill="${GRASS}"${O(5)}/>`;
+  const cols = [SUN, '#ffffff', '#cfe6ff', '#8fdcff'];
+  d.items.forEach((it, k) => {
+    const x = 110 + (k % 2) * 620, y = 290 + Math.floor(k / 2) * 300;
+    a += `<rect x="${x}" y="${y}" width="580" height="250" rx="36" fill="#fff"${O(5)}/><rect x="${x}" y="${y + 240}" width="580" height="10" rx="5" fill="${NAVY}"/>`;
+    a += `<circle cx="${x + 110}" cy="${y + 125}" r="78" fill="${cols[k]}"${O(5)}/>`;
+    a += icon(it.icon, x + 110, y + 128, .95);
+    a += `<circle cx="${x + 40}" cy="${y + 30}" r="32" fill="${[CORAL, PURPLE, GRASS, BLUE][k]}"${O(5)}/>`;
+  });
+  a += bubble(1400, 150, 420, 170, 1560, 400, '#fff');
+  a += drip(1610, 620, 1.35, { pose: 'point', mood: 'wink' });
+  a += flowers([[1400, 960, CORAL], [1460, 975, PURPLE], [200, 965, SUN], [1800, 955, PINK]]);
+  return `<section class="slide">${svg(a)}
+    <h2 class="t title" style="left:110px;top:90px;width:1200px">${md(d.title)}</h2>
+    ${d.items.map((it, k) => { const x = 110 + (k % 2) * 620, y = 290 + Math.floor(k / 2) * 300;
+      return `<div class="t bal" style="left:${x + 8}px;top:${y + 4}px;width:64px;text-align:center;font-size:44px;color:#fff">${k + 1}</div>
+      <p class="t" style="left:${x + 210}px;top:${y + 50}px;width:340px;height:150px;display:flex;align-items:center;font-size:40px;line-height:1.15;font-weight:800">${md(it.text)}</p>`; }).join('')}
+    <p class="t bal" style="left:1430px;top:178px;width:360px;text-align:center;font-size:48px;line-height:1.05">${md(d.drip)}</p>
+    ${pg(i)}</section>`;
+};
+
+R.fact = (d, i) => {
+  seed(3);
+  let a = `<rect width="1920" height="1080" fill="${PURPLE}"/>`;
+  for (let k = 0; k < 14; k++) a += `<circle cx="${f1(rnd() * 1920)}" cy="${f1(rnd() * 520)}" r="${f1(4 + rnd() * 6)}" fill="#fff" opacity=".35"/>`;
+  a += `<path d="M0 820 C300 780 700 820 1000 800 C1300 780 1600 820 1920 790 L1920 1080 L0 1080Z" fill="#6fd17e"${O(5)}/>`;
+  // lake
+  a += `<ellipse cx="1420" cy="930" rx="420" ry="80" fill="url(#seaG)"${O(5)}/>` + waves(1150, 930, 300, 4);
+  // dinosaur (long-neck) drinking
+  const dino = `<g transform="translate(1180 760)">
+    <path d="M-280 40 C-340 30 -420 60 -470 110 C-410 90 -330 80 -270 90Z" fill="#ff9f43"${O(6)}/>
+    <path d="M-120 140 L-120 220 L-70 220 L-70 150 M60 140 L60 220 L110 220 L110 150" fill="#ff9f43"${O(6)}/>
+    <path d="M-300 70 C-300 -40 -120 -80 20 -50 C120 -30 150 40 130 120 C90 170 -220 170 -300 70Z" fill="#ffb25b"${O(6)}/>
+    <path d="M-240 60 C-180 110 0 120 110 80" fill="none" stroke="#ff9f43" stroke-width="16" stroke-linecap="round"/>
+    <path d="M90 -20 C170 -60 220 -10 260 60 C280 100 290 140 300 160 L262 170 C250 130 236 90 214 60 C190 30 160 20 120 30Z" fill="#ffb25b"${O(6)}/>
+    <path d="M260 150 C270 130 310 130 330 150 C346 166 336 196 306 196 C280 196 258 178 260 150Z" fill="#ffb25b"${O(6)}/>
+    <path d="M300 168 q10 8 22 4" fill="none"${O(4)}/><circle cx="300" cy="156" r="6" fill="${NAVY}"/>
+    <ellipse cx="318" cy="176" rx="8" ry="5" fill="${CORAL}" opacity=".7"/>
+    ${[[-200, -36], [-120, -56], [-40, -58], [40, -44]].map(([x, y]) => `<path d="M${x - 22} ${y + 6} L${x} ${y - 30} L${x + 22} ${y + 6}Z" fill="#ff6b6b"${O(5)}/>`).join('')}
+    ${[[-160, 30], [-60, 0], [30, 40], [-90, 70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16" fill="#ff9f43"/>`).join('')}
+    <path d="M-120 140 L-120 220 L-70 220 L-70 150Z M60 140 L60 220 L110 220 L110 150Z" fill="#ffb25b"${O(6)}/></g>`;
+  a += dino;
+  a += `<circle cx="1490" cy="955" r="12" fill="none" stroke="#fff" stroke-width="5" opacity=".9"/><circle cx="1490" cy="955" r="28" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>`;
+  a += tree(200, 860, 1.2, '#2f9e52') + tree(360, 880, .9) + `<g transform="translate(1800 830) scale(1.1)"><path d="M0 0 C-10 -100 10 -180 0 -240" fill="none"${O(14)}/><path d="M0 0 C-10 -100 10 -180 0 -240" fill="none" stroke="#a0612f" stroke-width="8"/>${[0, 50, 100, 150, 200].map(a2 => `<path d="M0 -240 Q${f1(Math.cos((a2 + 180) * Math.PI / 180) * 70)} ${f1(-270 + Math.sin((a2 + 180) * Math.PI / 180) * 30)} ${f1(Math.cos((a2 + 180) * Math.PI / 180) * 120)} ${f1(-230 + Math.sin((a2 + 180) * Math.PI / 180) * 70)}" fill="none" stroke="#2f9e52" stroke-width="26" stroke-linecap="round"/>`).join('')}</g>`;
+  a += drip(560, 860, .75, { pose: 'cheer', mood: 'wow' });
+  return `<section class="slide" style="color:#fff">${svg(a)}
+    <div class="t" style="left:110px;top:90px"><span class="pill" style="background:${SUN};color:${NAVY}">${md(d.tag)}</span></div>
+    <h2 class="t bal" style="left:110px;top:180px;width:1700px;font-size:110px;line-height:1.02;text-shadow:0 6px 0 rgba(29,43,83,.35)">${md(d.text).replace('<em>', `<em style="color:${SUN}">`)}</h2>
+    <p class="t" style="left:114px;top:440px;width:1100px;font-size:40px;line-height:1.3;font-weight:800">${md(d.sub)}</p>
+    ${pg(i)}</section>`;
+};
+
+R.step = (d, i) => {
+  seed(4);
+  let a = `<rect width="1920" height="1080" fill="#fff3d6"/>`;
+  // scene panel
+  a += `<clipPath id="stepclip"><rect x="90" y="90" width="900" height="900" rx="50"/></clipPath><g clip-path="url(#stepclip)">`;
+  a += `<rect x="90" y="90" width="900" height="900" fill="url(#skyG)"/>`;
+  a += `<path d="M90 760 C300 730 700 750 990 740 L990 990 L90 990Z" fill="url(#seaG)"/>` + waves(130, 800, 360, 4) + waves(520, 860, 360, 4) + waves(200, 920, 360, 4);
+  a += sunFace(790, 250, 100);
+  // heat squiggles and rising vapour wisps
+  [[260, 720], [440, 700], [620, 720], [800, 700]].forEach(([x, y], k) => {
+    a += `<path d="M${x} ${y} q-24 -40 0 -80 q24 -40 0 -80 q-24 -40 0 -80" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".85"/>`;
+    a += `<path d="M${x - 16} ${y - 250} L${x} ${y - 280} L${x + 16} ${y - 250}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`;
+  });
+  for (let k = 0; k < 16; k++) a += `<circle cx="${f1(160 + rnd() * 760)}" cy="${f1(300 + rnd() * 360)}" r="${f1(5 + rnd() * 7)}" fill="#fff" opacity=".8"/>`;
+  a += cloud(330, 220, .7, { face: false });
+  a += drip(540, 560, .9, { pose: 'cheer', rot: -6 });
+  a += `</g><rect x="90" y="90" width="900" height="900" rx="50" fill="none"${O(7)}/>`;
+  a += `<rect x="1080" y="730" width="740" height="180" rx="36" fill="${SUN}"${O(5)}/><rect x="1080" y="900" width="740" height="10" rx="5" fill="${NAVY}"/>`;
+  a += sunFace(1150, 820, 34, { face: false });
+  return `<section class="slide">${svg(a)}
+    <div class="t" style="left:1080px;top:110px"><span class="pill">${md(d.tag)}</span></div>
+    <h2 class="t title" style="left:1080px;top:190px;font-size:126px">${md(d.title)}</h2>
+    <p class="t" style="left:1084px;top:330px;font-size:38px;font-weight:800;color:${PURPLE}">say it: “${md(d.say)}”</p>
+    <p class="t body" style="left:1084px;top:410px;width:760px;font-size:42px">${md(d.text)}</p>
+    <p class="t" style="left:1210px;top:770px;width:580px;font-size:38px;line-height:1.2;font-weight:900">${md(d.tip)}</p>
+    ${pg(i)}</section>`;
+};
+
+R.states = (d, i) => {
+  seed(5);
+  let a = `<rect width="1920" height="1080" fill="#e6f7ff"/><rect width="1920" height="1080" fill="url(#dotsBg)"/>`;
+  const art = {
+    ice: (cx, cy) => `<g transform="translate(${cx} ${cy})"><path d="M-110 -60 L40 -100 L110 -40 L100 90 L-40 120 L-110 60Z" fill="url(#iceG)"${O(6)}/><path d="M-110 -60 L-40 -10 L110 -40 M-40 -10 L-40 120" fill="none"${O(5)}/>` +
+      `<path d="M-90 -50 L-60 -30 M-30 -70 L10 -80" stroke="#fff" stroke-width="10" stroke-linecap="round"/>` +
+      `<ellipse cx="20" cy="40" rx="8" ry="11" fill="${NAVY}"/><ellipse cx="66" cy="34" rx="8" ry="11" fill="${NAVY}"/><path d="M28 66 q18 -8 34 0" fill="none"${O(5)}/>` +
+      `<path d="M-10 54 l-6 14 M90 54 l6 14" stroke="#8fdcff" stroke-width="6" stroke-linecap="round"/>` +
+      [[-150, -110], [150, -120], [140, 120]].map(([x, y]) => `<g transform="translate(${x} ${y})">${[0, 60, 120].map(r => `<path d="M0 -26 V26" transform="rotate(${r})" stroke="${BLUE}" stroke-width="7" stroke-linecap="round"/>`).join('')}</g>`).join('') + `</g>`,
+    water: (cx, cy) => `<g transform="translate(${cx} ${cy})"><path d="M-90 -110 L90 -110 L74 130 Q72 150 52 150 L-52 150 Q-72 150 -74 130Z" fill="url(#glassG)"${O(6)}/>` +
+      `<path d="M-84 -30 Q-40 -46 0 -30 Q40 -14 84 -30 L74 130 Q72 150 52 150 L-52 150 Q-72 150 -74 130Z" fill="#3fa8f5"/><path d="M-84 -30 Q-40 -46 0 -30 Q40 -14 84 -30" fill="none"${O(5)}/>` +
+      `<path d="M-60 0 L-56 110" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".6"/>` + drip(0, -170, .42, { pose: 'cheer' }) + `</g>`,
+    steam: (cx, cy) => `<g transform="translate(${cx} ${cy})"><path d="M-110 150 L110 150 L96 40 Q90 0 50 0 L-50 0 Q-90 0 -96 40Z" fill="${CORAL}"${O(6)}/><path d="M96 50 Q150 50 140 110 Q130 150 96 140" fill="none"${O(10)}/>` +
+      `<path d="M-90 60 L-150 10 L-140 -4 L-80 30" fill="${CORAL}"${O(6)}/><rect x="-30" y="-24" width="60" height="26" rx="10" fill="${NAVY}"/>` +
+      `<path d="M-150 -10 q-30 -40 0 -80 q30 -40 0 -80 M-100 -40 q-30 -40 0 -80 q30 -40 0 -80" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M-150 -10 q-30 -40 0 -80 q30 -40 0 -80 M-100 -40 q-30 -40 0 -80 q30 -40 0 -80" fill="none" stroke="#b9a8ff" stroke-width="6" stroke-linecap="round"/>` +
+      `<ellipse cx="-30" cy="80" rx="8" ry="11" fill="${NAVY}"/><ellipse cx="30" cy="80" rx="8" ry="11" fill="${NAVY}"/><path d="M-16 106 Q0 122 16 106" fill="none"${O(5)}/></g>`,
+  };
+  d.cols.forEach((c, k) => {
+    const x = 110 + k * 580;
+    a += `<rect x="${x}" y="290" width="540" height="680" rx="44" fill="#fff"${O(6)}/><rect x="${x}" y="958" width="540" height="12" rx="6" fill="${NAVY}"/>`;
+    a += `<path d="M${x} 334 Q${x} 290 ${x + 44} 290 H${x + 496} Q${x + 540} 290 ${x + 540} 334 V560 H${x}Z" fill="${c.color}" opacity=".35"/>`;
+    a += art[c.kind](x + 270, 440);
+    if (k < 2) a += `<path d="M${x + 548} 720 l26 0" stroke="${NAVY}" stroke-width="10" stroke-linecap="round"/><path d="M${x + 562} 700 l18 20 l-18 20" fill="none"${O(10)}/>`;
+  });
+  return `<section class="slide">${svg(a)}
+    <h2 class="t title" style="left:110px;top:100px">${md(d.title)}</h2>
+    ${d.cols.map((c, k) => { const x = 110 + k * 580; return `<div class="t" style="left:${x + 30}px;top:640px;width:480px;text-align:center">
+      <div class="bal" style="font-size:80px;line-height:1;color:${k === 0 ? '#1f8fd0' : c.color}">${md(c.head)}</div>
+      <p style="font-size:38px;line-height:1.25;margin-top:20px;font-weight:800">${md(c.text)}</p></div>`; }).join('')}
+    ${pg(i)}</section>`;
+};
+
+R.waffle = (d, i) => {
+  seed(6);
+  let a = `<rect width="1920" height="1080" fill="#fff8ec"/><rect width="1920" height="1080" fill="url(#dotsBg)"/>`;
+  const x0 = 120, y0 = 300, cell = 66;
+  let idx = 0;
+  const colors = []; d.groups.forEach(g => { for (let k = 0; k < g.n; k++) colors.push(g.color); });
+  for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) {
+    const cx = x0 + c * cell + cell / 2, cy = y0 + r * cell + cell / 2, col = colors[idx++] || '#ddd';
+    a += `<path d="M${cx} ${cy - 26} c10 14 22 26 22 38 a22 22 0 0 1 -44 0 c0 -12 12 -24 22 -38z" fill="${col}"${O(3.5)}/>`;
+    a += `<ellipse cx="${cx - 8}" cy="${cy + 10}" rx="4" ry="8" fill="#fff" opacity=".7"/>`;
+  }
+  // highlight last cell
+  const lc = 99, lx = x0 + (lc % 10) * cell + cell / 2, ly = y0 + Math.floor(lc / 10) * cell + cell / 2;
+  a += `<circle cx="${lx}" cy="${ly + 4}" r="44" fill="none" stroke="${CORAL}" stroke-width="7" stroke-dasharray="14 10"/>`;
+  a += `<path d="M${lx + 50} ${ly + 20} C${lx + 160} ${ly + 60} ${lx + 220} ${ly - 20} ${lx + 290} ${ly - 60}" fill="none" stroke="${CORAL}" stroke-width="7" stroke-linecap="round"/><path d="M${lx + 262} ${ly - 70} L${lx + 294} ${ly - 62} L${lx + 280} ${ly - 32}" fill="none" stroke="${CORAL}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // legend cards
+  d.groups.forEach((g, k) => {
+    const y = 300 + k * 150;
+    a += `<rect x="1000" y="${y}" width="560" height="120" rx="30" fill="#fff"${O(5)}/>`;
+    a += `<path d="M1070 ${y + 28} c10 14 22 26 22 38 a22 22 0 0 1 -44 0 c0 -12 12 -24 22 -38z" fill="${g.color}"${O(4)}/>`;
+  });
+  a += kid(1720, 620, .95, { pose: 'think', mood: 'think', flip: true });
+  a += `<rect x="1000" y="770" width="560" height="190" rx="30" fill="${SUN}"${O(5)}/>`;
+  return `<section class="slide">${svg(a)}
+    <h2 class="t title" style="left:120px;top:80px">${md(d.title)}</h2>
+    <p class="t" style="left:124px;top:200px;font-size:42px;font-weight:800;color:#4a5a86">${md(d.sub)}</p>
+    ${d.groups.map((g, k) => { const y = 300 + k * 150; return `<div class="t" style="left:1120px;top:${y + 12}px;width:430px;display:flex;align-items:center;gap:20px;height:96px">
+      <span class="bal" style="font-size:72px;line-height:1;width:110px;color:${g.color === '#bdeeff' ? '#4fb6f5' : g.color}">${g.n}</span><span style="font-size:32px;line-height:1.1;font-weight:800">${md(g.label)}</span></div>`; }).join('')}
+    <p class="t bal" style="left:1040px;top:800px;width:490px;font-size:46px;line-height:1.08">${md(d.note)}</p>
+    ${pg(i)}</section>`;
+};
+
+R.quote = (d, i) => {
+  seed(7);
+  let a = `<rect width="1920" height="1080" fill="#cfefff"/>`;
+  a += cloud(250, 170, .8, { face: false }) + cloud(1700, 140, .6, { face: false });
+  a += `<path d="M0 900 C400 860 800 930 1200 890 C1500 860 1700 900 1920 880 L1920 1080 L0 1080Z" fill="${GRASS}"${O(5)}/>`;
+  a += `<ellipse cx="560" cy="960" rx="300" ry="50" fill="url(#seaG)"${O(5)}/>`;
+  a += bubble(760, 140, 1050, 560, 640, 820, '#fff');
+  a += drip(520, 840, 1.45, { pose: 'hips' });
+  a += `<text x="820" y="320" font-family="Baloo 2" font-weight="800" font-size="240" fill="${SUN}" stroke="${NAVY}" stroke-width="6">“</text>`;
+  a += flowers([[200, 970, CORAL], [260, 990, PURPLE], [1500, 960, PINK], [1560, 980, SUN], [1620, 965, CORAL]]);
+  return `<section class="slide">${svg(a)}
+    <p class="t bal" style="left:900px;top:220px;width:860px;font-size:66px;line-height:1.1">${md(d.quote)}</p>
+    <div class="t" style="left:900px;top:540px"><div class="bal" style="font-size:60px;color:${BLUE}">— ${md(d.who)}</div>
+      <div style="font-size:34px;font-weight:800;color:#4a5a86">${md(d.role)}</div></div>
+    ${pg(i)}</section>`;
+};
+
+R.cycle = (d, i) => {
+  seed(8);
+  let a = landscape();
+  a += sunFace(1790, 330, 66);
+  a += cloud(820, 200, .95) + cloud(400, 280, .75, { grey: true });
+  a += rain(300, 330, 200, 300, 12);
+  a += tree(150, 870, .9) + tree(260, 890, .7, '#2f9e52');
+  // big cycle arrows
+  const arrow = (d2, col) => `<path d="${d2}" fill="none" stroke="${NAVY}" stroke-width="30" stroke-linecap="round"/><path d="${d2}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" stroke-dasharray="1 0"/>`;
+  const head = (x, y, ang, col) => `<g transform="translate(${x} ${y}) rotate(${ang})"><path d="M-30 -30 L20 0 L-30 30Z" fill="${col}"${O(6)}/></g>`;
+  a += arrow('M1380 700 C1400 520 1300 380 1100 300', '#fff') + head(1100, 300, 205, '#fff');
+  a += arrow('M650 230 C560 220 480 240 420 270', '#fff') + head(420, 272, 160, '#fff');
+  a += arrow('M380 640 C400 720 520 780 640 790', SUN) + head(645, 790, 5, SUN);
+  a += arrow('M780 900 C950 960 1100 930 1220 880', '#fff') + head(1224, 878, -20, '#fff');
+  a += drip(1520, 960, .55, { pose: 'wave' });
+  const pos = [[1440, 520], [640, 60], [80, 620], [860, 900]];
+  const cols = [CORAL, PURPLE, BLUE, GRASS];
+  d.steps.forEach((s, k) => { const [x, y] = pos[k]; a += `<rect x="${x}" y="${y}" width="420" height="150" rx="30" fill="#fff"${O(5)}/><circle cx="${x + 20}" cy="${y + 20}" r="34" fill="${cols[k]}"${O(5)}/>`; });
+  return `<section class="slide">${svg(a)}
+    <h2 class="t title" style="left:1180px;top:90px;font-size:90px;color:#fff;text-shadow:0 6px 0 ${NAVY}">${md(d.title).replace('<em>', `<em style="color:${SUN}">`)}</h2>
+    ${d.steps.map((s, k) => { const [x, y] = pos[k]; return `<div class="t bal" style="left:${x - 14}px;top:${y - 8}px;width:68px;text-align:center;font-size:44px;color:#fff">${k + 1}</div>
+      <div class="t" style="left:${x + 66}px;top:${y + 14}px;width:340px"><div class="bal" style="font-size:46px;line-height:1.05;color:${cols[k]}">${md(s.head)}</div>
+      <div style="font-size:31px;line-height:1.2;font-weight:800">${md(s.text)}</div></div>`; }).join('')}
+    ${pg(i)}</section>`;
+};
+
+R.quiz = (d, i) => {
+  seed(9);
+  let a = `<rect width="1920" height="1080" fill="${SUN}"/>`;
+  for (let k = 0; k < 9; k++) { const x = 100 + rnd() * 1720, y = 60 + rnd() * 960; a += `<text x="${f1(x)}" y="${f1(y)}" font-family="Baloo 2" font-weight="800" font-size="${f1(60 + rnd() * 60)}" fill="#fff" opacity=".35" transform="rotate(${f1(rnd() * 40 - 20)} ${f1(x)} ${f1(y)})">?</text>`; }
+  const cols = [CORAL, BLUE, PURPLE];
+  d.options.forEach((o, k) => { const y = 470 + k * 165;
+    a += `<rect x="110" y="${y}" width="1080" height="135" rx="40" fill="#fff"${O(6)}/><rect x="110" y="${y + 125}" width="1080" height="12" rx="6" fill="${NAVY}"/>`;
+    a += `<circle cx="190" cy="${y + 66}" r="48" fill="${cols[k]}"${O(5)}/>`;
+    a += `<rect x="1080" y="${y + 36}" width="64" height="64" rx="16" fill="#fff"${O(5)}/>`; });
+  a += kid(1530, 520, 1.15, { pose: 'think', mood: 'think' });
+  a += `<circle cx="1660" cy="250" r="22" fill="#fff"${O(5)}/><circle cx="1700" cy="200" r="30" fill="#fff"${O(5)}/>`;
+  a += `<circle cx="1760" cy="120" r="70" fill="#fff"${O(5)}/><text x="1760" y="150" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="96" fill="${CORAL}">?</text>`;
+  a += drip(1780, 930, .5, { pose: 'point', mood: 'wink' });
+  return `<section class="slide">${svg(a)}
+    <div class="t" style="left:110px;top:90px"><span class="pill" style="background:${PURPLE}">${md(d.tag)}</span></div>
+    <h2 class="t bal" style="left:110px;top:170px;width:1220px;font-size:86px;line-height:1.02">${md(d.question)}</h2>
+    ${d.options.map((o, k) => `<div class="t bal" style="left:142px;top:${470 + k * 165 + 24}px;width:96px;text-align:center;font-size:60px;line-height:1;color:#fff">${'ABC'[k]}</div>
+      <div class="t bal" style="left:280px;top:${470 + k * 165 + 30}px;font-size:64px;line-height:1">${md(o)}</div>`).join('')}
+    <p class="t" style="left:1330px;top:930px;width:400px;font-size:34px;font-weight:900;text-align:right">${md(d.hint)}</p>
+    ${pg(i)}</section>`;
+};
+
+R.activity = (d, i) => {
+  seed(10);
+  let a = `<rect width="1920" height="1080" fill="#e9fbe9"/><rect width="1920" height="1080" fill="url(#dotsBg)"/>`;
+  // big jar illustration
+  a += `<g transform="translate(1530 600)">
+    <ellipse cx="0" cy="330" rx="230" ry="30" fill="${NAVY}" opacity=".15"/>
+    <path d="M-190 -160 L190 -160 L210 280 Q210 320 170 320 L-170 320 Q-210 320 -210 280Z" fill="url(#glassG)"${O(7)}/>
+    <path d="M-196 -40 L196 -40 L210 280 Q210 320 170 320 L-170 320 Q-210 320 -210 280Z" fill="#8fdcff" opacity=".75"/>
+    <path d="M-196 -40 L196 -40" fill="none"${O(5)}/>
+    ${[[-90, 40], [-40, 110], [10, 70], [60, 160], [-110, 190], [100, 230], [20, 250]].map(([x, y], k) => `<path d="M${x} ${y - 60} C${x - 6} ${y - 30} ${x + 8} ${y - 20} ${x} ${y}" fill="none" stroke="${BLUE}" stroke-width="${12 - k % 3 * 2}" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="${10 - k % 3 * 2}" fill="${BLUE}"/>`).join('')}
+    ${cloud(0, -90, .95, { face: true })}
+    <path d="M-160 -140 L-150 240" stroke="#fff" stroke-width="18" stroke-linecap="round" opacity=".55"/>
+    <rect x="-200" y="-196" width="400" height="40" rx="12" fill="${CORAL}"${O(6)}/>
+    <g transform="translate(150 -270) rotate(30)">${IC.dropper()}</g></g>`;
+  d.materials.forEach((m, k) => { const x = 110 + k * 250;
+    a += `<rect x="${x}" y="360" width="225" height="225" rx="34" fill="#fff"${O(5)}/>` + icon(m[0], x + 112, 450, .95); });
+  d.steps.forEach((s, k) => { const y = 650 + k * 92;
+    a += `<circle cx="150" cy="${y + 34}" r="34" fill="${[CORAL, BLUE, PURPLE, GRASS][k]}"${O(5)}/>`; });
+  return `<section class="slide">${svg(a)}
+    <div class="t" style="left:110px;top:70px"><span class="pill" style="background:${GRASS}">${md(d.tag)}</span></div>
+    <h2 class="t title" style="left:110px;top:140px;font-size:92px;width:1150px">${md(d.title)}</h2>
+    ${d.materials.map((m, k) => `<div class="t" style="left:${110 + k * 250}px;top:518px;width:225px;text-align:center;font-size:27px;line-height:1.05;font-weight:900">${md(m[1])}</div>`).join('')}
+    ${d.steps.map((s, k) => `<div class="t bal" style="left:116px;top:${650 + k * 92 + 4}px;width:68px;text-align:center;font-size:42px;color:#fff">${k + 1}</div>
+      <p class="t" style="left:210px;top:${650 + k * 92 + 8}px;width:1000px;font-size:40px;font-weight:800">${md(s)}</p>`).join('')}
+    <div class="t" style="left:1160px;top:985px;width:560px;text-align:center;font-size:32px;font-weight:900;color:${CORAL}">⚠ ${md(d.safety)}</div>
+    ${pg(i)}</section>`;
+};
+
+R.closing = (d, i) => {
+  seed(11);
+  let a = `<rect width="1920" height="1080" fill="url(#skyG)"/><rect width="1920" height="1080" fill="url(#confetti)" opacity=".9"/>`;
+  // rainbow
+  const rb = ['#ff6b6b', '#ff9f43', '#ffc928', '#5cc46b', '#2a7de1', '#7b5cff'];
+  rb.forEach((c, k) => a += `<path d="M${560 + k * 34} 1080 A${800 - k * 34} ${720 - k * 34} 0 0 1 ${2160 - k * 34} 1080" fill="none" stroke="${c}" stroke-width="34"/>`);
+  a += `<path d="M560 1080 A800 720 0 0 1 2160 1080" fill="none"${O(5)}/><path d="M${560 + 6 * 34 - 17} 1080 A${800 - 6 * 34 + 17} ${720 - 6 * 34 + 17} 0 0 1 ${2160 - 6 * 34 + 17} 1080" fill="none"${O(5)}/>`;
+  a += cloud(620, 960, 1.1, { face: false }) + cloud(1880, 930, 1.0, { face: false });
+  a += `<path d="M0 960 C300 930 600 980 900 960 L900 1080 L0 1080Z" fill="${GRASS}"${O(5)}/>`;
+  a += kid(1220, 560, 1.05, { pose: 'cheer' });
+  a += drip(1560, 680, 1.0, { pose: 'cheer' });
+  // badge
+  a += `<g transform="translate(1690 260) rotate(10)"><path d="M-60 60 L-90 200 L-40 170 L-20 220 L10 80Z M60 60 L90 200 L40 170 L20 220 L-10 80Z" fill="${CORAL}"${O(5)}/>` +
+    Array.from({ length: 16 }, (_, k) => { const a1 = k * 22.5 * Math.PI / 180; return `${f1(Math.cos(a1) * (k % 2 ? 120 : 136))} ${f1(Math.sin(a1) * (k % 2 ? 120 : 136))}`; }).reduce((p, c, k) => p + (k ? ' L' : 'M') + c, '<path d="') + `Z" fill="${SUN}"${O(6)}/>` +
+    `<circle r="96" fill="#fff"${O(5)}/>` + `<g transform="scale(.42) translate(0 10)">${drip(0, 0, 1, { pose: 'cheer' }).replace(/<g transform="translate\(0 0\) scale\(1\) rotate\(0\)">/, '<g>')}</g></g>`;
+  return `<section class="slide">${svg(a)}
+    <h2 class="t bal" style="left:110px;top:120px;width:1100px;font-size:128px;line-height:1">${md(d.title)}</h2>
+    <p class="t" style="left:114px;top:420px;font-size:44px;font-weight:900;color:#4a5a86">${md(d.sub)}</p>
+    <div class="t bal" style="left:1520px;top:440px;width:340px;text-align:center;font-size:38px;line-height:1;transform:rotate(10deg)"><span style="background:#fff;border:4px solid ${NAVY};border-radius:20px;padding:6px 16px;display:inline-block">${md(d.badge)}</span></div>
+    ${pg(i)}</section>`;
+};
+
+
+const $ = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const HEADING = 'h1,h2,p.t.bal';
+
+</script>
+<script src="editor.js"></script>
+</body>
+</html>

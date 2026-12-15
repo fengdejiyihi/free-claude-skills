@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Travel Diary Film</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #cdb088; }
+      #root {
+        --kraft: #cdb088; --cream: var(--paperColor, #f5ecd9); --ink: #3a2a1f;
+        --terra: var(--accentColor, #c8553d); --mustard: #e3a83b; --teal: #2f6f73; --rose: #e8a598;
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--kraft); color: var(--ink);
+        font-family: "EB Garamond", serif;
+      }
+      #grain { position: absolute; inset: 0; opacity: .32; mix-blend-mode: multiply; pointer-events: none; z-index: 60; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .mono { font-family: "Space Mono", monospace; }
+      .sheet { position: absolute; left: 70px; top: 60px; right: 70px; bottom: 60px; background: var(--cream);
+        box-shadow: 0 14px 40px rgba(60,40,20,.28), 0 0 0 1px rgba(60,40,20,.08); }
+      .tape { position: absolute; width: 230px; height: 56px; background: rgba(232,165,152,.78); z-index: 5;
+        background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 10px, transparent 10px 22px); }
+      .tape.t2 { background-color: rgba(227,168,59,.72); }
+      .tape.t3 { background-color: rgba(47,111,115,.55); }
+
+      /* S1 route */
+      #s1-head { position: absolute; left: 150px; right: 150px; top: 112px; display: flex; justify-content: space-between;
+        font: 700 26px "Space Mono"; letter-spacing: .18em; text-transform: uppercase; }
+      #s1-head span:last-child { color: var(--terra); }
+      #s1-rule { position: absolute; left: 150px; right: 150px; top: 166px; border-top: 3px dashed rgba(58,42,31,.45); }
+      #sky-a { position: absolute; left: 140px; top: 520px; width: 560px; height: 380px; }
+      #sky-b { position: absolute; left: 1220px; top: 520px; width: 560px; height: 380px; }
+      #s1-ground { position: absolute; left: 130px; right: 130px; top: 896px; height: 4px; background: var(--ink); border-radius: 2px; transform-origin: center; }
+      #route-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      .stamp { position: absolute; width: 210px; height: 210px; }
+      #st-a { left: 470px; top: 220px; transform: rotate(-14deg); }
+      #st-b { left: 1250px; top: 205px; transform: rotate(11deg); }
+      #s1-from { position: absolute; left: 640px; width: 640px; top: 560px; text-align: center; }
+      #s1-from small { display: block; font: 700 26px "Space Mono"; letter-spacing: .3em; color: var(--terra); }
+      #s1-from .city { display: block; font: italic 600 96px/1.1 "Playfair Display"; white-space: nowrap; }
+      #s1-from .to { display: block; font: italic 400 44px/1.2 "EB Garamond"; color: #7a6450; }
+
+      /* S2 departure board */
+      #s2 { background: var(--kraft); }
+      #board { position: absolute; left: 150px; top: 150px; width: 1620px; height: 780px; background: #1e1915; border-radius: 22px;
+        box-shadow: 0 30px 70px rgba(40,25,10,.45), inset 0 0 0 6px #2d261f; }
+      #b-top { position: absolute; left: 70px; right: 70px; top: 54px; display: flex; justify-content: space-between; align-items: center;
+        font: 700 40px "Space Mono"; color: var(--mustard); letter-spacing: .14em; }
+      #b-top span:last-child { color: #e9dfcc; font-size: 36px; }
+      #b-line { position: absolute; left: 70px; right: 70px; top: 130px; height: 3px; background: #3a3129; }
+      #b-flight { position: absolute; left: 70px; top: 170px; font: 400 32px "Space Mono"; color: #bfb19a; letter-spacing: .12em; }
+      #cells { position: absolute; left: 70px; right: 70px; top: 250px; height: 210px; display: flex; justify-content: center; gap: 14px; }
+      .cell { position: relative; width: 132px; height: 200px; background: linear-gradient(#2f2822 0 49.6%, #120f0c 49.6% 50.4%, #27211c 50.4%);
+        border-radius: 10px; font: 700 140px/200px "Space Mono"; color: #f5ecd9; text-align: center; box-shadow: inset 0 -6px 0 rgba(0,0,0,.35); }
+      .info { position: absolute; top: 540px; width: 440px; height: 170px; border-top: 3px solid #3a3129; padding-top: 26px; }
+      .info small { display: block; font: 400 26px "Space Mono"; letter-spacing: .2em; color: #8f8270; }
+      .info b { display: block; font: 700 64px/1.3 "Space Mono"; color: #f5ecd9; }
+      #i1 { left: 70px; } #i2 { left: 590px; } #i3 { left: 1110px; }
+      #i3 b { color: var(--mustard); }
+
+      /* S3 hero */
+      #s3 { background: #f2b48a; }
+      #hero-svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #h-kick { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font: 700 30px "Space Mono"; letter-spacing: .34em; color: #fff7ea; text-transform: uppercase; }
+      #h-title { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: italic 800 300px/1.15 "Playfair Display";
+        color: #fff7ea; letter-spacing: -.02em; text-shadow: 0 8px 0 rgba(150,60,40,.35); white-space: nowrap; }
+      #h-title .c { display: inline-block; }
+      #h-sub { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: italic 500 50px "EB Garamond"; color: #5a2c1e; }
+
+      /* S4 polaroids */
+      #s4-title { position: absolute; left: 150px; top: 110px; font: italic 700 78px "Playfair Display"; }
+      #s4-tag { position: absolute; right: 150px; top: 140px; font: 700 26px "Space Mono"; letter-spacing: .2em; color: var(--terra); text-transform: uppercase; }
+      .pol { position: absolute; top: 280px; width: 480px; height: 600px; background: #fffaf0; padding: 28px 28px 0;
+        box-shadow: 0 18px 40px rgba(60,40,20,.35); }
+      .pol svg { display: block; width: 424px; height: 430px; }
+      .pol .cap { font: italic 500 40px/1.1 "EB Garamond"; text-align: center; margin-top: 30px; color: var(--ink); }
+      .pol .dev { position: absolute; left: 28px; top: 28px; width: 424px; height: 430px; background: #f3efe6; opacity: 0; z-index: 2; }
+      .pol .tape { left: 125px; top: -26px; transform: rotate(-4deg); }
+      #p1 { left: 170px; transform: rotate(-6deg); }
+      #p2 { left: 720px; top: 250px; transform: rotate(3deg); }
+      #p3 { left: 1270px; transform: rotate(-2deg); }
+
+      /* S5 itinerary */
+      #s5 { background: var(--cream); }
+      #s5-lines { position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 109px, rgba(47,111,115,.22) 109px 111px); background-position: 0 30px; }
+      #s5-margin { position: absolute; left: 330px; top: 0; bottom: 0; width: 3px; background: rgba(200,85,61,.55); }
+      #s5-title { position: absolute; left: 380px; top: 60px; font: italic 700 96px/1.4 "Playfair Display"; }
+      #s5-sub { position: absolute; left: 1120px; top: 104px; font: 700 26px "Space Mono"; letter-spacing: .2em; color: var(--terra); text-transform: uppercase; }
+      .day { position: absolute; left: 380px; height: 110px; width: 1300px; display: flex; align-items: center; }
+      .day .dn { width: 190px; font: 700 30px "Space Mono"; letter-spacing: .12em; color: var(--terra); }
+      .day .dt { font: 500 52px "EB Garamond"; }
+      .day svg { position: absolute; left: -120px; top: 22px; width: 66px; height: 66px; }
+      #s5-ticket { position: absolute; right: 110px; top: 640px; width: 380px; height: 200px; background: var(--mustard); border-radius: 14px;
+        transform: rotate(8deg); padding: 26px 30px; color: var(--ink);
+        -webkit-mask: radial-gradient(circle at 250px 0, transparent 18px, #000 19px) top/100% 51% no-repeat, radial-gradient(circle at 250px 100%, transparent 18px, #000 19px) bottom/100% 51% no-repeat; }
+      #s5-ticket small { display: block; font: 700 24px "Space Mono"; letter-spacing: .16em; }
+      #s5-ticket b { display: block; white-space: nowrap; font: 700 52px/1.4 "Space Mono"; }
+      #s5-ticket span { font: 400 26px "Space Mono"; }
+
+      /* S6 end */
+      #s6 { background: var(--terra); z-index: 10; color: #fff7ea; }
+      #s6-stamp { position: absolute; left: 50%; top: 150px; width: 300px; height: 300px; margin-left: -150px; }
+      #s6-name { position: absolute; left: 0; right: 0; top: 480px; text-align: center; font: italic 800 150px/1.1 "Playfair Display"; }
+      #s6-line { position: absolute; left: 0; right: 0; top: 680px; text-align: center; font: italic 500 50px "EB Garamond"; color: #ffe3c8; }
+      #s6-cta { position: absolute; left: 50%; top: 790px; transform: translateX(-50%); padding: 22px 50px; border: 3px dashed #fff7ea; border-radius: 60px;
+        font: 700 32px "Space Mono"; letter-spacing: .1em; white-space: nowrap; }
+      #s6-plane { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+      #tear { position: absolute; top: -40px; left: 0; width: 2300px; height: 1160px; z-index: 40; transform: translateX(-2400px); }
+      #page { position: absolute; inset: 0; background: var(--cream); z-index: 41; transform-origin: left center; opacity: 0;
+        box-shadow: -30px 0 60px rgba(60,40,20,.35); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="travel-diary-film" data-start="0" data-duration="18" data-width="1920" data-height="1080"
+      data-composition-variables='[
+        {"id":"channel","type":"string","label":"Channel name","default":"Slow Miles"},
+        {"id":"diaryNo","type":"string","label":"Diary label","default":"Trip diary No. 07"},
+        {"id":"fromCity","type":"string","label":"From city","default":"Amsterdam"},
+        {"id":"fromCode","type":"string","label":"From code","default":"AMS"},
+        {"id":"toCity","type":"string","label":"Destination (hero title)","default":"Lisbon"},
+        {"id":"toCode","type":"string","label":"Destination code","default":"LIS"},
+        {"id":"boardName","type":"string","label":"Departure board text (max 10 letters)","default":"LISBOA"},
+        {"id":"flight","type":"string","label":"Flight number","default":"SM 207"},
+        {"id":"departs","type":"string","label":"Departure time","default":"07:40"},
+        {"id":"gate","type":"string","label":"Gate","default":"B4"},
+        {"id":"status","type":"string","label":"Board status","default":"BOARDING"},
+        {"id":"dates","type":"string","label":"Trip dates","default":"May 2026 · 7 days"},
+        {"id":"heroSub","type":"string","label":"Hero subtitle","default":"Tiles, trams and the Atlantic light"},
+        {"id":"photosTitle","type":"string","label":"Photos title","default":"Postcards from the week"},
+        {"id":"captions","type":"string","label":"Photo captions (one per line)","default":"Tram 28, 8 a.m.\nCliffs at Cabo da Roca\nRooftops before dinner"},
+        {"id":"planTitle","type":"string","label":"Itinerary title","default":"The plan"},
+        {"id":"days","type":"string","label":"Itinerary (Day: plan, one per line, max 5)","default":"Day 1: Alfama lanes and a fado night\nDay 2: Belém, pastries, river walk\nDay 3: Sintra palaces in the fog\nDay 4: Surf lesson in Ericeira\nDay 5: Markets, tiles and goodbyes"},
+        {"id":"endLine","type":"string","label":"End line","default":"New episode every Sunday"},
+        {"id":"cta","type":"string","label":"Call to action","default":"Subscribe · @slowmiles"},
+        {"id":"accentColor","type":"color","label":"Accent","default":"#c8553d"},
+        {"id":"paperColor","type":"color","label":"Paper","default":"#f5ecd9"}
+      ]'>
+
+      <svg id="grain" width="1920" height="1080"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .6 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+
+      <!-- S1: route between two skylines -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="sheet" id="s1-sheet"></div>
+        <div class="tape" style="left:0px;top:40px;transform:rotate(-32deg)"></div>
+        <div class="tape t2" style="right:0px;top:40px;transform:rotate(30deg)"></div>
+        <div id="s1-head"><span data-var-text="diaryNo">Trip diary No. 07</span><span data-var-text="dates">May 2026 · 7 days</span></div>
+        <div id="s1-rule"></div>
+        <svg id="sky-a" viewBox="0 0 560 380"></svg>
+        <svg id="sky-b" viewBox="0 0 560 380"></svg>
+        <div id="s1-ground"></div>
+        <svg id="route-svg" viewBox="0 0 1920 1080">
+          <defs><mask id="rmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="route-m" d="M420 520 C 640 170, 1280 170, 1500 520" fill="none" stroke="#fff" stroke-width="20" /></mask></defs>
+          <path id="route" d="M420 520 C 640 170, 1280 170, 1500 520" fill="none" stroke="#c8553d" stroke-width="7" stroke-dasharray="22 18" stroke-linecap="round" mask="url(#rmask)" />
+          <circle id="pin-a" cx="420" cy="520" r="14" fill="#3a2a1f" />
+          <circle id="pin-b" cx="1500" cy="520" r="14" fill="#c8553d" />
+          <g id="plane"><path d="M-34 0 L30 -4 Q40 0 30 4 Z M-4 -2 L-18 -34 L-6 -34 L14 -2 Z M-4 2 L-18 34 L-6 34 L14 2 Z M-30 -1 L-38 -14 L-31 -14 L-22 -1 Z M-30 1 L-38 14 L-31 14 L-22 1 Z" fill="#3a2a1f" /></g>
+        </svg>
+        <svg class="stamp" id="st-a" viewBox="0 0 210 210"><g fill="none" stroke="#2f6f73" stroke-width="6"><circle cx="105" cy="105" r="96" /><circle cx="105" cy="105" r="80" stroke-dasharray="6 7" stroke-width="3" /></g>
+          <text x="105" y="122" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="54" fill="#2f6f73" id="st-a-t">AMS</text>
+          <text x="105" y="160" text-anchor="middle" font-family="Space Mono" font-size="18" fill="#2f6f73" letter-spacing="3">DEPARTED</text></svg>
+        <svg class="stamp" id="st-b" viewBox="0 0 210 210"><g fill="none" stroke="#c8553d" stroke-width="6"><rect x="12" y="12" width="186" height="186" rx="18" /><rect x="26" y="26" width="158" height="158" rx="10" stroke-dasharray="6 7" stroke-width="3" /></g>
+          <text x="105" y="122" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="54" fill="#c8553d" id="st-b-t">LIS</text>
+          <text x="105" y="160" text-anchor="middle" font-family="Space Mono" font-size="18" fill="#c8553d" letter-spacing="3">ARRIVAL</text></svg>
+        <div id="s1-from"><small>FROM</small><span class="city" id="s1-a" data-var-text="fromCity">Amsterdam</span><span class="to">to somewhere warmer</span></div>
+      </div>
+
+      <!-- S2: departure board -->
+      <div id="s2" class="scene clip" data-start="3.6" data-duration="2.6" data-track-index="1">
+        <div id="board">
+          <div id="b-top"><span>DEPARTURES</span><span id="b-clock" data-var-text="departs">07:40</span></div>
+          <div id="b-line"></div>
+          <div id="b-flight">FLIGHT <span data-var-text="flight">SM 207</span> · FROM <span id="b-from">AMSTERDAM</span></div>
+          <div id="cells"></div>
+          <div class="info" id="i1"><small>DEPARTS</small><b data-var-text="departs">07:40</b></div>
+          <div class="info" id="i2"><small>GATE</small><b data-var-text="gate">B4</b></div>
+          <div class="info" id="i3"><small>STATUS</small><b data-var-text="status">BOARDING</b></div>
+        </div>
+      </div>
+
+      <!-- S3: hero destination -->
+      <div id="s3" class="scene clip" data-start="6.2" data-duration="3.6" data-track-index="1">
+        <svg id="hero-svg" viewBox="0 0 1920 1080">
+          <defs>
+            <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a07a" /><stop offset=".55" stop-color="#f8c79a" /><stop offset="1" stop-color="#fde6c2" /></linearGradient>
+            <linearGradient id="seag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d9a9a" /><stop offset="1" stop-color="#2f6f73" /></linearGradient>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#skyg)" />
+          <g id="h-sun"><circle cx="960" cy="640" r="250" fill="#ffe2a8" opacity=".55" /><circle cx="960" cy="640" r="180" fill="#fff0c8" /></g>
+          <g id="h-far"></g>
+          <rect id="h-sea" x="0" y="770" width="1920" height="310" fill="url(#seag)" />
+          <g id="h-glints"></g>
+          <g id="h-boat"><path d="M1480 820 L1600 820 L1580 846 L1500 846 Z" fill="#fff7ea" /><path d="M1540 818 L1540 720 L1600 812 Z" fill="#fff7ea" /><path d="M1534 818 L1534 740 L1494 812 Z" fill="#f4d6b8" /></g>
+          <g id="h-city"></g>
+          <g id="h-tram"></g>
+        </svg>
+        <div id="h-kick"><span data-var-text="diaryNo">Trip diary No. 07</span> · <span data-var-text="dates">May 2026 · 7 days</span></div>
+        <div id="h-title"></div>
+        <div id="h-sub" data-var-text="heroSub">Tiles, trams and the Atlantic light</div>
+      </div>
+
+      <!-- S4: polaroids -->
+      <div id="s4" class="scene clip" data-start="9.8" data-duration="3.6" data-track-index="1">
+        <div id="s4-title" data-var-text="photosTitle">Postcards from the week</div>
+        <div id="s4-tag"><span data-var-text="channel">Slow Miles</span> · <span data-var-text="toCity">Lisbon</span></div>
+        <div class="pol" id="p1"><div class="tape"></div><div class="dev"></div><svg viewBox="0 0 424 430" id="ph1"></svg><div class="cap"></div></div>
+        <div class="pol" id="p2"><div class="tape t2"></div><div class="dev"></div><svg viewBox="0 0 424 430" id="ph2"></svg><div class="cap"></div></div>
+        <div class="pol" id="p3"><div class="tape t3"></div><div class="dev"></div><svg viewBox="0 0 424 430" id="ph3"></svg><div class="cap"></div></div>
+      </div>
+
+      <!-- S5: itinerary -->
+      <div id="s5" class="scene clip" data-start="13.4" data-duration="2.6" data-track-index="1">
+        <div id="s5-lines"></div><div id="s5-margin"></div>
+        <div id="s5-title" data-var-text="planTitle">The plan</div>
+        <div id="s5-sub" data-var-text="dates">May 2026 · 7 days</div>
+        <div class="day" id="d0" style="top:250px"></div>
+        <div class="day" id="d1" style="top:360px"></div>
+        <div class="day" id="d2" style="top:470px"></div>
+        <div class="day" id="d3" style="top:580px"></div>
+        <div class="day" id="d4" style="top:690px"></div>
+        <div id="s5-ticket"><small>BOARDING PASS</small><b><span id="tk-a" style="font:700 52px 'Space Mono'">AMS</span> → <span id="tk-b" style="font:700 52px 'Space Mono'">LIS</span></b><span>SEAT 14A · <span data-var-text="flight">SM 207</span></span></div>
+      </div>
+
+      <!-- S6: end card (iris over S5) -->
+      <div id="s6" class="scene clip" data-start="15.6" data-duration="2.4" data-track-index="3">
+        <svg id="s6-plane" viewBox="0 0 1920 1080"><path id="s6-trail" d="M-40 980 C 400 900, 500 560, 900 520 S 1500 300, 1980 120" fill="none" stroke="#ffe3c8" stroke-width="5" stroke-dasharray="18 16" opacity=".6" /></svg>
+        <svg id="s6-stamp" viewBox="0 0 300 300">
+          <g fill="none" stroke="#fff7ea" stroke-width="6"><circle cx="150" cy="150" r="140" /><circle cx="150" cy="150" r="118" stroke-dasharray="5 8" stroke-width="3" /></g>
+          <defs><path id="arc" d="M44 150 A106 106 0 0 1 256 150" /></defs>
+          <text font-family="Space Mono" font-weight="700" font-size="20" letter-spacing="2" fill="#fff7ea"><textPath href="#arc" startOffset="50%" text-anchor="middle">SEE YOU ON THE ROAD</textPath></text>
+          <path d="M100 190 L200 186 Q214 190 200 194 L100 198 Z M140 190 L118 150 L134 150 L168 190 Z M140 194 L118 232 L134 232 L168 194 Z" fill="#fff7ea" />
+        </svg>
+        <div id="s6-name" data-var-text="channel">Slow Miles</div>
+        <div id="s6-line" data-var-text="endLine">New episode every Sunday</div>
+        <div id="s6-cta" data-var-text="cta">Subscribe · @slowmiles</div>
+      </div>
+
+      <svg id="tear" class="clip" data-start="0" data-duration="18" data-track-index="2" viewBox="0 0 2300 1160">
+        <path d="M0 0 H2140 L2170 60 L2140 140 L2190 230 L2150 320 L2200 420 L2160 520 L2210 610 L2160 700 L2200 800 L2150 900 L2190 990 L2150 1080 L2180 1160 H0 Z" fill="#cdb088" />
+        <path d="M2140 0 L2170 60 L2140 140 L2190 230 L2150 320 L2200 420 L2160 520 L2210 610 L2160 700 L2200 800 L2150 900 L2190 990 L2150 1080 L2180 1160" fill="none" stroke="#f5ecd9" stroke-width="16" />
+      </svg>
+      <div id="page" class="clip" data-start="0" data-duration="18" data-track-index="4"></div>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          var V = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+          function v(id, d) { return V[id] === undefined || V[id] === "" ? d : V[id]; }
+          var $ = function (s) { return document.querySelector(s); };
+          var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+          function fit(el, max) { var fs = parseFloat(getComputedStyle(el).fontSize); while (el.scrollWidth > max && fs > 30) { fs -= 4; el.style.fontSize = fs + "px"; } }
+          var INK = "#3a2a1f", accent = v("accentColor", "#c8553d");
+          var toCity = v("toCity", "Lisbon");
+
+          // ---------- skylines ----------
+          var a = "", cols = ["#e8a598", "#e3a83b", "#c8553d", "#f5ecd9", "#2f6f73", "#d9c3a0", "#e8a598", "#e3a83b"];
+          var x = 20;
+          [[64, 230], [56, 280], [70, 250], [52, 300], [66, 240], [58, 270], [62, 220], [54, 260]].forEach(function (h, i) {
+            var w = h[0], top = 360 - h[1], c = cols[i];
+            a += '<g class="ha"><path d="M' + x + ' 360 V' + (top + 40) + ' L' + (x + w / 2) + ' ' + top + ' L' + (x + w) + ' ' + (top + 40) + ' V360 Z" fill="' + c + '" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>';
+            for (var r = 0; r < Math.floor((h[1] - 80) / 50); r++) {
+              a += '<rect x="' + (x + 12) + '" y="' + (top + 60 + r * 50) + '" width="12" height="22" fill="' + INK + '"/><rect x="' + (x + w - 24) + '" y="' + (top + 60 + r * 50) + '" width="12" height="22" fill="' + INK + '"/>';
+            }
+            a += '<rect x="' + (x + w / 2 - 6) + '" y="' + (top + 22) + '" width="12" height="14" fill="' + INK + '"/></g>';
+            x += w + 4;
+          });
+          a += '<path class="ha" d="M0 372 Q 40 362 80 372 T 160 372 T 240 372 T 320 372 T 400 372 T 480 372 T 560 372" fill="none" stroke="#2f6f73" stroke-width="5"/>';
+          $("#sky-a").innerHTML = a;
+          var b = '<path class="hb" d="M0 380 Q 140 200 300 230 Q 460 250 560 380 Z" fill="#e3c59c" stroke="' + INK + '" stroke-width="4"/>';
+          [[30, 300, 70, 60], [96, 270, 60, 90], [150, 250, 66, 110], [356, 255, 64, 105], [420, 280, 70, 80], [480, 310, 60, 50]].forEach(function (h, i) {
+            var c = ["#f5ecd9", "#e8a598", "#e3a83b", "#f5ecd9", "#e8a598", "#2f6f73"][i];
+            b += '<g class="hb"><rect x="' + h[0] + '" y="' + h[1] + '" width="' + h[2] + '" height="' + h[3] + '" fill="' + c + '" stroke="' + INK + '" stroke-width="4"/><path d="M' + (h[0] - 6) + ' ' + h[1] + ' L' + (h[0] + h[2] / 2) + ' ' + (h[1] - 26) + ' L' + (h[0] + h[2] + 6) + ' ' + h[1] + ' Z" fill="#c8553d" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/><rect x="' + (h[0] + h[2] / 2 - 8) + '" y="' + (h[1] + 18) + '" width="16" height="22" fill="' + INK + '"/></g>';
+          });
+          // cathedral with two towers
+          b += '<g class="hb"><rect x="226" y="170" width="54" height="150" fill="#f5ecd9" stroke="' + INK + '" stroke-width="4"/><rect x="290" y="170" width="54" height="150" fill="#f5ecd9" stroke="' + INK + '" stroke-width="4"/><rect x="250" y="220" width="70" height="100" fill="#efe0c4" stroke="' + INK + '" stroke-width="4"/>' +
+            '<path d="M226 170 v-16 h10 v8 h10 v-8 h10 v8 h10 v-8 h14 v16 M290 170 v-16 h10 v8 h10 v-8 h10 v8 h10 v-8 h14 v16" fill="none" stroke="' + INK + '" stroke-width="4"/><circle cx="285" cy="250" r="16" fill="#e3a83b" stroke="' + INK + '" stroke-width="4"/><path d="M272 320 v-34 q13 -18 26 0 v34" fill="' + INK + '"/></g>';
+          b += '<g class="hb"><circle cx="470" cy="120" r="40" fill="#e3a83b" stroke="' + INK + '" stroke-width="4"/></g>';
+          $("#sky-b").innerHTML = b;
+          $("#st-a-t").textContent = v("fromCode", "AMS"); $("#st-b-t").textContent = v("toCode", "LIS");
+          $("#tk-a").textContent = v("fromCode", "AMS"); $("#tk-b").textContent = v("toCode", "LIS");
+          $("#s1-from .to").textContent = "to " + toCity;
+          fit($("#s1-a"), 640);
+          $("#b-from").textContent = String(v("fromCity", "Amsterdam")).toUpperCase();
+          $("#route").setAttribute("stroke", accent); $("#pin-b").setAttribute("fill", accent);
+          var rm = $("#route-m"), RL = rm.getTotalLength();
+          rm.style.strokeDasharray = RL; rm.style.strokeDashoffset = RL;
+
+          // ---------- departure board ----------
+          var target = String(v("boardName", "LISBOA")).toUpperCase().slice(0, 10);
+          var n = Math.max(target.length, 8), pad = Math.floor((n - target.length) / 2);
+          var cellsHTML = "";
+          for (var i = 0; i < n; i++) cellsHTML += '<div class="cell" id="c' + i + '"></div>';
+          $("#cells").innerHTML = cellsHTML;
+          var cw = Math.min(132, Math.floor((1480 - (n - 1) * 14) / n));
+          var AL = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+          var cellT = [];
+          for (i = 0; i < n; i++) {
+            var cel = $("#c" + i); cel.style.width = cw + "px"; cel.style.fontSize = Math.round(cw * 1.06) + "px";
+            var ch = target.charAt(i - pad) || " "; cellT.push(ch);
+            cel.textContent = AL.charAt(Math.floor(rnd() * AL.length));
+          }
+
+          // ---------- hero landscape ----------
+          var far = '<path d="M0 700 Q 260 560 520 640 T 1040 610 T 1500 640 T 1920 600 V 800 H0 Z" fill="#e7967a" opacity=".75"/>' +
+            '<path d="M0 760 Q 300 660 640 720 T 1280 700 T 1920 690 V 800 H0 Z" fill="#d97a62" opacity=".8"/>';
+          $("#h-far").innerHTML = far;
+          var gl = ""; for (i = 0; i < 16; i++) { var gx = 120 + rnd() * 1680, gy = 800 + rnd() * 240; gl += '<rect class="gl" x="' + gx + '" y="' + gy + '" width="' + (40 + rnd() * 70) + '" height="5" rx="2.5" fill="#fff0c8" opacity=".75"/>'; }
+          $("#h-glints").innerHTML = gl;
+          // city hill: left side tiered houses
+          var city = '<path d="M-20 1080 V 760 Q 160 640 420 690 Q 640 730 760 860 Q 820 960 860 1080 Z" fill="#c8553d"/>';
+          var hc = ["#fff7ea", "#f8d9a0", "#e8a598", "#fbe9d0", "#9cc5c0", "#f6c58c"];
+          for (var row = 0; row < 4; row++) {
+            for (var k2 = 0; k2 < 7 - row; k2++) {
+              var hx = -10 + k2 * 112 + row * 40 + rnd() * 20, hy = 760 + row * 80 - (k2 < 3 ? 20 : 0) + rnd() * 10;
+              if (hx > 840 - row * 10) continue;
+              var hw = 86 + rnd() * 18, hh = 70 + rnd() * 30, col = hc[Math.floor(rnd() * hc.length)];
+              city += '<g class="hh"><rect x="' + hx + '" y="' + hy + '" width="' + hw + '" height="' + hh + '" fill="' + col + '" stroke="#5a2c1e" stroke-width="3"/>' +
+                '<path d="M' + (hx - 6) + ' ' + hy + ' L' + (hx + hw / 2) + ' ' + (hy - 30) + ' L' + (hx + hw + 6) + ' ' + hy + ' Z" fill="#b8452f" stroke="#5a2c1e" stroke-width="3" stroke-linejoin="round"/>' +
+                '<rect x="' + (hx + 16) + '" y="' + (hy + 18) + '" width="14" height="22" fill="#5a2c1e"/><rect x="' + (hx + hw - 30) + '" y="' + (hy + 18) + '" width="14" height="22" fill="#5a2c1e"/></g>';
+            }
+          }
+          // right hill with church
+          city += '<path d="M1300 1080 Q 1420 860 1660 840 Q 1840 830 1940 900 V1080 Z" fill="#a9503a"/>';
+          city += '<g class="hh"><rect x="1560" y="740" width="90" height="120" fill="#fff7ea" stroke="#5a2c1e" stroke-width="3"/><path d="M1550 740 L1605 680 L1660 740 Z" fill="#b8452f" stroke="#5a2c1e" stroke-width="3"/><rect x="1592" y="780" width="26" height="40" rx="13" fill="#5a2c1e"/></g>';
+          city += '<g class="hh"><rect x="1680" y="800" width="110" height="80" fill="#f8d9a0" stroke="#5a2c1e" stroke-width="3"/><path d="M1672 800 L1735 766 L1798 800 Z" fill="#b8452f" stroke="#5a2c1e" stroke-width="3"/></g>';
+          $("#h-city").innerHTML = city;
+          $("#h-tram").innerHTML = '<g><rect x="0" y="0" width="300" height="140" rx="22" fill="#f2b632" stroke="#3a2a1f" stroke-width="5"/><rect x="0" y="92" width="300" height="48" rx="0" fill="#fff4de" stroke="#3a2a1f" stroke-width="5"/>' +
+            '<rect x="22" y="22" width="52" height="54" rx="6" fill="#bfe0dc" stroke="#3a2a1f" stroke-width="4"/><rect x="90" y="22" width="52" height="54" rx="6" fill="#bfe0dc" stroke="#3a2a1f" stroke-width="4"/><rect x="158" y="22" width="52" height="54" rx="6" fill="#bfe0dc" stroke="#3a2a1f" stroke-width="4"/><rect x="226" y="22" width="52" height="54" rx="6" fill="#bfe0dc" stroke="#3a2a1f" stroke-width="4"/>' +
+            '<circle cx="70" cy="150" r="18" fill="#3a2a1f"/><circle cx="230" cy="150" r="18" fill="#3a2a1f"/><path d="M150 0 L150 -40 L120 -80" stroke="#3a2a1f" stroke-width="5" fill="none"/>' +
+            '<text x="150" y="128" text-anchor="middle" font-family="Space Mono" font-weight="700" font-size="28" fill="#3a2a1f">28</text></g>';
+          $("#h-tram").setAttribute("transform", "translate(980 880)");
+          var ht = $("#h-title");
+          ht.innerHTML = '<span id="h-tt" style="display:inline-block">' + String(toCity).split("").map(function (c) { return '<span class="c">' + (c === " " ? "&nbsp;" : c) + "</span>"; }).join("") + "</span>";
+          var htt = $("#h-tt"), hfs = 300; while (htt.offsetWidth > 1700 && hfs > 60) { hfs -= 6; ht.style.fontSize = hfs + "px"; }
+
+          // ---------- polaroid photos ----------
+          var P = [];
+          P[0] = '<rect width="424" height="430" fill="#f8d9a0"/><rect x="0" y="0" width="140" height="330" fill="#e8a598" stroke="#3a2a1f" stroke-width="3"/><rect x="284" y="0" width="140" height="330" fill="#9cc5c0" stroke="#3a2a1f" stroke-width="3"/>' +
+            '<g fill="#3a2a1f"><rect x="30" y="40" width="30" height="46"/><rect x="80" y="40" width="30" height="46"/><rect x="30" y="140" width="30" height="46"/><rect x="80" y="140" width="30" height="46"/><rect x="314" y="40" width="30" height="46"/><rect x="364" y="40" width="30" height="46"/><rect x="314" y="140" width="30" height="46"/><rect x="364" y="140" width="30" height="46"/></g>' +
+            '<path d="M0 330 L424 330 L424 430 L0 430 Z" fill="#c9b293"/><path d="M0 380 L424 360 M0 400 L424 380" stroke="#3a2a1f" stroke-width="4"/>' +
+            '<g transform="translate(110 210)"><rect width="200" height="120" rx="16" fill="#f2b632" stroke="#3a2a1f" stroke-width="4"/><rect y="80" width="200" height="40" fill="#fff4de" stroke="#3a2a1f" stroke-width="4"/><rect x="16" y="16" width="48" height="46" rx="5" fill="#bfe0dc" stroke="#3a2a1f" stroke-width="3"/><rect x="76" y="16" width="48" height="46" rx="5" fill="#bfe0dc" stroke="#3a2a1f" stroke-width="3"/><rect x="136" y="16" width="48" height="46" rx="5" fill="#bfe0dc" stroke="#3a2a1f" stroke-width="3"/><path d="M100 0 L100 -40 L80 -70" stroke="#3a2a1f" stroke-width="4" fill="none"/></g>' +
+            '<path d="M60 -10 L360 -10" stroke="#3a2a1f" stroke-width="3" transform="translate(0 150)"/>';
+          P[1] = '<rect width="424" height="430" fill="#cfe5e0"/><circle cx="320" cy="110" r="46" fill="#fff0c8"/><rect y="250" width="424" height="180" fill="#2f6f73"/>' +
+            '<path d="M0 200 Q 80 170 150 200 L 220 260 L 0 300 Z" fill="#a9503a" stroke="#3a2a1f" stroke-width="4"/><path d="M0 300 L 220 260 L 260 430 L0 430 Z" fill="#c8553d" stroke="#3a2a1f" stroke-width="4"/>' +
+            '<rect x="70" y="110" width="34" height="90" fill="#fff7ea" stroke="#3a2a1f" stroke-width="4"/><rect x="70" y="130" width="34" height="18" fill="#c8553d"/><path d="M64 110 L87 84 L110 110 Z" fill="#3a2a1f"/><rect x="80" y="92" width="14" height="14" fill="#ffd36a"/>' +
+            '<path d="M240 300 q20 -8 40 0 t40 0 t40 0 M280 350 q20 -8 40 0 t40 0" stroke="#e9f4f1" stroke-width="4" fill="none" stroke-linecap="round"/>';
+          P[2] = '<rect width="424" height="430" fill="#f6a07a"/><circle cx="212" cy="190" r="80" fill="#ffe2a8"/>';
+          for (i = 0; i < 4; i++) for (var j = 0; j < 4; j++) {
+            var rx = -20 + j * 116 + (i % 2) * 50, ry = 200 + i * 60;
+            P[2] += '<rect x="' + rx + '" y="' + ry + '" width="100" height="90" fill="' + hc[(i + j) % hc.length] + '" stroke="#5a2c1e" stroke-width="3"/><path d="M' + (rx - 5) + ' ' + ry + ' L' + (rx + 50) + ' ' + (ry - 26) + ' L' + (rx + 105) + ' ' + ry + ' Z" fill="#b8452f" stroke="#5a2c1e" stroke-width="3"/><rect x="' + (rx + 40) + '" y="' + (ry + 24) + '" width="18" height="26" fill="#5a2c1e"/>';
+          }
+          P.forEach(function (s, i) { $("#ph" + (i + 1)).innerHTML = s; });
+          var caps = String(v("captions", "Tram 28, 8 a.m.\nCliffs at Cabo da Roca\nRooftops before dinner")).split("\n");
+          for (i = 0; i < 3; i++) $("#p" + (i + 1) + " .cap").textContent = caps[i] || "";
+
+          // ---------- itinerary ----------
+          var days = String(v("days", "")).split("\n").filter(function (l) { return l.trim(); }).slice(0, 5);
+          for (i = 0; i < 5; i++) {
+            var d = $("#d" + i);
+            if (!days[i]) { d.style.display = "none"; continue; }
+            var pr = days[i].split(":");
+            d.innerHTML = '<svg viewBox="0 0 66 66"><circle cx="33" cy="33" r="28" fill="none" stroke="' + accent + '" stroke-width="4"/><path class="tick" d="M18 34 L29 45 L49 22" fill="none" stroke="#3a2a1f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"/></svg>' +
+              '<span class="dn">' + pr[0].trim().toUpperCase() + '</span><span class="dt">' + (pr.slice(1).join(":").trim()) + '</span>';
+          }
+
+          // ---------- timeline ----------
+          var tl = gsap.timeline({ paused: true });
+          // S1
+          tl.from("#s1-sheet", { y: 40, opacity: 0, duration: .6, ease: "power3.out" }, 0)
+            .from("#s1-head span", { y: 16, opacity: 0, duration: .5, stagger: .1 }, .15)
+            .from("#s1-rule", { scaleX: 0, transformOrigin: "left", duration: .6 }, .2)
+            .from("#s1-ground", { scaleX: 0, duration: .7, ease: "power3.out" }, .2)
+            .from("#sky-a .ha", { y: 60, opacity: 0, duration: .5, ease: "back.out(1.6)", stagger: .05 }, .35)
+            .from("#sky-b .hb", { y: 60, opacity: 0, duration: .5, ease: "back.out(1.6)", stagger: .06 }, .55)
+            .from("#pin-a, #pin-b", { scale: 0, transformOrigin: "50% 50%", duration: .4, ease: "back.out(3)", stagger: .2 }, .9)
+            .from("#s1-from > *", { y: 30, opacity: 0, duration: .55, ease: "power3.out", stagger: .12 }, .8)
+            .to(rm, { strokeDashoffset: 0, duration: 1.7, ease: "power2.inOut" }, 1.1)
+            .fromTo("#st-a", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: "power4.in" }, 1.0)
+            .fromTo("#st-b", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: .35, ease: "power4.in" }, 2.65);
+          var plane = $("#plane"), pp = { t: 0 };
+          function placePlane() {
+            var L = RL * pp.t, p1 = rm.getPointAtLength(L), p2 = rm.getPointAtLength(Math.min(RL, L + 2));
+            var ang = Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180 / Math.PI; if (pp.t >= 1) ang = 60;
+            plane.setAttribute("transform", "translate(" + p1.x + " " + p1.y + ") rotate(" + ang + ")");
+          }
+          placePlane();
+          tl.from("#plane", { opacity: 0, duration: .3 }, 1.0)
+            .to(pp, { t: 1, duration: 1.7, ease: "power2.inOut", onUpdate: placePlane }, 1.1)
+            .to("#s1-sheet, #sky-a, #sky-b", { scale: 1.03, duration: 2, ease: "none" }, 1.4);
+          // tear wipe S1 -> S2
+          tl.fromTo("#tear", { x: -2400 }, { x: 1940, duration: .95, ease: "power3.inOut" }, 3.13);
+          // S2 board
+          tl.from("#board", { y: 80, rotation: -1.5, duration: .7, ease: "power3.out" }, 3.6)
+            .from("#b-top, #b-flight", { opacity: 0, duration: .4, stagger: .1 }, 3.75);
+          for (i = 0; i < n; i++) (function (i) {
+            var cel = $("#c" + i), start = Math.floor(rnd() * AL.length), steps = 10 + i * 2, o = { k: 0 };
+            tl.to(o, { k: steps, duration: .75 + i * .05, ease: "power1.out", onUpdate: function () {
+              cel.textContent = o.k >= steps - .001 ? cellT[i] : AL.charAt((start + Math.floor(o.k)) % AL.length);
+            } }, 3.85);
+            tl.fromTo(cel, { rotationX: -70 }, { rotationX: 0, duration: .25, ease: "back.out(3)" }, 3.85 + .75 + i * .05 - .05);
+          })(i);
+          tl.from(".info", { y: 30, opacity: 0, duration: .45, stagger: .12 }, 4.6)
+            .fromTo("#i3 b", { opacity: 1 }, { opacity: .25, duration: .18, repeat: 3, yoyo: true, ease: "none", immediateRender: false }, 5.3)
+            .to("#board", { scale: 2.6, y: 120, opacity: 0, duration: .5, ease: "power3.in" }, 5.72);
+          // S3 hero
+          tl.fromTo("#s3", { scale: 1.18, opacity: 0 }, { scale: 1, opacity: 1, duration: .9, ease: "power3.out" }, 6.2)
+            .from("#h-sun", { y: 160, duration: 3.4, ease: "power1.out" }, 6.2)
+            .from("#h-title .c", { yPercent: 70, opacity: 0, rotation: -6, duration: .8, ease: "back.out(1.7)", stagger: .06 }, 6.45)
+            .from("#h-kick", { y: -20, opacity: 0, duration: .5 }, 6.7)
+            .from("#h-sub", { y: 24, opacity: 0, duration: .6 }, 7.1)
+            .from("#h-city .hh", { y: 40, opacity: 0, duration: .45, ease: "back.out(1.5)", stagger: .02 }, 6.4)
+            .fromTo("#h-tram", { x: 900 }, { x: -140, duration: 3.3, ease: "power1.out", immediateRender: false }, 6.4)
+            .to("#h-boat", { x: -90, duration: 3.4, ease: "none" }, 6.2)
+            .to(".gl", { opacity: .2, duration: .6, stagger: { each: .12, yoyo: true, repeat: 3 } }, 6.4)
+            .to("#h-title", { scale: 1.05, duration: 2.6, ease: "none" }, 7.0);
+          // tear wipe S3 -> S4
+          tl.fromTo("#tear", { x: -2400 }, { x: 1940, duration: .95, ease: "power3.inOut", immediateRender: false }, 9.33);
+          // S4 polaroids
+          tl.from("#s4-title", { x: -40, opacity: 0, duration: .5 }, 9.85)
+            .from("#s4-tag", { opacity: 0, duration: .4 }, 10.0)
+            .from("#p1", { y: -900, rotation: -25, duration: .7, ease: "power3.out" }, 10.0)
+            .from("#p2", { y: -900, rotation: 20, duration: .7, ease: "power3.out" }, 10.3)
+            .from("#p3", { y: -900, rotation: -18, duration: .7, ease: "power3.out" }, 10.6)
+            .from(".pol .dev", { opacity: 1, duration: 1.2, stagger: .3 }, 10.4)
+            .from(".pol .cap", { opacity: 0, y: 10, duration: .4, stagger: .3 }, 10.8)
+            .to("#p2", { scale: 1.04, duration: 2, ease: "sine.inOut" }, 11.3);
+          // page turn S4 -> S5
+          tl.fromTo("#page", { opacity: 1, rotationY: -100, transformPerspective: 2400, transformOrigin: "left center" },
+            { opacity: 1, rotationY: 0, duration: .55, ease: "power2.inOut", immediateRender: false }, 12.85)
+            .to("#page", { opacity: 0, duration: .2 }, 13.42);
+          // S5 itinerary
+          tl.from("#s5-title", { y: 20, opacity: 0, duration: .45 }, 13.45)
+            .from("#s5-sub", { opacity: 0, duration: .4 }, 13.6)
+            .from(".day", { x: 50, opacity: 0, duration: .4, stagger: .12 }, 13.6)
+            .to(".tick", { strokeDashoffset: 0, duration: .3, stagger: .12 }, 13.85)
+            .from("#s5-ticket", { x: 300, rotation: 30, duration: .6, ease: "back.out(1.4)" }, 14.2);
+          // iris S5 -> S6
+          tl.fromTo("#s6", { clipPath: "circle(0px at 960px 300px)" }, { clipPath: "circle(1400px at 960px 300px)", duration: .65, ease: "power2.inOut" }, 15.6)
+            .from("#s6-stamp", { scale: 2.2, rotation: -40, opacity: 0, duration: .5, ease: "power4.in" }, 16.0)
+            .from("#s6-name", { y: 50, opacity: 0, duration: .6, ease: "power3.out" }, 16.2)
+            .from("#s6-line", { opacity: 0, duration: .5 }, 16.5)
+            .from("#s6-cta", { y: 20, opacity: 0, duration: .5 }, 16.75)
+            .fromTo("#s6-trail", { strokeDashoffset: 0 }, { strokeDashoffset: -300, duration: 2.3, ease: "none" }, 15.7)
+            .to("#s6-stamp", { rotation: 8, duration: 1.6, ease: "sine.inOut" }, 16.4);
+          if (tl.duration() < 18) tl.to({}, { duration: 18 - tl.duration() });
+          window.__timelines["travel-diary-film"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

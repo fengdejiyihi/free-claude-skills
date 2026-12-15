@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantry Roads — Our story so far</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ec; --ink:#111110; --mute:#6c6a64; --line:#d9d4ca; --card:#ffffff;
+  --acc:#ff5b2e; --soft:#ffe3d8;
+  --sans:'Inter Tight',Inter,system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1b1a18}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;background:var(--bg);overflow:hidden;display:none}
+.slide.active{display:block}
+body.print{overflow:auto;height:auto}
+body.print #stage{position:static;transform:none!important;width:1920px;height:auto}
+body.print .slide{position:relative;display:block}
+body.print .hud,body.print #sub,body.print #prog,body.print #start{display:none!important}
+.hud{position:fixed;right:18px;bottom:14px;color:#888;font:12px var(--mono)}
+
+.top{position:absolute;left:110px;right:110px;top:54px;display:flex;justify-content:space-between;align-items:center;font:700 18px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.top .b{display:flex;align-items:center;gap:14px;color:var(--ink)}
+.src{position:absolute;left:110px;bottom:48px;font:500 17px var(--mono);color:var(--mute);letter-spacing:.02em}
+.pg{position:absolute;right:110px;bottom:48px;font:700 17px var(--mono);color:var(--mute)}
+.H{font-weight:800;letter-spacing:-.034em;line-height:.96}
+.H em{font-style:normal;color:var(--acc)}
+.kick{font:700 19px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.lead{font-size:30px;line-height:1.45;color:#3b3a36;letter-spacing:-.005em}
+.photo{position:absolute;border-radius:30px;overflow:hidden;background:#ddd}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.fact{position:absolute;background:var(--card);border-radius:24px;padding:28px 34px 30px;box-shadow:0 34px 70px -20px rgba(40,30,20,.35),0 2px 0 rgba(0,0,0,.03)}
+.fact .l{font:700 15px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.fact .v{font-size:68px;font-weight:800;letter-spacing:-.05em;line-height:1;margin-top:12px}
+.fact .v small{font-size:.5em;letter-spacing:-.02em}
+.fact .d{font-size:21px;line-height:1.4;color:var(--mute);margin-top:10px}
+.fact .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:2px}
+
+/* narrated player */
+#sub{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);max-width:1500px;padding:20px 34px;border-radius:18px;background:rgba(17,17,16,.86);color:#fff;font:500 31px/1.38 var(--sans);text-align:center;display:none;z-index:20;letter-spacing:-.005em}
+#prog{position:absolute;left:0;top:0;height:6px;background:var(--acc);width:0;z-index:20;display:none}
+#start{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(17,17,16,.55);z-index:50;cursor:pointer}
+#start div{background:#fff;border-radius:999px;padding:22px 40px;font:700 22px var(--sans);display:flex;gap:14px;align-items:center}
+#start i{width:0;height:0;border-left:18px solid var(--acc);border-top:11px solid transparent;border-bottom:11px solid transparent}
+body.play #sub,body.play #prog{display:block}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div class="hud" id="hud"></div>
+<div id="start"><div><i></i>Play the narrated report</div></div>
+
+<script>
+/* =====================================================================
+   DECK CONTENT — edit this object only. Slide order = DECK.slides order.
+   notes  = the narration for each slide: speaker notes in PowerPoint, subtitles in
+            play mode (index.html?play), and the script for optional voice-over files
+            assets/vo_01.mp3, vo_02.mp3 … (played automatically when present).
+   source = the small source line at the bottom of a slide.
+   In headlines, *word* = accent colour.
+   ===================================================================== */
+const DECK = {
+  brand: 'Pantry Roads', report: 'Story report 2026', accent: '#ff5b2e',
+  slides: [
+    {type:'title', img:'assets/02.jpg', pos:'40% 40%',
+     h:'From one garage to *41,000* kitchens.',
+     sub:'How a weekend video series about local food makers became a monthly box on 41,000 tables — told by the people who built it.',
+     fact:{l:'Founded', v:'2019', d:'in Mina Cho’s garage in Ashby Vale, with 14 boxes'},
+     source:'Pantry Roads · Story report 2026 · Figures to 30 Nov 2026',
+     notes:"Seven years ago, Pantry Roads was fourteen boxes in a garage. Today we deliver to forty-one thousand kitchens every month. This is the story of how that happened — told through the people who made it happen."},
+
+    {type:'contents', h:'Four chapters.', items:[
+      {n:'01', h:'The first video', p:'A phone, a ring light and a cheese maker down the road.', img:'assets/02.jpg', pos:'45% 30%'},
+      {n:'02', h:'Seven years, one box', p:'The milestones, and the numbers behind them.', img:'assets/04.jpg', pos:'66% 70%', zoom:2.1},
+      {n:'03', h:'The makers', p:'What 320 small producers got out of it.', img:'assets/03.jpg', pos:'50% 25%'},
+      {n:'04', h:'The next road', p:'Where we go in 2027.', img:'assets/04.jpg', pos:'42% 20%'}],
+     source:'Narrated report · about 4 minutes',
+     notes:"The report has four short chapters. How it started, what seven years of growth looked like, what it meant for the makers we work with, and what comes next."},
+
+    {type:'origin', img:'assets/02.jpg', pos:'45% 35%', kicker:'01 · The first video',
+     h:'It started with a *phone* and a ring light.',
+     p:'Mina filmed a three-minute visit to a cheese maker and asked one question at the end: “Would you buy a box of this?” Fourteen people said yes. She packed the boxes herself that Sunday.',
+     fact:{l:'First video', v:'1,240', d:'views in a week — and 14 orders'},
+     source:'Source: Pantry Roads archive, March 2019',
+     notes:"It started with a phone and a ring light. Mina, our founder, filmed a short visit to a cheese maker and asked viewers one question: would you buy a box of this? Fourteen people said yes, and she packed those boxes herself that Sunday."},
+
+    {type:'timeline', kicker:'02 · Seven years, one box', h:'Every year, a bigger table.',
+     steps:[
+       {y:'2019', h:'14 boxes', p:'Packed in the garage, delivered by bike.'},
+       {y:'2020', h:'2,100 subscribers', p:'Lockdown makes local food a habit.'},
+       {y:'2021', h:'First warehouse', p:'A former bakery on Mill Lane.'},
+       {y:'2023', h:'100 makers', p:'Monthly makers’ market launches.'},
+       {y:'2025', h:'Plastic-free', p:'Every box compostable or returnable.'},
+       {y:'2026', h:'41,000 kitchens', p:'Six regions, one weekly film.', hi:true}],
+     source:'Source: Pantry Roads subscription data, 2019–2026',
+     notes:"Here are the seven years on one line. Two thousand subscribers by the end of 2020, our first warehouse in an old bakery, a hundred makers by 2023, fully plastic-free in 2025, and forty-one thousand kitchens today."},
+
+    {type:'numbers', kicker:'02 · In numbers', h:'What a box adds up to.',
+     stats:[
+       {v:'41,000', l:'kitchens receive a box every month', s:'+38% vs 2025'},
+       {v:'320', l:'independent makers and growers on the roster', s:'78% within 60 km'},
+       {v:'£6.8M', l:'paid directly to makers in 2026', s:'62p of every £1'},
+       {v:'94%', l:'of members still subscribed after six months', s:'industry avg. 61%'}],
+     source:'Source: Pantry Roads finance & member data, Jan–Nov 2026. Industry average: Subscription Food Index 2026.',
+     notes:"In numbers: forty-one thousand kitchens, three hundred and twenty makers, six point eight million pounds paid straight to them this year — that's sixty-two pence of every pound — and ninety-four percent of members still with us after six months."},
+
+    {type:'maker', img:'assets/03.jpg', pos:'50% 30%', kicker:'03 · The makers',
+     h:'“We roast twice as much — and we kept the *corner* café.”',
+     who:'Jonah Adeyemi', role:'Head roaster, Fernhill Coffee · maker since 2021',
+     fact:{l:'Fernhill Coffee', v:'3.4×', d:'wholesale orders since joining the box'},
+     source:'Source: Fernhill Coffee, shared with permission',
+     notes:"Jonah runs the roaster at Fernhill Coffee. When they joined in 2021 they were one corner café. Their wholesale orders are up three point four times — and the corner café is still there. That is the whole point of the model."},
+
+    {type:'chart', kicker:'02 · Growth', h:'Members, *year by year*.',
+     unit:'Members at year end, thousands', data:[
+       {y:'2019', v:.3}, {y:'2020', v:2.1}, {y:'2021', v:6.8}, {y:'2022', v:12.4},
+       {y:'2023', v:19.6}, {y:'2024', v:24.1}, {y:'2025', v:29.7}, {y:'2026', v:41.0}],
+     side:[{v:'41k', l:'members, Nov 2026'},{v:'+38%', l:'growth in 2026 — our fastest since 2021'},{v:'£0', l:'spent on paid ads; growth came from the weekly film'}],
+     source:'Source: Pantry Roads member data. 2026 = 30 Nov.',
+     notes:"Growth year by year. Steady, compounding, and almost entirely word of mouth — we have never spent a pound on paid ads. The weekly film about one maker is still our only marketing."},
+
+    {type:'grower', img:'assets/04.jpg', pos:'50% 35%', kicker:'03 · The makers',
+     h:'Our first grower is still in *every* box.',
+     p:'Agnes Pell grew the carrots and beetroot in box number one. Seven years later her market garden supplies 2,600 boxes a week — and she trains new growers every spring.',
+     fact:{l:'Pell Market Garden', v:'2,600', d:'boxes a week · up from 14 in 2019'},
+     source:'Source: Pell Market Garden, shared with permission',
+     notes:"Agnes Pell grew the vegetables in box number one. Seven years later her market garden supplies two thousand six hundred boxes every week, and each spring she trains the next group of growers who will join us."},
+
+    {type:'next', kicker:'04 · The next road', h:'2027: closer, *fairer*, further.',
+     cols:[
+       {n:'01', h:'Closer', p:'Every box sourced within 80 km of the kitchen it goes to.', m:'80 km'},
+       {n:'02', h:'Fairer', p:'Makers’ share of every pound rises from 62p to 70p.', m:'70p'},
+       {n:'03', h:'Further', p:'Two new regions and 60,000 kitchens by the end of the year.', m:'60k'}],
+     source:'Targets approved by the Pantry Roads board, November 2026',
+     notes:"Next year we have three goals. Closer: every box sourced within eighty kilometres. Fairer: makers get seventy pence of every pound. Further: two new regions and sixty thousand kitchens."},
+
+    {type:'close', imgs:['assets/02.jpg','assets/03.jpg','assets/04.jpg'], pos:['45% 35%','50% 30%','50% 35%'],
+     h:'Thank you for *every* box.', p:'Mina, Jonah, Agnes and 320 makers — and 41,000 kitchens that keep the road open.',
+     contact:'pantryroads.co · stories@pantryroads.co',
+     source:'Pantry Roads · Story report 2026',
+     notes:"Thank you — to Mina, to Jonah, to Agnes, to all three hundred and twenty makers, and to every one of the forty-one thousand kitchens that keep this road open. See you in next year's report."}
+  ]
+};
+
+/* ============================ RENDER ============================ */
+const $ = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const N = DECK.slides.length, pad = n => String(n).padStart(2, '0');
+const em = s => s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+const LOGO = `<svg width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="var(--acc)"/><path d="M8 22 C 12 16, 18 18, 22 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="4 4"/></svg>`;
+const topbar = () => `<div class="top"><div class="b">${LOGO}${DECK.brand}</div><div>${DECK.report}</div></div>`;
+const bot = (s, i) => `<div class="src">${s.source || ''}</div><div class="pg">${pad(i + 1)} / ${pad(N)}</div>`;
+const photo = (src, pos, x, y, w, h) => `<div class="photo" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"><img src="${src}" style="object-position:${pos || '50% 50%'}" alt=""></div>`;
+const fact = (f, x, y, w = 400) => `<div class="fact" style="left:${x}px;top:${y}px;width:${w}px"><div class="l"><span class="dot"></span>${f.l}</div><div class="v">${f.v}</div><div class="d">${f.d}</div></div>`;
+
+const R = {
+title: (s, i) => `<section class="slide">${topbar()}
+  <div style="position:absolute;left:110px;top:200px;width:880px">
+    <div class="H" style="font-size:128px">${em(s.h)}</div>
+    <div class="lead" style="margin-top:48px;width:760px">${s.sub}</div></div>
+  ${photo(s.img, s.pos, 1060, 130, 750, 820)}
+  ${fact(s.fact, 900, 700, 390)}
+  ${bot(s, i)}</section>`,
+
+contents: (s, i) => `<section class="slide">${topbar()}
+  <div class="kick" style="position:absolute;left:110px;top:190px">Contents</div>
+  <div class="H" style="position:absolute;left:110px;top:240px;font-size:130px">${em(s.h)}</div>
+  <div style="position:absolute;left:110px;right:110px;top:430px;display:grid;grid-template-columns:repeat(4,1fr);gap:40px">
+    ${s.items.map(t => `<div>
+      <div style="height:250px;border-radius:22px;overflow:hidden;margin-bottom:26px"><img src="${t.img}" style="width:100%;height:100%;object-fit:cover;object-position:${t.pos};transform:scale(${t.zoom || 1});transform-origin:${t.pos}" alt=""></div>
+      <div style="border-top:3px solid var(--ink);padding-top:20px;font:800 56px var(--sans);letter-spacing:-.04em;color:var(--acc)">${t.n}</div>
+      <div style="font-size:34px;font-weight:700;letter-spacing:-.025em;margin-top:12px">${t.h}</div>
+      <div style="font-size:24px;line-height:1.45;color:var(--mute);margin-top:12px">${t.p}</div></div>`).join('')}</div>
+  ${bot(s, i)}</section>`,
+
+origin: (s, i) => `<section class="slide">${topbar()}
+  ${photo(s.img, s.pos, 110, 140, 820, 820)}
+  ${fact(s.fact, 640, 690, 380)}
+  <div style="position:absolute;left:1110px;top:220px;width:700px">
+    <div class="kick">${s.kicker}</div>
+    <div class="H" style="font-size:88px;margin-top:30px">${em(s.h)}</div>
+    <div class="lead" style="margin-top:44px">${s.p}</div></div>
+  ${bot(s, i).replace('left:110px', 'left:1110px').replace('class="src"', 'class="src" style="left:1110px"')}</section>`,
+
+timeline: (s, i) => { const n = s.steps.length, W = 1700, g = W / n;
+  return `<section class="slide">${topbar()}
+  <div class="kick" style="position:absolute;left:110px;top:190px">${s.kicker}</div>
+  <div class="H" style="position:absolute;left:110px;top:240px;font-size:112px">${em(s.h)}</div>
+  <div style="position:absolute;left:110px;width:${W}px;top:636px;height:3px;background:var(--ink)"></div>
+  ${s.steps.map((t, k) => `<div style="position:absolute;left:${110 + g * k}px;top:510px;width:${g - 30}px">
+      <div style="font:800 76px var(--sans);letter-spacing:-.04em;color:${t.hi ? 'var(--acc)' : 'var(--ink)'}">${t.y}</div></div>
+    <div style="position:absolute;left:${110 + g * k}px;top:624px;width:26px;height:26px;border-radius:50%;background:${t.hi ? 'var(--acc)' : 'var(--bg)'};border:3px solid ${t.hi ? 'var(--acc)' : 'var(--ink)'}"></div>
+    <div style="position:absolute;left:${110 + g * k}px;top:696px;width:${g - 36}px">
+      <div style="font-size:34px;font-weight:700;letter-spacing:-.025em">${t.h}</div>
+      <div style="font-size:25px;line-height:1.45;color:var(--mute);margin-top:12px">${t.p}</div></div>`).join('')}
+  ${bot(s, i)}</section>`; },
+
+numbers: (s, i) => `<section class="slide">${topbar()}
+  <div class="kick" style="position:absolute;left:110px;top:190px">${s.kicker}</div>
+  <div class="H" style="position:absolute;left:110px;top:240px;font-size:112px">${em(s.h)}</div>
+  <div style="position:absolute;left:110px;right:110px;top:420px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+   ${s.stats.map((t, k) => `<div style="background:${k === 0 ? 'var(--ink)' : 'var(--card)'};color:${k === 0 ? '#fff' : 'var(--ink)'};border-radius:26px;padding:38px 42px;height:262px;position:relative;box-shadow:0 20px 50px -30px rgba(40,30,20,.35)">
+      <div style="font-size:116px;font-weight:800;letter-spacing:-.045em;line-height:1;color:${k === 0 ? 'var(--acc)' : 'var(--ink)'}">${t.v}</div>
+      <div style="font-size:26px;margin-top:20px;color:${k === 0 ? '#d8d6d0' : 'var(--mute)'};max-width:520px;line-height:1.35">${t.l}</div>
+      <div style="position:absolute;right:36px;top:38px;font:700 18px var(--mono);padding:9px 16px;border-radius:99px;background:${k === 0 ? 'rgba(255,255,255,.1)' : 'var(--soft)'};color:${k === 0 ? '#fff' : '#a33b18'}">${t.s}</div></div>`).join('')}</div>
+  ${bot(s, i)}</section>`,
+
+maker: (s, i) => `<section class="slide" style="background:#171614;color:#fff">
+  <div class="photo" style="left:0;top:0;width:1060px;height:1080px;border-radius:0"><img src="${s.img}" style="object-position:${s.pos}" alt=""></div>
+  ${fact(s.fact, 700, 700, 400).replace('class="fact"', 'class="fact" style="color:var(--ink)"').replace('style="color:var(--ink)" style="', 'style="color:var(--ink);')}
+  <div style="position:absolute;left:1190px;top:190px;width:640px">
+    <div class="kick">${s.kicker}</div>
+    <div class="H" style="font-size:76px;margin-top:34px;line-height:1.02;letter-spacing:-.04em">${em(s.h)}</div>
+    <div style="margin-top:50px;border-top:2px solid rgba(255,255,255,.25);padding-top:24px">
+      <div style="font-size:30px;font-weight:700">${s.who}</div>
+      <div style="font-size:23px;color:#b9b5ac;margin-top:8px">${s.role}</div></div></div>
+  <div class="top" style="left:1190px;color:#9c988f"><div class="b" style="color:#fff">${LOGO}${DECK.brand}</div><div></div></div>
+  <div class="src" style="left:1190px;color:#9c988f">${s.source}</div><div class="pg" style="color:#9c988f">${pad(i + 1)} / ${pad(N)}</div></section>`,
+
+chart: (s, i) => { const W = 1060, H = 470, max = 45, n = s.data.length, bw = 78, g = W / n;
+  return `<section class="slide">${topbar()}
+  <div class="kick" style="position:absolute;left:110px;top:190px">${s.kicker}</div>
+  <div class="H" style="position:absolute;left:110px;top:240px;font-size:112px">${em(s.h)}</div>
+  <svg style="position:absolute;left:110px;top:420px;width:${W}px;height:${H + 70}px;overflow:visible" viewBox="0 0 ${W} ${H + 70}">
+    ${[0, 10, 20, 30, 40].map(v => `<line x1="0" x2="${W}" y1="${H - H * v / max}" y2="${H - H * v / max}" stroke="var(--line)" stroke-width="2"/><text x="${W + 14}" y="${H - H * v / max + 7}" font-family="JetBrains Mono" font-size="18" fill="var(--mute)">${v}k</text>`).join('')}
+    ${s.data.map((d, k) => { const h = H * d.v / max, x = k * g + (g - bw) / 2, last = k === n - 1;
+      return `<rect x="${x}" y="${H - h}" width="${bw}" height="${h}" rx="10" fill="${last ? 'var(--acc)' : 'var(--ink)'}" opacity="${last ? 1 : .14 + .1 * k}"/>
+      <text x="${x + bw / 2}" y="${H - h - 16}" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="26" fill="var(--ink)">${d.v < 1 ? d.v.toFixed(1) : d.v.toFixed(1).replace('.0', '')}k</text>
+      <text x="${x + bw / 2}" y="${H + 44}" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="20" fill="var(--mute)">${d.y}</text>`; }).join('')}
+  </svg>
+  <div style="position:absolute;left:1290px;top:430px;width:520px;display:flex;flex-direction:column;gap:22px">
+    ${s.side.map((t, k) => `<div class="fact" style="position:relative;padding:24px 30px"><div class="v" style="margin:0;font-size:56px;color:${k === 0 ? 'var(--acc)' : 'var(--ink)'}">${t.v}</div><div class="d" style="margin-top:6px">${t.l}</div></div>`).join('')}</div>
+  <div class="src" style="bottom:48px">${s.unit} · ${s.source}</div><div class="pg">${pad(i + 1)} / ${pad(N)}</div></section>`; },
+
+grower: (s, i) => `<section class="slide">${topbar()}
+  <div style="position:absolute;left:110px;top:220px;width:760px">
+    <div class="kick">${s.kicker}</div>
+    <div class="H" style="font-size:92px;margin-top:30px">${em(s.h)}</div>
+    <div class="lead" style="margin-top:44px">${s.p}</div></div>
+  ${photo(s.img, s.pos, 990, 130, 820, 830)}
+  ${fact(s.fact, 820, 140, 380)}
+  ${bot(s, i)}</section>`,
+
+next: (s, i) => `<section class="slide">${topbar()}
+  <div class="kick" style="position:absolute;left:110px;top:190px">${s.kicker}</div>
+  <div class="H" style="position:absolute;left:110px;top:240px;font-size:112px">${em(s.h)}</div>
+  <div style="position:absolute;left:110px;right:110px;top:450px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
+   ${s.cols.map((c, k) => `<div style="background:var(--card);border-radius:28px;padding:40px 42px;height:460px;position:relative;box-shadow:0 24px 60px -36px rgba(40,30,20,.4)">
+     <div style="font:700 20px var(--mono);color:var(--acc);letter-spacing:.1em">${c.n}</div>
+     <div style="font-size:48px;font-weight:800;letter-spacing:-.04em;margin-top:18px">${c.h}</div>
+     <div style="font-size:26px;line-height:1.45;color:var(--mute);margin-top:16px">${c.p}</div>
+     <div style="position:absolute;left:42px;bottom:30px;font-size:120px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--soft)">${c.m}</div></div>`).join('')}</div>
+  ${bot(s, i)}</section>`,
+
+close: (s, i) => `<section class="slide">${topbar()}
+  ${s.imgs.map((src, k) => photo(src, s.pos[k], 1010 + k * 275, 130 + (k % 2) * 70, 255, 760)).join('')}
+  <div style="position:absolute;left:110px;top:240px;width:840px">
+    <div class="H" style="font-size:132px">${em(s.h)}</div>
+    <div class="lead" style="margin-top:46px;width:720px">${s.p}</div>
+    <div style="margin-top:46px;display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:99px;padding:18px 30px;font:600 24px var(--sans)">${LOGO}${s.contact}</div></div>
+  ${bot(s, i)}</section>`
+};
+
+/* ============================ BOOT + NAV ============================ */
+document.documentElement.style.setProperty('--acc', DECK.accent);
+const stage = document.getElementById('stage');
+DECK.slides.forEach((s, i) => stage.appendChild($(R[s.type](s, i))));
+stage.appendChild($('<div id="prog"></div>')); stage.appendChild($('<div id="sub"></div>'));
+const slides = [...document.querySelectorAll('.slide')]; let cur = 0;
+const PLAY = new URLSearchParams(location.search).has('play');
+function go(n){cur=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===cur));document.getElementById('hud').textContent=`${cur+1} / ${slides.length}  ·  ← → to navigate${PLAY?'  ·  space = pause':''}`;if(location.hash!=='#print')history.replaceState(null,'',location.search+'#'+(cur+1));if(playing)narrate()}
+function fit(){if(document.body.classList.contains('print'))return;const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${-960*k}px,${-540*k}px) scale(${k})`}
+function mode(){if(location.hash==='#print'){document.body.classList.add('print');stage.style.transform='none';slides.forEach(s=>s.classList.add('active'))}else{document.body.classList.remove('print');const n=parseInt(location.hash.slice(1));go(isNaN(n)?0:n-1);fit()}}
+
+/* ---- narrated play mode: index.html?play ----
+   Each slide: plays assets/vo_NN.mp3 if it exists (duration = audio), else reads at ~2.6 words/s.
+   The note is shown sentence by sentence as subtitles; slides advance automatically. */
+let playing = false, paused = false, audio = null, t0 = 0, dur = 0, chunks = [], raf = 0, elapsed = 0;
+const sub = document.getElementById('sub'), prog = document.getElementById('prog');
+function narrate(){
+  cancelAnimationFrame(raf); if(audio){audio.pause();audio=null}
+  const note = DECK.slides[cur].notes || '';
+  const sents = note.match(/[^.!?]+[.!?]+["”’]?\s*/g) || [note];
+  const total = sents.reduce((a, s) => a + s.length, 0); let acc = 0;
+  chunks = sents.map(s => { const c = {t: acc / total, s: s.trim()}; acc += s.length; return c; });
+  dur = Math.max(6, note.split(/\s+/).length / 2.6) + 1.2; elapsed = 0; t0 = performance.now();
+  const a = new Audio(`assets/vo_${pad(cur + 1)}.mp3`);
+  a.addEventListener('loadedmetadata', () => { if (audio !== a) return; dur = a.duration + .8; elapsed = 0; t0 = performance.now(); a.play().catch(() => {}); });
+  a.addEventListener('error', () => {});
+  audio = a; tick();
+}
+function tick(){
+  if(!paused){ const t = elapsed + (performance.now() - t0) / 1000, f = Math.min(1, t / dur);
+    const c = chunks.filter(c => c.t <= f).pop(); if (c && sub.textContent !== c.s) sub.textContent = c.s;
+    prog.style.width = (((cur + f) / slides.length) * 100) + '%';
+    if (f >= 1) { if (cur < slides.length - 1) { go(cur + 1); return; } sub.textContent = ''; playing = false; return; } }
+  raf = requestAnimationFrame(tick);
+}
+function togglePause(){ if(!playing) return; if(paused){ paused=false; t0=performance.now(); audio&&audio.play().catch(()=>{}); } else { elapsed += (performance.now()-t0)/1000; paused=true; audio&&audio.pause(); } }
+if (PLAY && location.hash !== '#print') { document.body.classList.add('play'); const st = document.getElementById('start'); st.style.display = 'flex';
+  st.addEventListener('click', () => { st.style.display = 'none'; playing = true; narrate(); }); }
+
+addEventListener('resize',fit);addEventListener('hashchange',mode);
+addEventListener('keydown',e=>{if(document.body.classList.contains('print'))return;if(e.key===' '&&playing){e.preventDefault();togglePause();return}if(['ArrowRight','PageDown',' '].includes(e.key))go(cur+1);if(['ArrowLeft','PageUp'].includes(e.key))go(cur-1)});
+stage.addEventListener('click',e=>{if(document.body.classList.contains('print'))return;go(e.clientX>innerWidth/2?cur+1:cur-1)});
+mode();
+</script>
+</body>
+</html>

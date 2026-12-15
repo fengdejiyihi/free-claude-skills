@@ -1,0 +1,7 @@
+{
+ "required":["brand","page_title","lang","product","subtitle","section","edition","finish","specs","labels","demo","pause","resume","hint","closed","open","slider","fallback","palette.paper","palette.ink","palette.muted","palette.shell","palette.accent","camera","camera_mobile","capture_script","spring"],
+ "text_limits":{"brand":18,"product":10,"subtitle":43,"section":19,"edition":9,"finish":16,"demo":12,"hint":16,"closed":12,"open":12},
+ "contrast_pairs":[["palette.ink","palette.paper",4.5],["palette.muted","palette.paper",4.5],["palette.paper","palette.ink",4.5]],
+ "desktop_times":[0,0.8,2.3,3.2,4.55,5.5,6.9],"mobile_times":[0.8,2.6,3.4,4.55,6.9],
+ "cover_time":3.65,"gallery_times":[0.8,3.35,4.55],"gallery_mobile_time":3.7
+}

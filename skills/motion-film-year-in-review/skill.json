@@ -1,0 +1,193 @@
+{
+  "slug": "motion-film-year-in-review",
+  "category": "create",
+  "kind": "video",
+  "tier": "free",
+  "name_en": "Confetti Year in Review",
+  "name_zh": "彩纸年度回顾",
+  "summary_en": "An 18-second year recap with candy gradients and confetti pops, three big numbers counting up in sequence and a month-by-month milestone timeline. It closes on top-moment cards and a thank-you card, made for end-of-year posts to fans or customers.",
+  "summary_zh": "一条 18 秒的年度回顾短片，糖果色渐变和彩纸爆开，三个大数字依次跳动计数，再按月份时间轴回顾里程碑。以\"年度高光\"卡片和感谢页收尾，适合年底发给粉丝或客户。",
+  "tagline": {
+    "zh": "做一条品牌或创作者的年度回顾短片",
+    "en": "Make a year-in-review recap for a brand or creator"
+  },
+  "you_get": {
+    "zh": [
+      "三个依次计数的大数字，支持小数、后缀和千分位",
+      "12 个月时间轴，最多 6 个里程碑自动落位",
+      "三张年度高光卡和带账号的感谢结尾"
+    ],
+    "en": [
+      "Three big counting numbers with decimals / suffix / thousands separators",
+      "A 12-month timeline that places up to 6 milestones automatically",
+      "Three top-moment cards and a thank-you end card with your handle"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "创作者年度总结",
+      "品牌或小店的年终回顾",
+      "社群、播客或团队的周年纪念"
+    ],
+    "en": [
+      "Creator year-end wraps",
+      "Brand or small-shop annual recaps",
+      "Community, podcast or team anniversaries"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "严肃的财报或投资人汇报",
+      "需要放入真实照片或视频素材的回顾"
+    ],
+    "en": [
+      "Serious financial or investor reporting",
+      "Recaps that need real photos or video footage"
+    ]
+  },
+  "style_tags": [
+    "Playful",
+    "Confetti",
+    "Candy Gradient",
+    "Big Numbers"
+  ],
+  "roles": [
+    {
+      "zh": "内容创作者",
+      "en": "Content creator"
+    },
+    {
+      "zh": "品牌运营",
+      "en": "Brand manager"
+    },
+    {
+      "zh": "社群主理人",
+      "en": "Community lead"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "帮我的频道做个 2026 年度回顾，播放 120 万、新粉 4 万、发了 96 支视频",
+      "en": "Make a 2026 recap for my channel with 1.2M views, 40k new followers and 96 videos"
+    },
+    {
+      "zh": "给我们咖啡店做一条年终感谢视频，按月列出开新店、上新品这些事",
+      "en": "Make a year-end thank-you video for our coffee shop with a month-by-month list of openings and launches"
+    },
+    {
+      "zh": "把这三个数据和三个高光时刻做成年度总结短片",
+      "en": "Turn these three stats and three highlights into a year-in-review clip"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 18,
+    "type": "film"
+  },
+  "variables": [
+    {
+      "id": "brand",
+      "type": "string",
+      "label": "Brand or creator"
+    },
+    {
+      "id": "year",
+      "type": "string",
+      "label": "Year"
+    },
+    {
+      "id": "hello",
+      "type": "string",
+      "label": "Opening sticker"
+    },
+    {
+      "id": "hook",
+      "type": "string",
+      "label": "Hook line"
+    },
+    {
+      "id": "stat1",
+      "type": "string",
+      "label": "Stat 1 (number|suffix|label|decimals)"
+    },
+    {
+      "id": "stat2",
+      "type": "string",
+      "label": "Stat 2 (number|suffix|label|decimals)"
+    },
+    {
+      "id": "stat3",
+      "type": "string",
+      "label": "Stat 3 (number|suffix|label|decimals)"
+    },
+    {
+      "id": "timelineTitle",
+      "type": "string",
+      "label": "Timeline title"
+    },
+    {
+      "id": "events",
+      "type": "string",
+      "label": "Timeline events (month 1-12|title|note, 5 lines)"
+    },
+    {
+      "id": "momentsTitle",
+      "type": "string",
+      "label": "Top moments title"
+    },
+    {
+      "id": "moments",
+      "type": "string",
+      "label": "Top moments (title|stat, 3 lines)"
+    },
+    {
+      "id": "thanks",
+      "type": "string",
+      "label": "Thank-you line"
+    },
+    {
+      "id": "outro",
+      "type": "string",
+      "label": "Outro line"
+    },
+    {
+      "id": "handle",
+      "type": "string",
+      "label": "Handle"
+    },
+    {
+      "id": "colorA",
+      "type": "color",
+      "label": "Pink"
+    },
+    {
+      "id": "colorB",
+      "type": "color",
+      "label": "Orange"
+    },
+    {
+      "id": "colorC",
+      "type": "color",
+      "label": "Violet"
+    },
+    {
+      "id": "colorD",
+      "type": "color",
+      "label": "Mint"
+    }
+  ],
+  "tier_if_approved": "free"
+}

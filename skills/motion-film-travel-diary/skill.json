@@ -1,0 +1,208 @@
+{
+  "slug": "motion-film-travel-diary",
+  "category": "create",
+  "kind": "video",
+  "tier": "free",
+  "name_en": "Travel Diary Intro",
+  "name_zh": "手绘旅行日记片头",
+  "summary_en": "A dashed flight route draws itself between two hand-drawn skylines on kraft and cream paper, a split-flap departure board flips to your destination, and the film opens onto a big illustrated sunset title. Polaroid postcards, a day-by-day plan and a warm channel end card follow.",
+  "summary_zh": "牛皮纸与奶油色手账页上，两座手绘城市天际线之间画出虚线航线，机场翻牌显示目的地，再推进到大标题落日风景。随后是拍立得照片墙、逐日行程和温暖的频道结尾卡。",
+  "tagline": {
+    "zh": "做一支手账风的旅行 Vlog 片头",
+    "en": "Make a scrapbook-style intro for your trip vlog"
+  },
+  "you_get": {
+    "zh": [
+      "航线、翻牌、大标题、拍立得、行程、结尾 6 个场景",
+      "全部插画为内置 SVG，无需素材",
+      "城市、日期、航班、照片说明和行程都可替换"
+    ],
+    "en": [
+      "Six scenes: route, departure board, hero title, polaroids, itinerary and end card",
+      "Every illustration is drawn in SVG, so no footage is needed",
+      "Cities, dates, flight, captions and itinerary are all editable"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "旅行 Vlog 片头",
+      "旅行攻略或行程分享",
+      "民宿或旅行社的目的地预告"
+    ],
+    "en": [
+      "Travel vlog intros",
+      "Trip itinerary and guide posts",
+      "Destination teasers for small travel brands"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "需要展示真实照片或视频素材的混剪",
+      "严肃的商务差旅报告"
+    ],
+    "en": [
+      "Montages built from real photos or footage",
+      "Formal business travel reports"
+    ]
+  },
+  "style_tags": [
+    "Scrapbook",
+    "Hand-drawn",
+    "Paper Texture",
+    "Warm"
+  ],
+  "roles": [
+    {
+      "zh": "旅行博主",
+      "en": "Travel vlogger"
+    },
+    {
+      "zh": "民宿主理人",
+      "en": "Guesthouse owner"
+    },
+    {
+      "zh": "小型旅行社",
+      "en": "Boutique travel agency"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "帮我做一个从上海飞京都 5 天的旅行 Vlog 片头",
+      "en": "Make an intro for my 5-day Shanghai to Kyoto trip vlog"
+    },
+    {
+      "zh": "做个冰岛自驾行程预告，照片说明写黑沙滩、冰川和极光",
+      "en": "Make a teaser for our Iceland road trip with captions for black sand beach, glacier and northern lights"
+    },
+    {
+      "zh": "把我们的蜜月行程做成手账风视频",
+      "en": "Turn our honeymoon itinerary into a scrapbook-style video"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "duration_s": 18,
+    "type": "film"
+  },
+  "variables": [
+    {
+      "id": "channel",
+      "type": "string",
+      "label": "Channel name"
+    },
+    {
+      "id": "diaryNo",
+      "type": "string",
+      "label": "Diary label"
+    },
+    {
+      "id": "fromCity",
+      "type": "string",
+      "label": "From city"
+    },
+    {
+      "id": "fromCode",
+      "type": "string",
+      "label": "From code"
+    },
+    {
+      "id": "toCity",
+      "type": "string",
+      "label": "Destination (hero title)"
+    },
+    {
+      "id": "toCode",
+      "type": "string",
+      "label": "Destination code"
+    },
+    {
+      "id": "boardName",
+      "type": "string",
+      "label": "Departure board text (max 10 letters)"
+    },
+    {
+      "id": "flight",
+      "type": "string",
+      "label": "Flight number"
+    },
+    {
+      "id": "departs",
+      "type": "string",
+      "label": "Departure time"
+    },
+    {
+      "id": "gate",
+      "type": "string",
+      "label": "Gate"
+    },
+    {
+      "id": "status",
+      "type": "string",
+      "label": "Board status"
+    },
+    {
+      "id": "dates",
+      "type": "string",
+      "label": "Trip dates"
+    },
+    {
+      "id": "heroSub",
+      "type": "string",
+      "label": "Hero subtitle"
+    },
+    {
+      "id": "photosTitle",
+      "type": "string",
+      "label": "Photos title"
+    },
+    {
+      "id": "captions",
+      "type": "string",
+      "label": "Photo captions (one per line)"
+    },
+    {
+      "id": "planTitle",
+      "type": "string",
+      "label": "Itinerary title"
+    },
+    {
+      "id": "days",
+      "type": "string",
+      "label": "Itinerary (Day: plan, one per line, max 5)"
+    },
+    {
+      "id": "endLine",
+      "type": "string",
+      "label": "End line"
+    },
+    {
+      "id": "cta",
+      "type": "string",
+      "label": "Call to action"
+    },
+    {
+      "id": "accentColor",
+      "type": "color",
+      "label": "Accent"
+    },
+    {
+      "id": "paperColor",
+      "type": "color",
+      "label": "Paper"
+    }
+  ],
+  "tier_if_approved": "free"
+}

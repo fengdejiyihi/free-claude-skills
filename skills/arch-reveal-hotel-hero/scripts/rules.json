@@ -1,0 +1,10 @@
+{
+  "required": ["brand","lang","page_title","location","menu","close","hint","cta","planner.title","planner.arrival","planner.departure","planner.guests","planner.action","planner.note","planner.saved","planner.invalid","ink","paper","dark","gold","camera.anchor","camera_mobile.anchor","camera.pool","camera_mobile.pool","motion","capture_script","chapters[].title","chapters[].time","chapters[].detail","chapters[].nav","chapters[].wide","chapters[].phone","chapters[].accent"],
+  "text_limits": {"brand":18,"location":18,"hint":22,"cta":15,"chapters[].title":15,"chapters[].time":5,"chapters[].detail":84,"chapters[].nav":10},
+  "contrast_pairs": [["paper","dark",4.5],["ink","dark",4.5]],
+  "desktop_times": [0,1.85,2.8,3.55,4.4,5.1,6.9],
+  "mobile_times": [0,1.85,2.8,3.55,4.4,5.1,6.9],
+  "cover_time": 0.6,
+  "gallery_times": [2.85,4.45,6.3],
+  "gallery_mobile_time": 0.6
+}

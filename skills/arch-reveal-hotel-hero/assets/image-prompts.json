@@ -1,0 +1,15 @@
+{
+  "style": "Original photorealistic editorial architectural photography of Casa Aurelia, a fictional small Mediterranean hotel. Warm afternoon through dusk, honey lime plaster, terracotta, linen, olive green, rich film texture, precise straight verticals, symmetrical architectural rhythms, natural shadows. One immersive photograph, no people, no text, no logo, no real landmark, no watermark or graphics.",
+  "wide": "Landscape 1536x1024. Compose for a 16:9 central crop. Place the architectural focus just right of centre at 62%, keeping the left 40% quiet, dimly shaded, tactile and low contrast for later typesetting. Keep important details well inside the frame.",
+  "phone": "Vertical 2:3 portrait 1024x1536. Recompose for a phone, main subject centred in the upper 55%, quiet shaded foreground across bottom 40% reserved for later copy. Keep vital details in the centre two thirds of the width.",
+  "scenes": {
+    "arrival": "Arrival hall. From deep shade look through a single monumental full cream Roman arch onto a turquoise sea and distant hazy headland. An aged olive tree in a giant hand-thrown clay urn beside a low timber bench on the right. Rust tiled floor, soft leaf shadows, dramatic diagonal sunlight, a sheer ivory curtain at the edge. A serene extraordinary threshold.",
+    "suite": "Airy private bedroom. A plush low king bed dressed in rumpled ivory linen with a burnt sienna throw, a woven pendant and a walnut bedside table, gauze curtains opening onto a sea balcony under a high round arch. Light from the right falls over sheets, honey afternoon warmth.",
+    "pool": "Exterior courtyard. Long turquoise rectangular swimming pool running into the foreground, clear rippling water and gold caustic reflections. Symmetrical creamy arcades, a single sculptural olive tree, paired ivory sunbeds and pale parasols, rich late afternoon sky. Make the lower centre all water.",
+    "bar": "An intimate evening bar, deep amber and olive shadows, arched backlit niches of unlabeled decanters, curved walnut counter and three dark bentwood stools, two warm opal lights, deep indigo twilight visible through side arch. Keep luminous detail and warm practical lights, never blown out. No labels."
+  },
+  "assembly": "Join style, scenes[room], and wide or phone with spaces. For all but arrival-wide append the matching reference instruction.",
+  "reference_wide": "Reference: keep the same hotel materials and lighting language. Photograph another space as described.",
+  "reference_phone": "Reference: keep the same hotel materials and lighting language. Recompose this same room vertically.",
+  "references": "Use arrival-wide for the other wide views. Use the matching wide photograph for each portrait."
+}

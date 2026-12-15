@@ -1,0 +1,119 @@
+{
+  "slug": "deck-story-report",
+  "category": "create",
+  "kind": "doc",
+  "tier": "free",
+  "tier_if_approved": "free",
+  "name_en": "Narrated Story Report Deck",
+  "name_zh": "有声故事汇报 PPT",
+  "summary_en": "A 10-slide company story report on warm white. Huge black headlines, people photos with floating white fact cards, and small source notes on every slide. The sample follows a local food box from one garage to 41,000 kitchens, with a timeline, numbers, a growth chart and partner stories. Open it with ?play and it advances on its own with sentence-by-sentence subtitles, and plays voice-over files when you add them.",
+  "summary_zh": "一份 10 页的公司故事汇报：暖白底、超大黑色标题，右侧是人物照片和浮动的白色数据卡，每页底部有小字数据来源。示例讲一家社区食品订阅盒从车库到 4.1 万个家庭的故事，含时间线、数字、增长图和合作伙伴故事；打开 ?play 模式就会自动翻页、逐句显示旁白字幕，放入配音文件还能直接播放。",
+  "tagline": {
+    "zh": "把公司成长故事做成一份会自己讲的汇报演示",
+    "en": "Turn your company's story into a report deck that narrates itself"
+  },
+  "you_get": {
+    "zh": [
+      "3 张风格统一的人物故事照片（GPT Image 生成，虚构人物，逐张质检）",
+      "10 页完整故事汇报：浮动数据卡、时间线、数字卡、增长柱状图、合作伙伴引言和来源标注",
+      "?play 讲解模式：自动翻页 + 字幕，可选每页配音 vo_NN.mp3；附 export_pptx.py 导出带备注的 PowerPoint"
+    ],
+    "en": [
+      "Three matching editorial people photos generated with GPT Image (fictional people) and checked one by one",
+      "A finished 10-slide story report with floating fact cards",
+      "a timeline",
+      "number cards",
+      "a growth chart",
+      "partner quotes and source notes",
+      "A ?play narrated mode with auto-advance and subtitles, optional per-slide voice-over vo_NN.mp3, and export_pptx.py for PowerPoint with notes"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "公司年报、周年回顾和影响力报告",
+      "品牌故事和投资人更新",
+      "内部全员会的成长回顾"
+    ],
+    "en": [
+      "Annual",
+      "anniversary and impact reports",
+      "Brand stories and investor updates",
+      "All-hands growth recaps"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "纯数据密集的财务报表",
+      "儿童或卡通风格内容"
+    ],
+    "en": [
+      "Dense financial statements",
+      "Kids or cartoon-style content"
+    ]
+  },
+  "style_tags": [
+    "Editorial",
+    "Photo",
+    "Narrated",
+    "Report"
+  ],
+  "roles": [
+    {
+      "zh": "创始人",
+      "en": "Founder"
+    },
+    {
+      "zh": "品牌与传播负责人",
+      "en": "Brand & comms lead"
+    },
+    {
+      "zh": "投资者关系",
+      "en": "Investor relations"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "把我们烘焙店 5 年从摆摊到 3 家门店的故事做成一份汇报，带讲解模式",
+      "en": "Make a narrated report on how our bakery grew from a market stall to three shops in 5 years"
+    },
+    {
+      "zh": "给我们的公益项目做一份年度影响力报告，要有合作者照片和数据来源",
+      "en": "Make an annual impact report for our nonprofit with partner photos and source notes"
+    },
+    {
+      "zh": "做一份 10 周年品牌故事 PPT，并为每页生成英文配音",
+      "en": "Make a 10th-anniversary brand story deck and generate English voice-over for every slide"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1920,
+    "height": 1080,
+    "duration_s": null,
+    "type": "deck"
+  },
+  "variables": [],
+  "generation": {
+    "method": "GPT Image 照片 + 代码排版",
+    "images": 3,
+    "retries": 2,
+    "gen_minutes": 3,
+    "render_minutes": 1,
+    "notes": [
+      "生图：GPT Image 生成 3 张暖光杂志感人物照片（创始人、合作咖啡师、种植者），同一光线和色调，人物都是虚构的",
+      "代码：超大黑色标题、照片上浮动的白色数据卡、时间线、数字卡、柱状图、目标卡、每页底部的小字数据来源，以及 ?play 讲解模式（自动翻页 + 逐句字幕 + 可选配音）",
+      "使用时：Skill 按你的公司故事写 2–4 个人物照片提示词，用 GPT Image 出图检查后放进 assets/；可选用你的 TTS 工具为每页旁白生成 vo_01.mp3…，播放模式会自动带声音"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+ "required":["brand","lang","page_title","collection","kind","edition","tags","volume","cta","close","hint","prev","next","index","camera","camera_mobile","motion","capture_script","metal","stopper","paper","scents","scents[].first","scents[].last","scents[].notes","scents[].price","scents[].bg","scents[].ink","scents[].accent","scents[].liquid","scents[].story"],
+ "text_limits":{"brand":16,"collection":24,"kind":18,"edition":14,"tags[]":6,"volume":8,"cta":12,"hint":20,"scents[].first":8,"scents[].last":7,"scents[].notes[]":17,"scents[].price":8,"scents[].story":240},
+ "contrast_pairs":[["scents[].ink","scents[].bg",4.5],["scents[].accent","scents[].bg",4.5]],
+ "desktop_times":[0,1.2,2.175,3.3,4.8,6.9],"mobile_times":[1.2,3.3,6.9],
+ "cover_time":1.2,"gallery_times":[1.2,3.3,6.9],"gallery_mobile_time":3.3
+}

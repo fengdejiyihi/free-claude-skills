@@ -1,0 +1,190 @@
+{
+  "slug": "arch-reveal-hotel-hero",
+  "category": "work",
+  "kind": "generator",
+  "tier": "free",
+  "name_en": "Arch Reveal Hotel Hero",
+  "name_zh": "拱门转场精品酒店首屏",
+  "summary_en": "Four rooms unfold through a gold-edged arch in a single offline hotel homepage hero.",
+  "summary_zh": "一道金边拱门依次展开四个空间，整屏酒店导览可离线打开。",
+  "tagline_en": "Give guests a key to the house before they arrive.",
+  "tagline_zh": "让客人在抵达之前，先推开酒店的门。",
+  "description_en": "At three in the afternoon, an olive tree frames the bay. By half past eight, three stools wait under amber lights. Set the pace of a visit with four photographs and their portrait counterparts.\n\nEach change opens a Roman arch in the middle of the screen. Its fine gold rim moves out to the edges as the new room settles into focus and its name rises letter by letter. A small patch of water catches the light in the courtyard.\n\nEdit the brand, times, room copy and camera in JSON. The example includes a local date planner, a self-contained HTML file and a seven-second film of the tour.",
+  "description_zh": "下午三点，橄榄树的枝叶框住海湾。晚上八点半，三张高脚凳在琥珀色灯光下等客人入座。用四组横竖照片，安排一场从门厅到酒吧的导览。\n\n切章时，金边罗马拱门从中央张开，新空间缓缓铺满屏幕，房间名沿着拱门逐字升起。到庭院时，泳池水面有一小片流动的反光。\n\n品牌、时间、文案与镜头均由 JSON 控制。附离线单页、仅在本页记录日期的行程面板和七秒预览。",
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "en": "Turn our guesthouse photos into a walk from check-in to the bar.",
+      "zh": "把民宿照片做成从入住到酒吧的首屏导览。"
+    },
+    {
+      "en": "Give each suite its own entrance through a Roman arch.",
+      "zh": "给每间套房做一个穿过罗马拱门的入场效果。"
+    },
+    {
+      "en": "Let guests swipe through our courtyard and rooms on a phone.",
+      "zh": "让客人在手机上滑动查看庭院和客房。"
+    },
+    {
+      "en": "I need an offline hotel concept for a client meeting.",
+      "zh": "我要在客户会上离线演示精品酒店首页。"
+    }
+  ],
+  "roles": [
+    {
+      "en": "Hotel manager",
+      "zh": "酒店经理"
+    },
+    {
+      "en": "Interior designer",
+      "zh": "室内设计师"
+    },
+    {
+      "en": "Brand designer",
+      "zh": "品牌设计师"
+    },
+    {
+      "en": "Web developer",
+      "zh": "前端开发"
+    }
+  ],
+  "for_who": [
+    "Boutique properties presenting four spaces",
+    "Studios pitching hospitality interiors",
+    "Teams exhibiting a concept without Wi-Fi"
+  ],
+  "not_for": [
+    "Live inventory or payment processing",
+    "Searchable room catalogues",
+    "Free-roaming 3D walkthroughs"
+  ],
+  "inputs": [
+    {
+      "name": "brand",
+      "en": "Property name and location",
+      "required": true,
+      "example": "Casa Aurelia, Cala Orea"
+    },
+    {
+      "name": "chapters",
+      "en": "Four titles, times, short descriptions and image pairs",
+      "required": true,
+      "example": "Courtyard Pool, 18:00, pool-wide.webp and pool-phone.webp"
+    },
+    {
+      "name": "camera / camera_mobile",
+      "en": "Image anchors and water patch bounds",
+      "required": false,
+      "example": "[0.63, 0.82, 0.14, 0.10]"
+    },
+    {
+      "name": "motion / capture_script",
+      "en": "Passage timing and demonstration cues",
+      "required": false,
+      "example": "1200 ms, [[1.4,1],[3,2],[4.6,3]]"
+    }
+  ],
+  "outputs": [
+    "Responsive offline HTML with four rooms",
+    "7 s 1440×810 60 fps H.264 preview",
+    "Static and looping WebP covers plus three desktop stills and one phone still"
+  ],
+  "requirements": {
+    "runtime": [
+      "node>=18",
+      "esbuild@0.24.2 (npm)",
+      "three@0.169.0 (npm)",
+      "python>=3.9"
+    ],
+    "browser": false,
+    "api_keys": [],
+    "cost": "Free to build with the bundled art. No API keys or paid assets required.",
+    "optional": "Playwright, local Chrome or Chromium headless shell and Pillow for visual checks and stills. FFmpeg and libwebp for preview encoding."
+  },
+  "faq": [
+    {
+      "q_en": "Can I use my own photographs?",
+      "q_zh": "能换成自己的照片吗？",
+      "a_en": "Yes. Put eight WebPs in assets/img and set wide and phone for each room. Reserve the left of wide shots and the foot of portraits for type.",
+      "a_zh": "可以。将八张 WebP 放进 assets/img，逐章设置 wide 和 phone。横图左侧、竖图底部留给文字。"
+    },
+    {
+      "q_en": "Does the preview run automatically on the site?",
+      "q_zh": "打开页面会自动播放预览吗？",
+      "a_en": "Visitors choose when to move. The seven-second sequence runs only in capture mode.",
+      "a_zh": "正常浏览由访客决定何时切换，只有录制模式会按七秒脚本演示。"
+    },
+    {
+      "q_en": "Can a guest book a room here?",
+      "q_zh": "客人能直接订房吗？",
+      "a_en": "The planner keeps dates and guest count in the open page. It sends no request and makes no reservation.",
+      "a_zh": "日期和人数只保留在当前页面，不发送请求，也不会订房。"
+    },
+    {
+      "q_en": "How does it work on a phone?",
+      "q_zh": "手机上怎么操作？",
+      "a_en": "Swipe vertically or horizontally, use the number rail or open the menu. Portrait screens use their own photographs.",
+      "a_zh": "上下或左右滑动、点击编号或打开菜单都能切换。竖屏使用单独构图的照片。"
+    },
+    {
+      "q_en": "What if motion is reduced or WebGL2 is missing?",
+      "q_zh": "减少动态效果或没有 WebGL2 时怎么办？",
+      "a_en": "Reduced motion changes rooms instantly. Without WebGL2, still photos and the room controls remain available.",
+      "a_zh": "减少动态效果时直接切章。无 WebGL2 时保留照片和章节控件。"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "PROMPT.md",
+    "package.json",
+    "package-lock.json",
+    "src/page.html",
+    "src/app.js",
+    "src/base.js",
+    "src/view.js",
+    "scripts/build.py",
+    "scripts/check.py",
+    "scripts/media.py",
+    "scripts/capture_pw.js",
+    "scripts/rules.json",
+    "assets/image-prompts.json",
+    "examples/casa-aurelia.json",
+    "out/casa-aurelia/index.html",
+    "out/preview.mp4",
+    "cover.anim.webp",
+    "CHECK.txt",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "runs_on": [
+    "Claude Code",
+    "Claude.ai (code execution)",
+    "Codex CLI",
+    "Cursor",
+    "any agent with Node + Python"
+  ],
+  "cover": "cover.webp",
+  "gallery": [
+    "gallery/01.webp",
+    "gallery/02.webp",
+    "gallery/03.webp",
+    "gallery/04-phone.webp"
+  ],
+  "format": {
+    "width": 1440,
+    "height": 810,
+    "responsive_min_width": 390,
+    "preview_duration_s": 7
+  },
+  "tested": {
+    "date": "2026-12-12",
+    "command": "python3 scripts/check.py examples/casa-aurelia.json",
+    "result": "CHECK OK"
+  },
+  "license": "MIT",
+  "version": "1.0.0",
+  "updated": "2026-12-12"
+}

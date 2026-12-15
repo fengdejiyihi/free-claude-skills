@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "skill": "valley-scroll-journey",
+  "note": "Showcase assets are hosted on AI Relay. Before running this Skill, run scripts/fetch_assets.py if it exists; otherwise download every file below into this Skill folder at its path (skip files that already exist with the right sha256) and check each sha256. No key is needed.",
+  "base_url": "https://relay.dreamcavy.com",
+  "total_bytes": 1397826,
+  "files": [
+    {
+      "path": "assets/images/01-dawn-phone.webp",
+      "sha256": "fe2cad0631504c67029d028e79db2646fa82f27a91fc9752853e633169e41305",
+      "bytes": 107636,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/fe2cad0631504c67029d028e79db2646fa82f27a91fc9752853e633169e41305"
+    },
+    {
+      "path": "assets/images/01-dawn-wide.webp",
+      "sha256": "3936ae513eb59395f513af679bb9e7e77a05cd0f2ba1ced15876a6bc4076be67",
+      "bytes": 107392,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/3936ae513eb59395f513af679bb9e7e77a05cd0f2ba1ced15876a6bc4076be67"
+    },
+    {
+      "path": "assets/images/02-noon-phone.webp",
+      "sha256": "5400192163163cc7e7cfb5d6cb043fd61088ee9ccdd044e4efc6d72eb2481ff1",
+      "bytes": 192140,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/5400192163163cc7e7cfb5d6cb043fd61088ee9ccdd044e4efc6d72eb2481ff1"
+    },
+    {
+      "path": "assets/images/02-noon-wide.webp",
+      "sha256": "ad87a7c1b543f97711a007c414df9249f282656874fcc18e0bb50a5f5d446252",
+      "bytes": 264532,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/ad87a7c1b543f97711a007c414df9249f282656874fcc18e0bb50a5f5d446252"
+    },
+    {
+      "path": "assets/images/03-dusk-phone.webp",
+      "sha256": "051783be43981f96848e16e6d86ff68e9bfae4a97b1865df182866fa3322abae",
+      "bytes": 160474,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/051783be43981f96848e16e6d86ff68e9bfae4a97b1865df182866fa3322abae"
+    },
+    {
+      "path": "assets/images/03-dusk-wide.webp",
+      "sha256": "7dc63cbf55ed7c5d2f6ec1aa90dfda1a9b49948c4f6b54c3d99137e4a5b0eeba",
+      "bytes": 174782,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/7dc63cbf55ed7c5d2f6ec1aa90dfda1a9b49948c4f6b54c3d99137e4a5b0eeba"
+    },
+    {
+      "path": "assets/images/04-night-phone.webp",
+      "sha256": "01f96ad7014700aa35b6d21644d3bb0c78243be2e46e67fb19e42ad1d967a754",
+      "bytes": 190712,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/01f96ad7014700aa35b6d21644d3bb0c78243be2e46e67fb19e42ad1d967a754"
+    },
+    {
+      "path": "assets/images/04-night-wide.webp",
+      "sha256": "20ce076c7d59b4f3fdf4618689c6fd79e415dd9bf8aeacd23f9d87981c2e55d6",
+      "bytes": 200158,
+      "url": "https://relay.dreamcavy.com/skills/valley-scroll-journey/assets/20ce076c7d59b4f3fdf4618689c6fd79e415dd9bf8aeacd23f9d87981c2e55d6"
+    }
+  ]
+}

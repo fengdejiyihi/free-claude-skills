@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Ocean Documentary Opener</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #021120; }
+      #root { --gold: var(--accent, #e2c58c); position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #021120; color: #f4ecdc;
+        font-family: "EB Garamond", "Playfair Display", serif; }
+      #world { position: absolute; inset: 0; z-index: 1; }
+      #world svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      #fx { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+      .scene { position: absolute; inset: 0; z-index: 10; }
+      .cap { font-family: "Inter", sans-serif; font-weight: 600; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); }
+      .narr { position: absolute; left: 0; right: 0; text-align: center; font-family: "EB Garamond", serif; font-style: italic; font-size: 54px; line-height: 1.3; color: #f4ecdc; text-shadow: 0 4px 30px rgba(0,10,25,.7); }
+      .narr .w { display: inline-block; opacity: 0; }
+
+      /* S1 */
+      #s1-cap { position: absolute; left: 0; right: 0; top: 330px; text-align: center; font-size: 26px; }
+      #s1-rule { position: absolute; left: 50%; top: 385px; width: 120px; height: 1px; margin-left: -60px; background: var(--gold); }
+      #s1-narr { top: 430px; padding: 0 260px; }
+
+      /* S2 hero title */
+      #s2-cap { position: absolute; left: 0; right: 0; top: 120px; text-align: center; font-size: 28px; opacity: 0; }
+      #s2-t1, #s2-t2 { position: absolute; left: 0; right: 0; text-align: center; font-family: "Playfair Display", serif; line-height: 1; text-shadow: 0 10px 60px rgba(0,12,30,.55); }
+      #s2-t1 { top: 180px; font-size: 190px; font-weight: 400; letter-spacing: .02em; }
+      #s2-t2 { top: 350px; font-size: 260px; font-style: italic; font-weight: 400; color: var(--gold); letter-spacing: -.01em; }
+      #s2-t1 .c, #s2-t2 .c { display: inline-block; }
+      #s2-line { position: absolute; left: 0; right: 0; top: 655px; text-align: center; font-size: 26px; font-family: "Inter"; letter-spacing: .5em; text-transform: uppercase; color: #cfe3ea; opacity: 0; }
+
+      /* S3 episode card */
+      #s3-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2,14,30,.88) 0%, rgba(2,14,30,.55) 45%, rgba(2,14,30,0) 68%, rgba(2,14,30,.6) 100%); }
+      #s3-num { position: absolute; left: 150px; top: 170px; font-family: "Playfair Display", serif; font-size: 360px; line-height: .9; font-weight: 400; color: transparent; -webkit-text-stroke: 2px var(--gold); }
+      #s3-ep { position: absolute; left: 160px; top: 140px; font-size: 26px; }
+      #s3-title { position: absolute; left: 155px; top: 520px; width: 1000px; font-family: "Playfair Display", serif; font-size: 108px; line-height: 1.02; font-weight: 400; }
+      #s3-title i { color: var(--gold); }
+      #s3-narr { position: absolute; left: 160px; top: 790px; width: 900px; font-style: italic; font-size: 44px; line-height: 1.3; color: #d9e6ea; }
+      #gauge { position: absolute; right: 150px; top: 180px; width: 260px; height: 720px; }
+      #gauge .track { position: absolute; right: 0; top: 0; width: 2px; height: 720px; background: rgba(226,197,140,.35); }
+      #gauge .tick { position: absolute; right: 0; width: 22px; height: 2px; background: rgba(226,197,140,.6); }
+      #gauge .mark { position: absolute; right: -9px; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 24px var(--gold); }
+      #gauge .val { position: absolute; right: 44px; top: -20px; text-align: right; font-family: "Playfair Display"; font-size: 64px; white-space: nowrap; }
+      #gauge .lbl { position: absolute; right: 44px; top: 56px; font-size: 26px; white-space: nowrap; letter-spacing: .3em; }
+
+      /* S4 */
+      #s4-narr { top: 760px; padding: 0 200px; font-size: 64px; }
+      #s4-credit { position: absolute; left: 150px; top: 130px; font-size: 26px; opacity: 0; }
+      #s4-credit b { display: block; margin-top: 12px; font-family: "Playfair Display"; font-style: italic; font-weight: 400; font-size: 44px; letter-spacing: 0; text-transform: none; color: #f4ecdc; }
+
+      /* S5 end title */
+      #s5-dark { position: absolute; inset: 0; background: radial-gradient(70% 70% at 50% 50%, rgba(2,14,30,.55), rgba(1,8,18,.94)); opacity: 0; }
+      #s5-emb { position: absolute; left: 50%; top: 190px; width: 120px; height: 120px; margin-left: -60px; }
+      #s5-t { position: absolute; left: 0; right: 0; top: 345px; text-align: center; font-family: "Playfair Display", serif; font-size: 150px; line-height: 1; font-weight: 400; }
+      #s5-t i { color: var(--gold); }
+      #s5-prem { position: absolute; left: 0; right: 0; top: 560px; text-align: center; font-size: 30px; }
+      #s5-studio { position: absolute; left: 0; right: 0; top: 880px; text-align: center; font-family: "Inter"; font-size: 26px; letter-spacing: .3em; text-transform: uppercase; color: #a9c3cc; }
+      #s5-ep { position: absolute; left: 0; right: 0; top: 630px; text-align: center; font-style: italic; font-size: 46px; color: #e7dfcf; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="ocean-doc-opener" data-start="0" data-duration="17" data-width="1920" data-height="1080"
+      data-composition-variables='[
+        {"id":"presenter","type":"string","label":"Presenter line","default":"A Tideline Films original"},
+        {"id":"narration1","type":"string","label":"Narration line 1","default":"Two thirds of our world lies in a darkness we have barely met."},
+        {"id":"seriesTitle1","type":"string","label":"Series title line 1","default":"The Blue"},
+        {"id":"seriesTitle2","type":"string","label":"Series title line 2 (accent)","default":"Silence"},
+        {"id":"seriesLine","type":"string","label":"Series subline","default":"A journey into the open ocean"},
+        {"id":"episodeNumber","type":"string","label":"Episode number","default":"03"},
+        {"id":"episodeTitle","type":"string","label":"Episode title (use | for the accent word)","default":"Songs of the|Abyss"},
+        {"id":"narration2","type":"string","label":"Narration line 2","default":"Here, a single whale song can cross an entire ocean."},
+        {"id":"depth","type":"number","label":"Depth figure","default":1240},
+        {"id":"depthLabel","type":"string","label":"Depth label","default":"metres below"},
+        {"id":"narration3","type":"string","label":"Narration line 3","default":"This is their story."},
+        {"id":"narrator","type":"string","label":"Narrator credit","default":"Narrated by Iris Calloway"},
+        {"id":"premiere","type":"string","label":"Premiere line","default":"Premieres Sunday · 9 PM"},
+        {"id":"studio","type":"string","label":"Studio / channel","default":"Tideline Films · Only on Tideline+"},
+        {"id":"accent","type":"color","label":"Accent (gold)","default":"#e2c58c"},
+        {"id":"deepColor","type":"color","label":"Deep water colour","default":"#04203d"}
+      ]'>
+
+      <!-- persistent illustrated underwater world -->
+      <div id="world" class="clip" data-start="0" data-duration="17" data-track-index="0">
+        <svg viewBox="0 0 1920 1080">
+          <defs>
+            <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#7cc9d8"/><stop offset=".18" stop-color="#2e8fae"/><stop offset=".45" stop-color="#0d5378"/>
+              <stop id="deepStop" offset=".72" stop-color="#04203d"/><stop offset="1" stop-color="#010a17"/>
+            </linearGradient>
+            <radialGradient id="gSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".35" stop-color="#e9f7f2" stop-opacity=".45"/><stop offset="1" stop-color="#bfe8ee" stop-opacity="0"/></radialGradient>
+            <linearGradient id="gShaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eafcff" stop-opacity=".55"/><stop offset=".55" stop-color="#bfeaf2" stop-opacity=".16"/><stop offset="1" stop-color="#bfeaf2" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gWhale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2338"/><stop offset=".5" stop-color="#143e5e"/><stop offset="1" stop-color="#4a87a3"/></linearGradient>
+            <linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcea" stop-opacity=".75"/><stop offset=".3" stop-color="#9fdcea" stop-opacity="0"/></linearGradient>
+            <linearGradient id="gFarReef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f4d6e"/><stop offset="1" stop-color="#0a3552"/></linearGradient>
+            <linearGradient id="gMidReef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a3350"/><stop offset="1" stop-color="#041a2e"/></linearGradient>
+            <linearGradient id="gNearReef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2a3a"/><stop offset="1" stop-color="#050c16"/></linearGradient>
+            <linearGradient id="gKelp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2d3a17"/><stop offset=".6" stop-color="#5d6c25"/><stop offset="1" stop-color="#8d8f3a"/></linearGradient>
+            <linearGradient id="gKelpFar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b3a4e"/><stop offset="1" stop-color="#1d6474"/></linearGradient>
+            <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5378" stop-opacity="0"/><stop offset="1" stop-color="#0a4466" stop-opacity=".75"/></linearGradient>
+            <radialGradient id="gBrain" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#e7a86b"/><stop offset=".6" stop-color="#9a5a3a"/><stop offset="1" stop-color="#3a1d1c"/></radialGradient>
+            <radialGradient id="gBrain2" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#b58bc9"/><stop offset=".6" stop-color="#6a4a86"/><stop offset="1" stop-color="#22183a"/></radialGradient>
+            <radialGradient id="gAnem" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#ff9e80"/><stop offset="1" stop-color="#ffd2a8"/></radialGradient>
+            <linearGradient id="gFish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8ea3"/><stop offset=".5" stop-color="#d7eef2"/><stop offset="1" stop-color="#7fa9b8"/></linearGradient>
+            <linearGradient id="gFin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#173f5c"/><stop offset=".6" stop-color="#3f7c98"/><stop offset="1" stop-color="#b7dde6"/></linearGradient>
+            <filter id="fBlur8" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+            <filter id="fBlur3"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="fBlur18" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+          </defs>
+
+          <!-- 1. water column (camera descends through it) -->
+          <g id="bgG">
+            <rect x="-100" y="0" width="2120" height="2400" fill="url(#gWater)"/>
+            <!-- surface from below -->
+            <path d="M-100 70 Q 60 50 220 72 T 540 70 T 860 74 T 1180 66 T 1500 74 T 1820 68 T 2140 72 L2140 -40 L-100 -40 Z" fill="#c9eef0" opacity=".55"/>
+            <path d="M-100 70 Q 60 50 220 72 T 540 70 T 860 74 T 1180 66 T 1500 74 T 1820 68 T 2140 72" fill="none" stroke="#ffffff" stroke-width="3" opacity=".7"/>
+            <g opacity=".35" stroke="#e9fbff" stroke-width="2" fill="none">
+              <path d="M80 120 q40 -14 80 0 t80 0"/><path d="M420 150 q50 -16 100 0 t90 0"/><path d="M900 118 q40 -12 80 0 t80 0 t70 0"/>
+              <path d="M1340 160 q40 -14 80 0 t80 0"/><path d="M1620 112 q30 -10 60 0 t70 0"/><path d="M260 210 q40 -12 70 0"/><path d="M1080 220 q40 -12 80 0"/>
+            </g>
+            <ellipse cx="1180" cy="40" rx="420" ry="260" fill="url(#gSun)"/>
+            <!-- distant schools far up -->
+            <g fill="#0f4f6e" opacity=".5">
+              <ellipse cx="420" cy="520" rx="6" ry="2"/><ellipse cx="436" cy="512" rx="6" ry="2"/><ellipse cx="452" cy="522" rx="6" ry="2"/><ellipse cx="447" cy="506" rx="6" ry="2"/><ellipse cx="466" cy="515" rx="6" ry="2"/>
+            </g>
+          </g>
+
+          <!-- 2. light shafts -->
+          <g id="shafts" style="mix-blend-mode:screen" filter="url(#fBlur8)">
+            <polygon class="sh" points="1060,-60 1130,-60 760,1150 520,1150" fill="url(#gShaft)"/>
+            <polygon class="sh" points="1150,-60 1190,-60 1080,1150 930,1150" fill="url(#gShaft)" opacity=".8"/>
+            <polygon class="sh" points="1210,-60 1280,-60 1560,1150 1330,1150" fill="url(#gShaft)"/>
+            <polygon class="sh" points="1250,-60 1300,-60 1900,1150 1760,1150" fill="url(#gShaft)" opacity=".6"/>
+            <polygon class="sh" points="980,-60 1020,-60 300,1150 200,1150" fill="url(#gShaft)" opacity=".5"/>
+            <polygon class="sh" points="1170,-60 1200,-60 1260,1150 1180,1150" fill="url(#gShaft)" opacity=".7"/>
+          </g>
+
+          <!-- 3. far particles (marine snow) -->
+          <g id="snowFar" fill="#d8f2f6"></g>
+
+          <!-- 4. far reef ridge + far kelp (hazy) -->
+          <g id="farG">
+            <path d="M-100 860 C 120 800 260 830 400 790 S 700 760 860 800 S 1150 840 1300 780 S 1620 760 1760 800 S 1980 820 2040 810 L2040 1200 L-100 1200 Z" fill="url(#gFarReef)" opacity=".85"/>
+            <g id="whale2" transform="translate(-700 420)" opacity=".55"><g transform="scale(-.5 .5)"><use href="#whaleBody" fill="#0b3a55"/></g></g>
+            <g id="kelpFar"></g>
+            <rect x="-100" y="600" width="2120" height="600" fill="url(#gHaze)"/>
+          </g>
+
+          <!-- 5. whale -->
+          <g id="whaleWrap">
+            <g id="whale" transform="translate(1950 560) scale(1.45)">
+              <!-- shadowy haze around -->
+              <ellipse cx="520" cy="130" rx="560" ry="150" fill="#04223a" opacity=".25" filter="url(#fBlur18)"/>
+              <!-- far pectoral fin -->
+              <path d="M260 150 C 300 120 360 100 430 96 C 380 120 330 140 290 160 Z" fill="#071d31"/>
+              <g id="whaleBody">
+                <path d="M0 95 C 30 60 120 40 260 42 C 420 45 600 58 690 72 C 705 58 722 56 736 74 C 790 86 860 110 905 120 L 960 112 C 985 82 1010 44 1052 22 C 1038 60 1030 92 1046 122 C 1036 152 1040 192 1064 232 C 1012 204 984 164 962 140 L 905 135 C 800 160 640 192 460 200 C 300 206 140 182 60 142 C 25 126 5 110 0 95 Z" fill="url(#gWhale)"/>
+                <path d="M0 95 C 30 60 120 40 260 42 C 420 45 600 58 690 72 C 705 58 722 56 736 74 C 790 86 860 110 905 120 L 960 112 C 985 82 1010 44 1052 22" fill="none" stroke="url(#gRim)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M0 95 C 30 60 120 40 260 42 C 420 45 600 58 690 72" fill="none" stroke="#bfeaf2" stroke-width="2" opacity=".55"/>
+                <!-- throat grooves -->
+                <g stroke="#3d7896" stroke-width="2.5" fill="none" opacity=".55" stroke-linecap="round">
+                  <path d="M40 128 C 140 160 260 178 430 186"/><path d="M50 136 C 150 168 270 186 420 194"/><path d="M70 146 C 170 176 280 192 400 199"/><path d="M34 120 C 130 150 250 168 440 177"/>
+                </g>
+                <!-- mouth + eye -->
+                <path d="M6 100 C 70 118 150 124 220 120" stroke="#041322" stroke-width="3" fill="none"/>
+                <ellipse cx="200" cy="104" rx="7" ry="5" fill="#a9d6e2" opacity=".8"/>
+                <!-- tubercles / barnacles -->
+                <g fill="#5d8ea6" opacity=".7"><circle cx="40" cy="78" r="4"/><circle cx="70" cy="66" r="3.5"/><circle cx="100" cy="58" r="4"/><circle cx="130" cy="52" r="3"/><circle cx="62" cy="84" r="3"/><circle cx="95" cy="72" r="3"/></g>
+                <g fill="#cfe6ea" opacity=".55"><ellipse cx="22" cy="112" rx="6" ry="3"/><ellipse cx="34" cy="120" rx="4" ry="2"/><ellipse cx="1040" cy="200" rx="5" ry="2.5"/></g>
+                <!-- belly light -->
+                <path d="M120 175 C 260 200 400 204 520 196 C 420 214 260 210 120 175 Z" fill="#78aec4" opacity=".35"/>
+              </g>
+              <!-- near pectoral fin, long humpback fin with knobbly edge -->
+              <g id="fin">
+                <path d="M300 160 C 360 210 420 268 520 320 C 540 330 556 326 548 312 C 520 300 500 290 488 276 C 470 262 458 246 440 232 C 410 210 380 186 350 164 Z" fill="url(#gFin)"/>
+                <path d="M300 160 C 360 210 420 268 520 320 C 540 330 556 326 548 312" fill="none" stroke="#a3d4e0" stroke-width="3" opacity=".5"/>
+                <g fill="#8fc0d0" opacity=".6"><circle cx="380" cy="214" r="3"/><circle cx="420" cy="250" r="3"/><circle cx="460" cy="282" r="3"/><circle cx="500" cy="306" r="3"/></g>
+              </g>
+            </g>
+          </g>
+
+          <!-- 6. mid kelp forest -->
+          <g id="kelpMid"></g>
+
+          <!-- 7. mid reef with coral -->
+          <g id="midG">
+            <path d="M-100 930 C 80 880 200 900 320 870 C 430 840 520 880 640 890 C 760 900 820 940 960 950 C 1100 960 1240 900 1380 890 C 1500 880 1620 920 1760 900 C 1880 885 1960 900 2040 905 L2040 1200 L-100 1200 Z" fill="url(#gMidReef)"/>
+            <g id="coralMid"></g>
+          </g>
+
+          <!-- 8. fish school -->
+          <g id="school"></g>
+
+          <!-- 9. near reef (foreground, darkest, rim-lit) -->
+          <g id="nearG">
+            <path d="M-120 1000 C -20 930 80 960 150 920 C 230 875 300 900 350 940 C 400 980 470 1000 540 1010 L 560 1200 L -120 1200 Z" fill="url(#gNearReef)"/>
+            <path d="M1380 1010 C 1460 940 1540 950 1600 905 C 1680 850 1760 870 1820 900 C 1900 940 1960 930 2060 920 L 2060 1200 L 1380 1200 Z" fill="url(#gNearReef)"/>
+            <path d="M-120 1000 C -20 930 80 960 150 920 C 230 875 300 900 350 940" fill="none" stroke="#6fb3c6" stroke-width="3" opacity=".45"/>
+            <path d="M1600 905 C 1680 850 1760 870 1820 900 C 1900 940 1960 930 2060 920" fill="none" stroke="#6fb3c6" stroke-width="3" opacity=".45"/>
+            <!-- brain corals -->
+            <g transform="translate(250 930)">
+              <ellipse cx="0" cy="0" rx="110" ry="70" fill="url(#gBrain)"/>
+              <g fill="none" stroke="#5b2f22" stroke-width="4" opacity=".55" stroke-linecap="round">
+                <path d="M-80 -10 q20 -30 40 0 t40 0 t40 0 t36 -4"/><path d="M-90 16 q20 -24 40 0 t40 0 t40 0 t40 0"/><path d="M-60 -36 q20 -20 40 0 t40 0 t30 0"/><path d="M-70 40 q20 -18 40 0 t40 0 t40 0"/>
+              </g>
+              <ellipse cx="-30" cy="-36" rx="50" ry="14" fill="#ffd9a8" opacity=".25"/>
+            </g>
+            <g transform="translate(1700 900)">
+              <ellipse cx="0" cy="0" rx="90" ry="60" fill="url(#gBrain2)"/>
+              <g fill="none" stroke="#2b1c45" stroke-width="4" opacity=".5" stroke-linecap="round">
+                <path d="M-64 -8 q16 -24 32 0 t32 0 t32 0 t30 0"/><path d="M-70 16 q16 -20 32 0 t32 0 t32 0 t32 0"/><path d="M-46 -32 q16 -16 32 0 t32 0 t24 0"/>
+              </g>
+              <ellipse cx="-24" cy="-30" rx="40" ry="10" fill="#efd8ff" opacity=".25"/>
+            </g>
+            <!-- sea fan -->
+            <g id="fan" transform="translate(1540 900)"></g>
+            <!-- anemones -->
+            <g id="anem1" transform="translate(430 975)"></g>
+            <g id="anem2" transform="translate(1840 935)"></g>
+            <!-- staghorn coral -->
+            <g id="coralNear"></g>
+          </g>
+
+          <!-- 10. out-of-focus foreground kelp -->
+          <g id="fgKelp" filter="url(#fBlur8)"></g>
+          <!-- 10. near particles / bokeh -->
+          <g id="snowNear" fill="#e6f8fb" filter="url(#fBlur3)"></g>
+        </svg>
+      </div>
+
+      <!-- S1: descent + narration -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="3.9" data-track-index="1">
+        <div id="s1-cap" class="cap" data-var-text="presenter">A Tideline Films original</div>
+        <div id="s1-rule"></div>
+        <div id="s1-narr" class="narr"></div>
+      </div>
+
+      <!-- S2: hero series title over the whale -->
+      <div id="s2" class="scene clip" data-start="3.9" data-duration="4.3" data-track-index="1">
+        <div id="s2-cap" class="cap" data-var-text="presenter">A Tideline Films original</div>
+        <div id="s2-t1"></div>
+        <div id="s2-t2"></div>
+        <div id="s2-line" data-var-text="seriesLine">A journey into the open ocean</div>
+      </div>
+
+      <!-- S3: episode card + depth gauge -->
+      <div id="s3" class="scene clip" data-start="8.2" data-duration="3.4" data-track-index="1">
+        <div id="s3-shade"></div>
+        <div id="s3-ep" class="cap">Episode</div>
+        <div id="s3-num" data-var-text="episodeNumber">03</div>
+        <div id="s3-title"></div>
+        <div id="s3-narr" data-var-text="narration2">Here, a single whale song can cross an entire ocean.</div>
+        <div id="gauge">
+          <div class="track"></div>
+          <div class="tick" style="top:0"></div><div class="tick" style="top:144px"></div><div class="tick" style="top:288px"></div><div class="tick" style="top:432px"></div><div class="tick" style="top:576px"></div><div class="tick" style="top:718px"></div>
+          <div class="mark" id="g-mark"><div class="val" id="g-val">0</div><div class="lbl cap" id="g-lbl" data-var-text="depthLabel">metres below</div></div>
+        </div>
+      </div>
+
+      <!-- S4: reef push-in, narration + narrator credit -->
+      <div id="s4" class="scene clip" data-start="11.6" data-duration="2.9" data-track-index="1">
+        <div id="s4-credit" class="cap">Narrator<b data-var-text="narrator">Narrated by Iris Calloway</b></div>
+        <div id="s4-narr" class="narr"></div>
+      </div>
+
+      <!-- S5: end title -->
+      <div id="s5" class="scene clip" data-start="14.5" data-duration="2.5" data-track-index="1">
+        <div id="s5-dark"></div>
+        <svg id="s5-emb" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#e2c58c" stroke-width="2" class="embs"/>
+          <path d="M18 66 C 32 52 46 52 60 66 S 88 80 102 66" fill="none" stroke="#e2c58c" stroke-width="3" class="embs"/>
+          <path d="M26 80 C 38 70 50 70 60 80 S 82 90 94 80" fill="none" stroke="#e2c58c" stroke-width="2" opacity=".6" class="embs"/>
+          <circle cx="60" cy="40" r="7" fill="#e2c58c" class="embs"/>
+        </svg>
+        <div id="s5-t"></div>
+        <div id="s5-prem" class="cap" data-var-text="premiere">Premieres Sunday · 9 PM</div>
+        <div id="s5-ep"></div>
+        <div id="s5-studio" data-var-text="studio">Tideline Films · Only on Tideline+</div>
+      </div>
+
+      <!-- film grain + vignette -->
+      <svg id="fx" class="clip" data-start="0" data-duration="17" data-track-index="2" viewBox="0 0 1920 1080">
+        <defs>
+          <filter id="fGrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .8  0 0 0 0 .9  0 0 0 0 1  0 0 0 .55 0"/></filter>
+          <radialGradient id="gVig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#00060f" stop-opacity=".75"/></radialGradient>
+        </defs>
+        <rect width="1920" height="1080" filter="url(#fGrain)" opacity=".13"/>
+        <rect width="1920" height="1080" fill="url(#gVig)"/>
+        <rect id="fadeIn" width="1920" height="1080" fill="#010a17"/>
+      </svg>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          var V = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+          function v(id, d) { return V[id] === undefined || V[id] === "" ? d : V[id]; }
+          var $ = function (s) { return document.querySelector(s); };
+          var NS = "http://www.w3.org/2000/svg";
+          function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+          var seed = 20261; function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+          function words(node, text) { node.innerHTML = String(text).split(" ").map(function (w) { return '<span class="w">' + w + "</span>"; }).join(" "); }
+          function chars(node, text) { node.innerHTML = String(text).split("").map(function (c) { return '<span class="c">' + (c === " " ? "&nbsp;" : c) + "</span>"; }).join(""); }
+
+          // ---------- content ----------
+          var gold = v("accent", "#e2c58c");
+          $("#root").style.setProperty("--accent", gold);
+          $("#deepStop").setAttribute("stop-color", v("deepColor", "#04203d"));
+          document.querySelectorAll(".embs").forEach(function (e) { e.setAttribute(e.getAttribute("fill") === "none" ? "stroke" : "fill", gold); });
+          words($("#s1-narr"), v("narration1", "Two thirds of our world lies in a darkness we have barely met."));
+          var T1 = v("seriesTitle1", "The Blue"), T2 = v("seriesTitle2", "Silence");
+          chars($("#s2-t1"), T1); chars($("#s2-t2"), T2);
+          $("#s5-t").innerHTML = T1 + " <i>" + T2 + "</i>";
+          var ep = String(v("episodeTitle", "Songs of the|Abyss")).split("|");
+          $("#s3-title").innerHTML = ep[0] + (ep[1] ? " <i>" + ep[1] + "</i>" : "");
+          $("#s3-ep").textContent = "Episode " + v("episodeNumber", "03");
+          $("#s5-ep").textContent = "Episode " + v("episodeNumber", "03") + " · " + ep.join(" ").replace(/\s+/g, " ");
+          words($("#s4-narr"), v("narration3", "This is their story."));
+          var depth = +v("depth", 1240);
+
+          // ---------- procedural illustration (static, built once) ----------
+          // marine snow
+          for (var i = 0; i < 140; i++) el("circle", { cx: rnd() * 1920, cy: rnd() * 1300 - 100, r: (0.8 + rnd() * 2.2).toFixed(2), opacity: (0.15 + rnd() * 0.5).toFixed(2) }, $("#snowFar"));
+          for (i = 0; i < 26; i++) el("circle", { cx: rnd() * 1920, cy: rnd() * 1200 - 60, r: (4 + rnd() * 9).toFixed(1), opacity: (0.08 + rnd() * 0.22).toFixed(2) }, $("#snowNear"));
+
+          function kelp(parent, x, h, w, fill, leafFill, sway) {
+            var g = el("g", { "class": "kelp" }, parent); g.dataset.x = x;
+            var n = 9, pts = [], y = 1120, phase = rnd() * 6;
+            for (var k = 0; k <= n; k++) { pts.push([x + Math.sin(phase + k * .7) * sway * (k / n), y - h * k / n]); }
+            var d = "M" + pts[0][0] + " " + pts[0][1];
+            for (k = 1; k <= n; k++) { var p = pts[k - 1], q = pts[k]; d += " Q" + (p[0] + (q[0] - p[0]) * .5 + sway * .3) + " " + (p[1] + q[1]) / 2 + " " + q[0] + " " + q[1]; }
+            el("path", { d: d, fill: "none", stroke: fill, "stroke-width": w, "stroke-linecap": "round" }, g);
+            for (k = 1; k <= n; k++) {
+              var P = pts[k], side = k % 2 ? 1 : -1, L = 40 + rnd() * 50 * (w / 8), ang = side * (35 + rnd() * 25);
+              el("path", { d: "M0 0 C " + (L * .3) + " " + (-L * .25) + " " + (L * .75) + " " + (-L * .3) + " " + L + " " + (-L * .08) + " C " + (L * .7) + " " + (L * .12) + " " + (L * .3) + " " + (L * .1) + " 0 0 Z",
+                fill: leafFill, transform: "translate(" + P[0].toFixed(1) + " " + P[1].toFixed(1) + ") rotate(" + (side > 0 ? -ang : 180 - ang) + ")", opacity: .95 }, g);
+            }
+            // gas bladders
+            for (k = 2; k < n; k += 2) el("circle", { cx: pts[k][0].toFixed(1), cy: pts[k][1].toFixed(1), r: w * .7, fill: leafFill }, g);
+            return g;
+          }
+          var kx = [60, 210, 330, 1430, 1560, 1700, 1850];
+          kx.forEach(function (x) { kelp($("#kelpFar"), x, 520 + rnd() * 260, 6, "#0e4458", "url(#gKelpFar)", 30); });
+          [-20, 120, 1640, 1790, 1930].forEach(function (x, i) { kelp($("#kelpMid"), x, 700 + rnd() * 300, 12, "#3d4c1b", "url(#gKelp)", 46); });
+          [-90, 2010].forEach(function (x) { kelp($("#fgKelp"), x, 1150, 30, "#08140c", "#0c1d12", 60); });
+
+          // branching coral (shadow + body + highlight)
+          function branch(g, x, y, a, len, wdt, depthN, col, hi) {
+            var x2 = x + Math.cos(a) * len, y2 = y + Math.sin(a) * len;
+            el("line", { x1: x + 3, y1: y + 3, x2: x2 + 3, y2: y2 + 3, stroke: "#1a0b10", "stroke-width": wdt, "stroke-linecap": "round", opacity: .5 }, g);
+            el("line", { x1: x, y1: y, x2: x2, y2: y2, stroke: col, "stroke-width": wdt, "stroke-linecap": "round" }, g);
+            el("line", { x1: x - wdt * .2, y1: y, x2: x2 - wdt * .2, y2: y2, stroke: hi, "stroke-width": Math.max(1.5, wdt * .25), "stroke-linecap": "round", opacity: .7 }, g);
+            if (depthN <= 0) { el("circle", { cx: x2, cy: y2, r: wdt * .55, fill: hi }, g); return; }
+            branch(g, x2, y2, a - .35 - rnd() * .3, len * (.68 + rnd() * .12), wdt * .72, depthN - 1, col, hi);
+            branch(g, x2, y2, a + .3 + rnd() * .3, len * (.68 + rnd() * .12), wdt * .72, depthN - 1, col, hi);
+          }
+          function coral(parent, x, y, s, col, hi) { var g = el("g", { transform: "translate(" + x + " " + y + ") scale(" + s + ")" }, parent); branch(g, 0, 0, -Math.PI / 2 + (rnd() - .5) * .4, 70, 18, 4, col, hi); return g; }
+          coral($("#coralNear"), 110, 1010, 1.25, "#d8644f", "#ffb59a");
+          coral($("#coralNear"), 1500, 1000, 1.05, "#e0875a", "#ffd0a0");
+          coral($("#coralNear"), 1880, 960, .9, "#d8644f", "#ffb59a");
+          coral($("#coralMid"), 600, 900, .7, "#6e5a8c", "#a995c8");
+          coral($("#coralMid"), 980, 950, .6, "#7a4e6c", "#b88aa8");
+          coral($("#coralMid"), 1300, 905, .75, "#6e5a8c", "#a995c8");
+          // sea fan
+          var fan = $("#fan");
+          for (i = 0; i < 22; i++) { var a = -Math.PI * (.12 + .76 * i / 21), L = 150 + rnd() * 50;
+            el("path", { d: "M0 0 Q " + (Math.cos(a) * L * .5 + 10) + " " + (Math.sin(a) * L * .5) + " " + (Math.cos(a) * L).toFixed(1) + " " + (Math.sin(a) * L).toFixed(1), stroke: i % 3 ? "#b0466b" : "#e07a9a", "stroke-width": 3, fill: "none", opacity: .9 }, fan); }
+          for (i = 1; i < 6; i++) el("path", { d: "M" + (-i * 30) + " " + (-i * 22) + " Q 0 " + (-i * 34) + " " + (i * 30) + " " + (-i * 22), stroke: "#c45c80", "stroke-width": 2, fill: "none", opacity: .6 }, fan);
+          // anemones
+          ["#anem1", "#anem2"].forEach(function (id, j) { var g = $(id);
+            el("ellipse", { cx: 0, cy: 6, rx: 46, ry: 16, fill: j ? "#6a2f3f" : "#7a3b2a" }, g);
+            for (var t = 0; t < 15; t++) { var aa = -Math.PI * (.08 + .84 * t / 14), LL = 55 + rnd() * 35;
+              el("path", { d: "M" + (Math.cos(aa) * 20).toFixed(1) + " 0 Q " + (Math.cos(aa) * LL * .6).toFixed(1) + " " + (Math.sin(aa) * LL * .7).toFixed(1) + " " + (Math.cos(aa) * LL).toFixed(1) + " " + (Math.sin(aa) * LL).toFixed(1), stroke: "url(#gAnem)", "stroke-width": 7, "stroke-linecap": "round", fill: "none" }, g); } });
+          // fish school
+          var school = $("#school");
+          for (i = 0; i < 60; i++) { var fx = (rnd() - .5) * 800, fy = (rnd() - .5) * 260 + Math.sin(fx / 120) * 50, sc = .9 + rnd() * .8;
+            var f = el("g", { transform: "translate(" + fx.toFixed(1) + " " + fy.toFixed(1) + ") scale(" + sc.toFixed(2) + ")" }, school);
+            el("path", { d: "M0 0 C 8 -9 26 -9 36 0 C 26 9 8 9 0 0 Z M34 0 L46 -8 L44 0 L46 8 Z", fill: "url(#gFish)" }, f);
+            el("circle", { cx: 7, cy: -1.5, r: 1.6, fill: "#0b2233" }, f); }
+          school.setAttribute("transform", "translate(2400 640)");
+
+          // ---------- timeline ----------
+          var tl = gsap.timeline({ paused: true });
+          // ambient: kelp sway, shafts shimmer, snow drift (finite repeats)
+          document.querySelectorAll(".kelp").forEach(function (g, i) {
+            tl.fromTo(g, { rotation: -2.2 }, { rotation: 2.2, svgOrigin: g.dataset.x + " 1120", duration: 2.4 + (i % 3) * .4, ease: "sine.inOut", yoyo: true, repeat: 7 }, 0);
+          });
+          document.querySelectorAll(".sh").forEach(function (s, i) { tl.to(s, { opacity: .25, duration: 1.6 + i * .25, ease: "sine.inOut", yoyo: true, repeat: 9 }, i * .2); });
+          tl.to("#snowFar", { y: -140, x: 40, duration: 17, ease: "none" }, 0)
+            .to("#snowNear", { y: -260, x: -80, duration: 17, ease: "none" }, 0);
+          // S1 camera: descend from the surface
+          tl.to("#fadeIn", { opacity: 0, duration: 1.2, ease: "power1.out" }, 0)
+            .fromTo("#bgG", { y: 0 }, { y: -1080, duration: 4.6, ease: "power2.inOut" }, .2)
+            .fromTo("#shafts", { y: 0, opacity: 1 }, { y: -120, opacity: .75, duration: 4.6, ease: "power2.inOut" }, .2)
+            .fromTo("#farG", { y: 520 }, { y: 0, duration: 4.4, ease: "power2.inOut" }, .4)
+            .fromTo("#kelpFar", { y: 300 }, { y: 0, duration: 4.4, ease: "power2.inOut" }, .4)
+            .fromTo("#kelpMid", { y: 900 }, { y: 0, duration: 4.4, ease: "power2.inOut" }, .5)
+            .fromTo("#midG", { y: 700 }, { y: 0, duration: 4.4, ease: "power2.inOut" }, .5)
+            .fromTo("#nearG", { y: 900 }, { y: 0, duration: 4.4, ease: "power2.inOut" }, .55);
+          tl.from("#s1-cap", { opacity: 0, scale: 1.12, duration: 1.1, ease: "power2.out" }, .5)
+            .fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: .8, ease: "power2.inOut" }, .8)
+            .to("#s1-narr .w", { opacity: 1, duration: .5, stagger: .07, ease: "power1.out" }, 1.1)
+            .from("#s1-narr .w", { y: 14, filter: "blur(8px)", duration: .6, stagger: .07, ease: "power2.out", immediateRender: false }, 1.1)
+            .to("#s1-cap, #s1-rule, #s1-narr", { opacity: 0, y: -30, filter: "blur(10px)", duration: .5, ease: "power2.in" }, 3.35);
+          // whale glides through (S2 to S3)
+          tl.fromTo("#whale", { x: 1950, y: 480 }, { x: -2820, duration: 8.4, ease: "none" }, 3.3)
+            .to("#whaleWrap", { y: -30, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: 2 }, 3.3)
+            .fromTo("#fin", { rotation: 0 }, { rotation: 7, svgOrigin: "300 160", duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 3.3);
+          tl.fromTo("#whale2", { x: -700, y: 420 }, { x: 2500, y: 360, duration: 9.6, ease: "none" }, 7.4);
+          // S2 hero title
+          tl.to("#s2-cap", { opacity: 1, duration: .8 }, 4.1)
+            .from("#s2-t1 .c", { opacity: 0, y: 40, filter: "blur(14px)", duration: .9, stagger: .05, ease: "power3.out" }, 4.2)
+            .from("#s2-t2 .c", { opacity: 0, y: 60, filter: "blur(18px)", duration: 1.1, stagger: .06, ease: "power3.out" }, 4.6)
+            .to("#s2-line", { opacity: 1, duration: .8 }, 5.6)
+            .fromTo("#s2-t1, #s2-t2", { scale: 1 }, { scale: 1.04, duration: 3.6, ease: "none", immediateRender: false }, 4.4)
+            .to("#s2-cap, #s2-t1, #s2-t2, #s2-line", { opacity: 0, filter: "blur(16px)", duration: .55, ease: "power2.in" }, 7.65);
+          // S3 episode card: light sweep reveal
+          tl.from("#s3-shade", { opacity: 0, duration: .6 }, 8.2)
+            .from("#s3-num", { clipPath: "inset(0 100% 0 0)", duration: .9, ease: "power3.inOut" }, 8.25)
+            .from("#s3-ep", { opacity: 0, x: -20, duration: .5 }, 8.35)
+            .from("#s3-title", { opacity: 0, y: 40, duration: .7, ease: "power3.out" }, 8.6)
+            .from("#s3-narr", { opacity: 0, y: 20, duration: .6 }, 9.0)
+            .from("#gauge", { opacity: 0, duration: .4 }, 8.4)
+            .fromTo("#g-mark", { y: 0 }, { y: 700, duration: 2.4, ease: "power2.inOut", immediateRender: false }, 8.6);
+          var dv = { v: 0 };
+          tl.to(dv, { v: depth, duration: 2.4, ease: "power2.inOut", onUpdate: function () { $("#g-val").textContent = Math.round(dv.v).toLocaleString("en-US") + " m"; } }, 8.6)
+            .to("#s3-shade, #s3-num, #s3-ep, #s3-title, #s3-narr, #gauge", { opacity: 0, x: -60, duration: .45, ease: "power2.in" }, 11.15);
+          // S4 push into the reef, the school sweeps past
+          tl.to("#world", { scale: 1.14, transformOrigin: "50% 92%", duration: 3.2, ease: "power2.inOut" }, 11.2)
+            .to("#nearG", { y: 40, duration: 3.2, ease: "power2.inOut" }, 11.2)
+            .to("#school", { attr: { transform: "translate(-500 560)" }, duration: 3.4, ease: "power1.inOut" }, 11.2)
+            .fromTo("#s4-credit", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: .6 }, 11.8)
+            .to("#s4-narr .w", { opacity: 1, duration: .6, stagger: .12 }, 12.0)
+            .from("#s4-narr .w", { y: 20, filter: "blur(10px)", duration: .7, stagger: .12, ease: "power2.out", immediateRender: false }, 12.0)
+            .to("#s4-credit, #s4-narr", { opacity: 0, duration: .4 }, 14.1);
+          // S5 end title
+          tl.to("#s5-dark", { opacity: 1, duration: .9, ease: "power1.inOut" }, 14.4)
+            .to("#world", { scale: 1.2, duration: 2.6, ease: "none" }, 14.4)
+            .from("#s5-emb", { opacity: 0, scale: .6, rotation: -40, duration: .8, ease: "power3.out" }, 14.7)
+            .from("#s5-t", { opacity: 0, scale: 1.08, filter: "blur(12px)", duration: 1.1, ease: "power3.out" }, 14.8)
+            .from("#s5-prem", { opacity: 0, y: 14, duration: .6 }, 15.3)
+            .from("#s5-ep", { opacity: 0, y: 14, duration: .6 }, 15.5)
+            .from("#s5-studio", { opacity: 0, duration: .6 }, 15.7);
+          if (tl.duration() < 17) tl.to({}, { duration: 17 - tl.duration() });
+          window.__timelines["ocean-doc-opener"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

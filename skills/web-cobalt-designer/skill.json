@@ -1,0 +1,116 @@
+{
+  "slug": "web-cobalt-designer",
+  "category": "create",
+  "kind": "doc",
+  "tier": "free",
+  "tier_if_approved": "free",
+  "name_en": "Cobalt Freelance Designer Site",
+  "name_zh": "钴蓝自由设计师个人网站",
+  "summary_en": "A white and cobalt-blue freelance designer site. The first screen pairs an italic serif \"Hi, I'm Rosa —\" with a giant condensed DESIGNER across the page, a cut-out portrait overlapping the letters, and a cobalt marquee band reading ALL YOUR design NEEDS. Below are services with prices, a filterable work grid with code-drawn thumbnails, a seven-week process, client quotes and a contact form with budget chips, designed for desktop and mobile.",
+  "summary_zh": "一个白底钴蓝的自由设计师个人网站：首屏是斜体衬线“Hi, I’m Rosa —”和横跨全屏的超大压缩字“DESIGNER”，抠好的人像压在字上，底部钴蓝跑马灯写着“ALL YOUR design NEEDS”。往下是服务与报价、可筛选的作品网格（缩略图全用代码绘制）、七周流程、客户评价和带预算选项的联系表单，桌面和手机都精心排版。",
+  "tagline": {
+    "zh": "做一个钴蓝大字、人像压字的自由设计师个人网站",
+    "en": "Make a cobalt-blue freelance designer site with a portrait over giant type"
+  },
+  "you_get": {
+    "zh": [
+      "1 张抠好背景的设计师肖像（GPT Image 生成 + 代码抠图，可换成你的照片）",
+      "人像压字的钴蓝首屏 + 入场动画 + 跑马灯，服务、作品筛选、流程、评价和联系表单全套版块",
+      "6 个代码绘制的作品缩略图（海报、App、标志、包装、杂志、网站），改颜色和文字即可变成你的项目"
+    ],
+    "en": [
+      "One cut-out designer portrait (GPT Image plus code background removal, or use your own photo)",
+      "A cobalt hero with the portrait over giant type plus entrance animation and marquee, and full services / filterable work / process / quotes / contact sections",
+      "Six code-drawn project thumbnails (poster, app, brand mark, packaging, magazine, website) recoloured and relabelled from data"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "自由设计师、插画师和摄影师的个人主页",
+      "独立工作室的接单网站",
+      "求职用的个人作品集"
+    ],
+    "en": [
+      "Freelance designer, illustrator and photographer homepages",
+      "One-person studio sites that take enquiries",
+      "Job-hunting portfolios"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "需要大量真实项目大图的作品集",
+      "多人团队或电商网站"
+    ],
+    "en": [
+      "Portfolios built on many large real project photos",
+      "Multi-person agencies or online shops"
+    ]
+  },
+  "style_tags": [
+    "Cobalt",
+    "Bold Type",
+    "Portfolio",
+    "Cut-out Portrait"
+  ],
+  "roles": [
+    {
+      "zh": "自由平面设计师",
+      "en": "Freelance graphic designer"
+    },
+    {
+      "zh": "UI/UX 设计师",
+      "en": "UI/UX designer"
+    },
+    {
+      "zh": "插画师",
+      "en": "Illustrator"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "用我的照片做一个钴蓝风的个人网站，我是品牌设计师 Lena",
+      "en": "Make a cobalt personal site from my photo — I'm Lena",
+      "a brand designer": null
+    },
+    {
+      "zh": "给我做一个 ILLUSTRATOR 大字首屏的作品集，换成橙色",
+      "en": "Make me a portfolio with a giant ILLUSTRATOR hero",
+      "in orange": null
+    },
+    {
+      "zh": "我是 UI 设计师，没有照片，帮我生成一张肖像并做成接单网站",
+      "en": "I'm a UI designer with no photo — generate a portrait and build my freelance site"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1440,
+    "height": 900,
+    "duration_s": null,
+    "type": "web"
+  },
+  "variables": [],
+  "generation": {
+    "method": "GPT Image 照片 + 代码排版",
+    "images": 1,
+    "retries": 0,
+    "gen_minutes": 1,
+    "render_minutes": 1,
+    "notes": [
+      "生图：GPT Image 生成 1 张纯色背景的设计师半身肖像（虚构人物），再用代码按颜色距离抠掉背景、柔化边缘、去蓝边，变成透明 PNG/WebP",
+      "代码：钴蓝超大压缩字“DESIGNER”+ 斜体衬线问候、人像压在字上并叠一层描边字、钴蓝跑马灯条、服务卡、6 个代码绘制的作品缩略图（海报 / App / 标志 / 包装 / 杂志 / 网站）带筛选、流程、评价、带预算选择的联系表单、首屏入场动画和手机版",
+      "使用时：用户有自己的肖像就直接抠图使用；没有时 Skill 用 GPT Image 生成纯色背景肖像再抠图，改 SITE 数据即可换名字、职业词、作品和价格"
+    ]
+  }
+}

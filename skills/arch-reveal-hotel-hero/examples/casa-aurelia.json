@@ -1,0 +1,38 @@
+{
+  "brand": "Casa Aurelia",
+  "page_title": "Casa Aurelia — A day on Cala Orea",
+  "lang": "en",
+  "location": "Cala Orea",
+  "menu": "Explore the house",
+  "close": "Close",
+  "hint": "Scroll to explore",
+  "cta": "Book a stay",
+  "planner": {
+    "title": "Your stay",
+    "arrival": "Check in",
+    "departure": "Check out",
+    "guests": "Guests",
+    "action": "Plan my stay",
+    "note": "Save these dates on this page. No reservation will be made.",
+    "saved": "Dates saved for this visit. No booking has been sent.",
+    "invalid": "Choose a departure after your arrival."
+  },
+  "ink": "#fff9eb",
+  "paper": "#fff5df",
+  "dark": "#241b13",
+  "gold": "#ffda8d",
+  "camera": {"anchor": [0.5, 0.5], "pool": [0.63, 0.82, 0.14, 0.10]},
+  "camera_mobile": {"anchor": [0.50, 0.43], "pool": [0.50, 0.61, 0.15, 0.12]},
+  "motion": {
+    "passage": 1200, "rise": 340, "stagger": 18, "lettersAt": 625, "sink": 260,
+    "idle": 8500, "push": 0.055, "exitPush": 0.043, "enterScale": 1.08,
+    "spring": [180, 26], "sweep": 13, "swipe": 38, "wheelPause": 200
+  },
+  "capture_script": [[1.4, 1], [3, 2], [4.6, 3]],
+  "chapters": [
+    {"title": "Arrival", "time": "15:00", "nav": "Arrival", "detail": "Leave your bags by the door. The first thing you’ll hear is the sea.", "wide": "arrival-wide.webp", "phone": "arrival-phone.webp", "accent": "#ffdb98"},
+    {"title": "The Suites", "time": "16:30", "nav": "Suites", "detail": "A breeze lifts the linen curtains. From the bed, you can see the whole bay.", "wide": "suite-wide.webp", "phone": "suite-phone.webp", "accent": "#ffcdab"},
+    {"title": "Courtyard Pool", "time": "18:00", "nav": "Pool", "detail": "Swim the length of the courtyard as the last of the sun slips down the walls.", "wide": "pool-wide.webp", "phone": "pool-phone.webp", "accent": "#afebdd", "water": true},
+    {"title": "Evening Bar", "time": "20:30", "nav": "Bar", "detail": "Bitter orange, a twist of rosemary and a seat at the curve of the bar.", "wide": "bar-wide.webp", "phone": "bar-phone.webp", "accent": "#ffbd76"}
+  ]
+}

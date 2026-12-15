@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Plush Mascot Launch</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ffe9dc; }
+      #root {
+        --acc: var(--accent, #ff5c8a); --ink: #3a2342;
+        position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #ffe9dc; color: var(--ink);
+        font-family: "Poppins", sans-serif;
+      }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      svg.full { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+      .hl { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -.04em; line-height: 1; color: var(--ink); }
+      .hl .w { display: inline-block; }
+      .hl .a { color: var(--acc); font-style: italic; position: relative; margin-right: .1em; }
+      #grain { position: absolute; inset: 0; z-index: 80; pointer-events: none; mix-blend-mode: soft-light; opacity: .35; }
+
+      #s1 { z-index: 1; background: radial-gradient(90% 80% at 50% 30%, #fff4ea 0%, #ffe3d3 55%, #f4d2ee 100%); }
+      #s1-h1 { top: 70px; font-size: 176px; }
+      #s1-h2 { top: 250px; font-size: 176px; }
+      #s1-tag { position: absolute; left: 50%; top: 26px; transform: translateX(-50%); padding: 8px 26px; border-radius: 999px; background: #fff; font: 700 28px "Poppins"; color: var(--acc);
+        box-shadow: 0 6px 18px rgba(120,60,100,.15); white-space: nowrap; }
+
+      #s2 { z-index: 2; background: radial-gradient(100% 90% at 50% 40%, #f3ecff 0%, #e6dcff 60%, #d9cdfb 100%); }
+      .bub { position: absolute; max-width: 960px; padding: 26px 40px 30px; border-radius: 46px; background: #fff; font: 600 42px/1.25 "Poppins";
+        box-shadow: 0 16px 34px rgba(80,50,140,.16), inset 0 -6px 0 rgba(80,50,140,.06); opacity: 0; }
+      .bub small { display: block; font: 700 26px "Poppins"; margin-bottom: 4px; opacity: .8; }
+      .bub.l { border-bottom-left-radius: 12px; } .bub.r { border-bottom-right-radius: 12px; text-align: left; }
+      #m1 { left: 560px; top: 120px; } #m2 { right: 520px; top: 300px; } #m3 { left: 560px; top: 500px; } #m4 { right: 520px; top: 690px; }
+      #m1 small { color: #e0507c; } #m3 small { color: #c58a12; } #m2 small, #m4 small { color: #22927f; }
+      .typing { position: absolute; padding: 20px 30px; border-radius: 40px; background: #fff; display: flex; gap: 10px; opacity: 0; box-shadow: 0 10px 24px rgba(80,50,140,.14); }
+      .typing i { width: 16px; height: 16px; border-radius: 50%; background: #b9a8e0; display: block; }
+
+      #s3 { z-index: 3; background: radial-gradient(100% 90% at 50% 40%, #eafaf5 0%, #d3f2ea 60%, #bfe9de 100%); }
+      #s3-h { position: absolute; left: 0; right: 0; top: 60px; text-align: center; font: 800 92px/1 "Poppins"; letter-spacing: -.035em; }
+      .pc { position: absolute; top: 210px; width: 430px; height: 400px; border-radius: 40px; background: #fff; box-shadow: 0 24px 50px rgba(30,90,80,.18), inset 0 -8px 0 rgba(30,90,80,.06); padding: 28px 30px; }
+      .pc h4 { font: 800 44px/1.05 "Poppins"; letter-spacing: -.02em; }
+      .pc p { font: 500 28px/1.25 "Poppins"; color: #6d5a75; margin-top: 6px; }
+      .pc svg { position: absolute; left: 30px; bottom: 26px; width: 370px; height: 180px; }
+      #pc1 { left: 225px; } #pc2 { left: 745px; } #pc3 { left: 1265px; }
+
+      #wipe { position: absolute; inset: 0; z-index: 50; pointer-events: none; }
+
+      #s4 { z-index: 4; background: radial-gradient(90% 80% at 50% 40%, #fff1f5 0%, #ffd6e3 60%, #ffc0d4 100%); }
+      #s4-name { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 800 230px/1 "Poppins"; letter-spacing: -.05em; color: var(--ink); }
+      #s4-name .o { display: inline-block; }
+      #s4-line { position: absolute; left: 0; right: 0; top: 410px; text-align: center; font: 600 50px "Poppins"; color: #6d4a6e; }
+      #s4-btn { position: absolute; left: 50%; top: 505px; transform: translateX(-50%); padding: 22px 54px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 36px "Poppins"; white-space: nowrap;
+        box-shadow: 0 12px 0 rgba(58,35,66,.18); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="plush-mascot-launch" data-start="0" data-duration="16.5" data-width="1920" data-height="1080"
+      data-composition-variables='[
+        {"id":"brand","type":"string","label":"Brand name","default":"Nooks"},
+        {"id":"tag","type":"string","label":"Cover tag","default":"New · the family planner"},
+        {"id":"head1","type":"string","label":"Headline line 1","default":"Plans that"},
+        {"id":"head2","type":"string","label":"Headline line 2 (*accent*)","default":"*hug* back."},
+        {"id":"chat","type":"string","label":"4 chat lines (speaker|text)","default":"Bun|Who’s picking up Milo today?\nToto|Me! It’s already on the plan.\nPip|And I booked the dentist for Friday.\nToto|Nooks remembers, so we don’t have to."},
+        {"id":"cardsTitle","type":"string","label":"Cards headline","default":"Everything the house needs"},
+        {"id":"cards","type":"string","label":"3 product cards (title|line)","default":"Shared calendar|Everyone’s week in one view\nChore wheel|Fair turns, zero arguments\nGrocery list|Add it once, shop together"},
+        {"id":"endLine","type":"string","label":"End line","default":"The family planner that hugs back."},
+        {"id":"cta","type":"string","label":"End button","default":"Free on iOS and Android"},
+        {"id":"accent","type":"color","label":"Accent","default":"#ff5c8a"}
+      ]'>
+
+      <svg width="0" height="0" style="position:absolute">
+        <defs>
+          <filter id="fabric" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="4" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="d" />
+            <feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .1  0 0 0 0 .2  0 0 0 .55 -.18" result="sp" />
+            <feComposite in="sp" in2="d" operator="in" result="tex" />
+            <feMerge><feMergeNode in="d" /><feMergeNode in="tex" /></feMerge>
+          </filter>
+          <filter id="blur6" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+          <filter id="blur14" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+          <filter id="blur40" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40" /></filter>
+          <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2" /><feColorMatrix type="saturate" values="0" /></filter>
+          <radialGradient id="rim" cx=".45" cy=".38" r=".62"><stop offset=".62" stop-color="#3a1840" stop-opacity="0" /><stop offset="1" stop-color="#3a1840" stop-opacity=".28" /></radialGradient>
+        </defs>
+      </svg>
+
+      <div id="s1" class="scene clip" data-start="0" data-duration="4.6" data-track-index="1">
+        <svg class="full" id="s1-bg" viewBox="0 0 1920 1080"></svg>
+        <div id="s1-tag" data-var-text="tag">New · the family planner</div>
+        <div class="hl" id="s1-h1"></div>
+        <div class="hl" id="s1-h2"></div>
+        <svg class="full" id="s1-fg" viewBox="0 0 1920 1080"></svg>
+      </div>
+
+      <div id="s2" class="scene clip" data-start="4.2" data-duration="4.4" data-track-index="2">
+        <svg class="full" id="s2-svg" viewBox="0 0 1920 1080"></svg>
+        <div class="bub l" id="m1"><small></small><span></span></div>
+        <div class="bub r" id="m2"><small></small><span></span></div>
+        <div class="bub l" id="m3"><small></small><span></span></div>
+        <div class="bub r" id="m4"><small></small><span></span></div>
+        <div class="typing" id="ty1" style="left:560px;top:150px"><i></i><i></i><i></i></div>
+        <div class="typing" id="ty2" style="right:560px;top:330px"><i></i><i></i><i></i></div>
+      </div>
+
+      <div id="s3" class="scene clip" data-start="8.4" data-duration="4.4" data-track-index="1">
+        <svg class="full" id="s3-bg" viewBox="0 0 1920 1080"></svg>
+        <div id="s3-h" data-var-text="cardsTitle">Everything the house needs</div>
+        <div class="pc" id="pc1"><h4></h4><p></p><svg viewBox="0 0 370 180"></svg></div>
+        <div class="pc" id="pc2"><h4></h4><p></p><svg viewBox="0 0 370 180"></svg></div>
+        <div class="pc" id="pc3"><h4></h4><p></p><svg viewBox="0 0 370 180"></svg></div>
+        <svg class="full" id="s3-fg" viewBox="0 0 1920 1080"></svg>
+      </div>
+
+      <div id="wipe" class="clip" data-start="8.0" data-duration="1.0" data-track-index="3"><svg class="full" viewBox="0 0 1920 1080"><circle id="wc" cx="960" cy="1180" r="10" fill="#bfe9de" /><circle id="wc2" cx="960" cy="1180" r="10" fill="#7fd6c8" /></svg></div>
+
+      <div id="s4" class="scene clip" data-start="12.5" data-duration="4.0" data-track-index="2">
+        <svg class="full" id="s4-bg" viewBox="0 0 1920 1080"></svg>
+        <div id="s4-name"></div>
+        <div id="s4-line" data-var-text="endLine">The family planner that hugs back.</div>
+        <div id="s4-btn" data-var-text="cta">Free on iOS and Android</div>
+        <svg class="full" id="s4-fg" viewBox="0 0 1920 1080"></svg>
+      </div>
+
+      <svg id="grain" class="clip" data-start="0" data-duration="16.5" data-track-index="4" viewBox="0 0 1920 1080"><rect width="1920" height="1080" filter="url(#noise)" /></svg>
+
+      <script>
+        (function () {
+          window.__timelines = window.__timelines || {};
+          var V = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+          function v(id, d) { return V[id] === undefined || V[id] === "" ? d : V[id]; }
+          var $ = function (s) { return document.querySelector(s); };
+          document.getElementById("root").style.setProperty("--accent", v("accent", "#ff5c8a"));
+          function words(el, text) {
+            var a = false;
+            el.innerHTML = String(text).split(" ").map(function (w) {
+              var o = w.charAt(0) === "*", c = w.charAt(w.length - 1) === "*"; w = w.replace(/\*/g, ""); if (o) a = true;
+              var h = '<span class="w' + (a ? " a" : "") + '">' + w + "</span>"; if (c) a = false; return h; }).join(" ");
+          }
+
+          // ---------- plush mascots ----------
+          var MS = {
+            bun: { c: "#ffadc4", lt: "#ffe6ee", dk: "#e2789a", in: "#ff8fb0", kind: "bunny" },
+            toto: { c: "#7fd6c8", lt: "#d4f7ef", dk: "#3da496", in: "#4fb3a6", kind: "bear" },
+            pip: { c: "#ffd56a", lt: "#fff3c4", dk: "#e3a73a", in: "#ff9a3a", kind: "chick" }
+          };
+          function grads(id, o) {
+            return '<radialGradient id="gb-' + id + '" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="' + o.lt + '"/><stop offset=".5" stop-color="' + o.c + '"/><stop offset="1" stop-color="' + o.dk + '"/></radialGradient>' +
+              '<radialGradient id="gl-' + id + '" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="' + o.lt + '" stop-opacity=".6"/></radialGradient>';
+          }
+          function plush(id, key, pose) {
+            var o = MS[key], g = "url(#gb-" + id + ")", ink = "#2a1f2e", seam = o.dk;
+            var ears = "";
+            if (o.kind === "bunny") ears =
+              '<g id="' + id + '-ears"><g transform="rotate(-14 130 110)"><ellipse cx="130" cy="30" rx="40" ry="104" fill="' + g + '"/><ellipse cx="130" cy="38" rx="20" ry="74" fill="' + o.in + '" opacity=".55"/><ellipse cx="130" cy="30" rx="34" ry="96" fill="none" stroke="' + seam + '" stroke-width="3" stroke-dasharray="9 7" opacity=".7"/></g>' +
+              '<g transform="rotate(16 232 110)"><ellipse cx="232" cy="30" rx="40" ry="104" fill="' + g + '"/><ellipse cx="232" cy="38" rx="20" ry="74" fill="' + o.in + '" opacity=".55"/><ellipse cx="232" cy="30" rx="34" ry="96" fill="none" stroke="' + seam + '" stroke-width="3" stroke-dasharray="9 7" opacity=".7"/></g></g>';
+            if (o.kind === "bear") ears =
+              '<g id="' + id + '-ears"><circle cx="82" cy="108" r="50" fill="' + g + '"/><circle cx="82" cy="108" r="26" fill="' + o.in + '" opacity=".6"/><circle cx="278" cy="108" r="50" fill="' + g + '"/><circle cx="278" cy="108" r="26" fill="' + o.in + '" opacity=".6"/>' +
+              '<circle cx="82" cy="108" r="42" fill="none" stroke="' + seam + '" stroke-width="3" stroke-dasharray="9 7" opacity=".6"/><circle cx="278" cy="108" r="42" fill="none" stroke="' + seam + '" stroke-width="3" stroke-dasharray="9 7" opacity=".6"/></g>';
+            if (o.kind === "chick") ears =
+              '<g id="' + id + '-ears"><path d="M180 84 C160 40 170 10 190 2 C186 30 196 50 182 84Z" fill="' + g + '"/><path d="M182 84 C200 44 226 34 244 40 C222 52 206 66 190 88Z" fill="' + g + '"/><path d="M178 86 C150 56 128 52 116 60 C140 66 156 76 172 92Z" fill="' + g + '"/></g>';
+            var arms = pose === "up"
+              ? '<g id="' + id + '-armL"><ellipse cx="44" cy="150" rx="30" ry="62" fill="' + g + '" transform="rotate(-18 44 190)"/><ellipse cx="36" cy="100" rx="22" ry="16" fill="' + o.lt + '" opacity=".7"/></g>' +
+                '<g id="' + id + '-armR"><ellipse cx="316" cy="150" rx="30" ry="62" fill="' + g + '" transform="rotate(18 316 190)"/><ellipse cx="324" cy="100" rx="22" ry="16" fill="' + o.lt + '" opacity=".7"/></g>'
+              : '<g id="' + id + '-armL"><ellipse cx="46" cy="268" rx="30" ry="56" fill="' + g + '" transform="rotate(28 46 268)"/></g>' +
+                '<g id="' + id + '-armR"><ellipse cx="314" cy="268" rx="30" ry="56" fill="' + g + '" transform="rotate(-28 314 268)"/></g>';
+            var body = "M180 76 C284 76 334 176 334 264 C334 352 274 398 180 398 C86 398 26 352 26 264 C26 176 76 76 180 76Z";
+            var face = o.kind === "chick"
+              ? '<path d="M164 232 L180 222 L196 232 L180 250Z" fill="#ff9a3a"/><path d="M164 232 L196 232 L180 250Z" fill="#e07a20"/>'
+              : '<g id="' + id + '-mouth"><path d="M164 234 q8 10 16 0 q8 10 16 0" fill="none" stroke="' + ink + '" stroke-width="4.5" stroke-linecap="round"/></g>';
+            return '<g id="' + id + '">' +
+              '<ellipse class="shd" cx="180" cy="402" rx="150" ry="20" fill="#5a2a5a" opacity=".28" filter="url(#blur6)"/>' +
+              '<g id="' + id + '-b"><g filter="url(#fabric)">' + ears +
+              '<path d="' + body + '" fill="' + g + '"/>' +
+              '<ellipse cx="180" cy="314" rx="98" ry="74" fill="url(#gl-' + id + ')" opacity=".75"/>' +
+              '<ellipse cx="180" cy="314" rx="98" ry="74" fill="none" stroke="' + seam + '" stroke-width="3.5" stroke-dasharray="10 8" opacity=".7"/>' +
+              '<path d="M180 80 C186 120 186 150 180 178" fill="none" stroke="' + seam + '" stroke-width="3.5" stroke-dasharray="10 8" opacity=".7"/>' +
+              '<path d="' + body + '" fill="url(#rim)"/>' + arms +
+              '<ellipse cx="118" cy="388" rx="48" ry="24" fill="' + g + '"/><ellipse cx="242" cy="388" rx="48" ry="24" fill="' + g + '"/>' +
+              '<ellipse cx="118" cy="392" rx="22" ry="11" fill="' + o.in + '" opacity=".45"/><ellipse cx="242" cy="392" rx="22" ry="11" fill="' + o.in + '" opacity=".45"/>' +
+              '<g transform="rotate(12 324 318)"><rect x="312" y="300" width="30" height="40" rx="4" fill="#fff"/><rect x="316" y="304" width="22" height="32" rx="2" fill="none" stroke="' + seam + '" stroke-width="2" stroke-dasharray="4 3"/></g>' +
+              "</g>" +
+              '<ellipse cx="124" cy="140" rx="54" ry="30" fill="#fff" opacity=".5" filter="url(#blur14)"/>' +
+              '<g id="' + id + '-eyes"><ellipse cx="136" cy="198" rx="18" ry="22" fill="' + ink + '"/><ellipse cx="224" cy="198" rx="18" ry="22" fill="' + ink + '"/>' +
+              '<circle cx="142" cy="190" r="6.5" fill="#fff"/><circle cx="230" cy="190" r="6.5" fill="#fff"/><circle cx="131" cy="206" r="3" fill="#fff" opacity=".8"/><circle cx="219" cy="206" r="3" fill="#fff" opacity=".8"/></g>' +
+              '<ellipse cx="98" cy="236" rx="24" ry="14" fill="#ff6f96" opacity=".45" filter="url(#blur6)"/><ellipse cx="262" cy="236" rx="24" ry="14" fill="#ff6f96" opacity=".45" filter="url(#blur6)"/>' +
+              face + "</g></g>";
+          }
+          function stage(c1, c2) {
+            return '<ellipse cx="960" cy="1160" rx="1300" ry="260" fill="' + c1 + '"/><ellipse cx="960" cy="1150" rx="1100" ry="220" fill="' + c2 + '" opacity=".6"/>';
+          }
+          function blobs(cols) {
+            var s = '<g filter="url(#blur40)" opacity=".7">'; var P = [[230, 220, 190], [1700, 260, 220], [1500, 820, 160], [300, 820, 150], [960, 560, 240]];
+            P.forEach(function (p, i) { s += '<circle class="blob" cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="' + cols[i % cols.length] + '"/>'; }); return s + "</g>";
+          }
+          function felt(n, cols, y0, y1) {
+            var s = "", seed = 5; function r() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+            for (var i = 0; i < n; i++) { var x = 80 + r() * 1760, y = y0 + r() * (y1 - y0); s += '<circle class="dot" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="' + (8 + r() * 10).toFixed(0) + '" fill="' + cols[i % cols.length] + '" filter="url(#fabric)"/>'; }
+            return s;
+          }
+          var G = "<defs>" + ["bun", "toto", "pip"].map(function (k) { return grads(k + "1", MS[k]) + grads(k + "2", MS[k]) + grads(k + "3", MS[k]) + grads(k + "4", MS[k]); }).join("") + "</defs>";
+
+          // S1
+          $("#s1-bg").innerHTML = G + blobs(["#ffc4d8", "#d9c9ff", "#ffd9a8"]) + felt(14, ["#ff9fbd", "#8fdccf", "#ffd56a", "#b9a3ff"], 120, 560) + stage("#f6c9de", "#fde3ee");
+          $("#s1-fg").innerHTML =
+            '<g transform="translate(470 535) scale(1.12)"><g id="w-bun1">' + plush("bun1", "bun") + "</g></g>" +
+            '<g transform="translate(1050 535) scale(1.12)"><g id="w-toto1">' + plush("toto1", "toto") + "</g></g>" +
+            '<g transform="translate(790 650) scale(.92)"><g id="w-pip1">' + plush("pip1", "pip") + "</g></g>";
+          words($("#s1-h1"), v("head1", "Plans that")); words($("#s1-h2"), v("head2", "*hug* back."));
+
+          // S2
+          $("#s2-svg").innerHTML = G + blobs(["#cdb8ff", "#ffc4e0", "#b8f0e4"]) + stage("#cbbcf5", "#ece5ff") +
+            '<g transform="translate(70 620) scale(1.0)"><g id="w-bun2">' + plush("bun2", "bun") + "</g></g>" +
+            '<g transform="translate(250 760) scale(.72)"><g id="w-pip2">' + plush("pip2", "pip") + "</g></g>" +
+            '<g transform="translate(1490 620) scale(1.0)"><g id="w-toto2">' + plush("toto2", "toto") + "</g></g>";
+          var chat = String(v("chat", "Bun|Who’s picking up Milo today?\nToto|Me! It’s already on the plan.\nPip|And I booked the dentist for Friday.\nToto|Nooks remembers, so we don’t have to.")).split("\n");
+          for (var i = 0; i < 4; i++) { var p = (chat[i] || "").split("|"); $("#m" + (i + 1) + " small").textContent = p[0] || ""; $("#m" + (i + 1) + " span").textContent = p[1] || ""; }
+
+          // S3
+          $("#s3-bg").innerHTML = G + blobs(["#a8ece0", "#ffe0a8", "#ffc4d8"]) + felt(10, ["#ff9fbd", "#ffd56a", "#b9a3ff"], 120, 300) + stage("#9fdccd", "#d6f5ee");
+          $("#s3-fg").innerHTML =
+            '<g transform="translate(260 625) scale(1.0)"><g id="w-bun3">' + plush("bun3", "bun", "up") + "</g></g>" +
+            '<g transform="translate(780 625) scale(1.0)"><g id="w-toto3">' + plush("toto3", "toto", "up") + "</g></g>" +
+            '<g transform="translate(1300 625) scale(1.0)"><g id="w-pip3">' + plush("pip3", "pip", "up") + "</g></g>";
+          var cards = String(v("cards", "Shared calendar|Everyone’s week in one view\nChore wheel|Fair turns, zero arguments\nGrocery list|Add it once, shop together")).split("\n");
+          var A = "var(--acc)";
+          var minis = [
+            (function () { var s = '<rect x="0" y="0" width="370" height="180" rx="22" fill="#f7f1fb"/>'; var cols = ["#ff9fbd", "#7fd6c8", "#ffd56a", "#b9a3ff"];
+              for (var r = 0; r < 3; r++) for (var c = 0; c < 7; c++) { var x = 16 + c * 50, y = 16 + r * 54; s += '<rect x="' + x + '" y="' + y + '" width="42" height="44" rx="10" fill="#fff"/>'; if ((r * 7 + c) % 3 === 1) s += '<rect x="' + (x + 6) + '" y="' + (y + 26) + '" width="30" height="10" rx="5" fill="' + cols[(r + c) % 4] + '"/>'; }
+              return s + '<rect x="166" y="70" width="42" height="44" rx="10" fill="none" stroke="' + A + '" stroke-width="4"/>'; })(),
+            (function () { var s = '<rect x="0" y="0" width="370" height="180" rx="22" fill="#f7f1fb"/><g id="wheel" transform="translate(96 90)">'; var cols = ["#ff9fbd", "#7fd6c8", "#ffd56a", "#b9a3ff", "#ffb38a", "#9fd0ff"];
+              for (var k = 0; k < 6; k++) { var a0 = k / 6 * Math.PI * 2, a1 = (k + 1) / 6 * Math.PI * 2; s += '<path d="M0 0 L' + (Math.cos(a0) * 72).toFixed(1) + " " + (Math.sin(a0) * 72).toFixed(1) + " A72 72 0 0 1 " + (Math.cos(a1) * 72).toFixed(1) + " " + (Math.sin(a1) * 72).toFixed(1) + 'Z" fill="' + cols[k] + '"/>'; }
+              s += '<circle r="16" fill="#fff"/></g><path d="M96 4 l-10 -0 l10 20 l10 -20Z" fill="#3a2342"/>';
+              ["Dishes · Bun", "Laundry · Toto", "Plants · Pip"].forEach(function (t, j) { s += '<rect x="196" y="' + (28 + j * 46) + '" width="156" height="34" rx="17" fill="#fff"/><circle cx="214" cy="' + (45 + j * 46) + '" r="8" fill="' + cols[j] + '"/><text x="228" y="' + (52 + j * 46) + '" font-family="Poppins" font-weight="600" font-size="17" fill="#3a2342">' + t + "</text>"; });
+              return s; })(),
+            (function () { var s = '<rect x="0" y="0" width="370" height="180" rx="22" fill="#f7f1fb"/>';
+              ["Oat milk", "Bananas", "Pasta night"].forEach(function (t, j) { var y = 18 + j * 54; s += '<rect x="16" y="' + y + '" width="338" height="44" rx="14" fill="#fff"/><rect class="cbx" x="30" y="' + (y + 10) + '" width="24" height="24" rx="7" fill="' + (j < 2 ? "#7fd6c8" : "#fff") + '" stroke="#7fd6c8" stroke-width="3"/>' +
+                (j < 2 ? '<path d="M35 ' + (y + 22) + " l5 5 l9 -10" + '" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>' : "") + '<text x="68" y="' + (y + 30) + '" font-family="Poppins" font-weight="600" font-size="22" fill="#3a2342"' + (j < 2 ? ' opacity=".5" text-decoration="line-through"' : "") + ">" + t + "</text>"; });
+              return s; })()
+          ];
+          for (i = 0; i < 3; i++) { var q = (cards[i] || "").split("|"); $("#pc" + (i + 1) + " h4").textContent = q[0] || ""; $("#pc" + (i + 1) + " p").textContent = q[1] || ""; $("#pc" + (i + 1) + " svg").innerHTML = minis[i]; }
+
+          // S4
+          $("#s4-bg").innerHTML = G + blobs(["#ffb3cb", "#ffd9a8", "#d9c9ff"]) + felt(16, ["#ff9fbd", "#8fdccf", "#ffd56a", "#b9a3ff"], 60, 640) + stage("#f7b3ca", "#ffd6e3");
+          $("#s4-fg").innerHTML =
+            '<g transform="translate(360 610) scale(.92)"><g id="w-bun4">' + plush("bun4", "bun") + "</g></g>" +
+            '<g transform="translate(1230 610) scale(.92)"><g id="w-toto4">' + plush("toto4", "toto") + "</g></g>" +
+            '<g transform="translate(810 680) scale(.78)"><g id="w-pip4">' + plush("pip4", "pip") + "</g></g>";
+          $("#s4-name").innerHTML = String(v("brand", "Nooks")).split("").map(function (c) { return '<span class="o">' + c + "</span>"; }).join("");
+
+          // ---------- timeline ----------
+          var tl = gsap.timeline({ paused: true });
+          var ST = {};
+          function st(sel, ox, oy) { var id = sel.replace("#", ""); if (!ST[id]) ST[id] = { y: 0, sx: 1, sy: 1, r: 0, ox: ox === undefined ? 180 : ox, oy: oy === undefined ? 400 : oy, el: document.getElementById(id) }; return ST[id]; }
+          function draw() { var o = this.targets()[0]; o.el.setAttribute("transform", "translate(0 " + o.y.toFixed(2) + ") translate(" + o.ox + " " + o.oy + ") rotate(" + o.r.toFixed(2) + ") scale(" + o.sx.toFixed(4) + " " + o.sy.toFixed(4) + ") translate(" + (-o.ox) + " " + (-o.oy) + ")"); }
+          function T(sel, vars, t, ox, oy) { vars.onUpdate = draw; tl.to(st(sel, ox, oy), vars, t); }
+          function F(sel, from, to, t, ox, oy) { to.onUpdate = draw; to.immediateRender = true; var o = st(sel, ox, oy); tl.fromTo(o, from, to, t); }
+          function hop(sel, t, h, n) { // squash & stretch hops
+            for (var k = 0; k < n; k++) {
+              var t0 = t + k * .5;
+              T(sel, { y: -h, sy: 1.06, sx: .95, duration: .22, ease: "power2.out" }, t0);
+              T(sel, { y: 0, sy: 1, sx: 1, duration: .2, ease: "power2.in" }, t0 + .22);
+              T(sel, { sy: .9, sx: 1.08, duration: .05 }, t0 + .42); T(sel, { sy: 1, sx: 1, duration: .1 }, t0 + .47);
+            }
+          }
+          function enter(sel, t) {
+            F(sel, { y: 700, sy: 1.25, sx: .85 }, { y: 0, sy: 1, sx: 1, duration: .55, ease: "power3.out" }, t);
+            T(sel, { sy: .86, sx: 1.12, duration: .1, ease: "power1.out" }, t + .5);
+            T(sel, { sy: 1, sx: 1, duration: .5, ease: "elastic.out(1.2,.4)" }, t + .6);
+          }
+          function blink(id, t) { T("#" + id + "-eyes", { sy: .1, duration: .07, yoyo: true, repeat: 1 }, t, 180, 198); }
+          // S1
+          tl.from(".blob", { scale: .6, opacity: 0, transformOrigin: "50% 50%", duration: 1.2, ease: "power2.out" }, 0)
+            .from("#s1-bg .dot", { scale: 0, transformOrigin: "50% 50%", duration: .4, ease: "back.out(3)", stagger: .04 }, .3)
+            .from("#s1-tag", { y: -40, opacity: 0, duration: .5, ease: "back.out(2)" }, .2)
+            .from("#s1-h1 .w", { y: 160, scale: .6, opacity: 0, duration: .7, ease: "back.out(1.8)", stagger: .1 }, .3)
+            .from("#s1-h2 .w", { y: 160, scale: .6, opacity: 0, duration: .7, ease: "back.out(1.8)", stagger: .1 }, .55);
+          enter("#w-bun1", .9); enter("#w-toto1", 1.1); enter("#w-pip1", 1.3);
+          hop("#w-pip1", 2.3, 40, 2); blink("bun1", 2.6); blink("toto1", 3.3);
+          T("#bun1-ears", { r: -6, duration: .4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 1.8, 180, 130);
+          T("#w-toto1", { r: 4, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.0);
+          // S1 -> S2 push
+          tl.to("#s1", { x: -1920, duration: .6, ease: "power3.inOut" }, 4.0)
+            .fromTo("#s2", { x: 1920 }, { x: 0, duration: .6, ease: "power3.inOut" }, 4.0);
+          // S2 chat
+          ["#w-bun2", "#w-pip2", "#w-toto2"].forEach(function (m, j) { F(m, { y: 300 }, { y: 0, duration: .6, ease: "back.out(1.6)" }, 4.4 + j * .1); });
+          [[ "#ty1", 4.9, "#m1", 5.3, "#w-bun2" ], [ "#ty2", 5.8, "#m2", 6.1, "#w-toto2" ], [ null, 0, "#m3", 6.8, "#w-pip2" ], [ null, 0, "#m4", 7.45, "#w-toto2" ]].forEach(function (c) {
+            if (c[0]) { tl.to(c[0], { opacity: 1, duration: .15 }, c[1]).to(c[0] + " i", { y: -8, duration: .15, yoyo: true, repeat: 1, stagger: .08 }, c[1] + .05).to(c[0], { opacity: 0, duration: .1 }, c[3] - .05); }
+            tl.fromTo(c[2], { opacity: 0, scale: .6, y: 30 }, { opacity: 1, scale: 1, y: 0, transformOrigin: c[2] === "#m2" || c[2] === "#m4" ? "100% 100%" : "0% 100%", duration: .45, ease: "back.out(2.2)", immediateRender: false }, c[3]);
+            T(c[4], { y: -40, sy: 1.06, duration: .18, ease: "power2.out", yoyo: true, repeat: 1 }, c[3]);
+          });
+          blink("toto2", 5.0); blink("bun2", 6.5);
+          tl.to("#m1, #m2, #m3, #m4", { y: "-=8", duration: .9, ease: "sine.inOut", yoyo: true, repeat: 1 }, 7.9);
+          // blob wipe S2 -> S3
+          tl.to("#wc2", { attr: { r: 1500 }, duration: .55, ease: "power2.in" }, 8.0)
+            .to("#wc", { attr: { r: 1500 }, duration: .55, ease: "power2.in" }, 8.12)
+            .to("#wipe", { opacity: 0, duration: .3 }, 8.7);
+          // S3 cards
+          tl.from("#s3-h", { y: -60, opacity: 0, duration: .6, ease: "back.out(2)" }, 8.6)
+;
+          ["#w-bun3", "#w-toto3", "#w-pip3"].forEach(function (m, j) { F(m, { y: 420 }, { y: 0, duration: .6, ease: "back.out(1.5)" }, 8.55 + j * .12); });
+          [["#pc1", "#w-bun3", 9.0], ["#pc2", "#w-toto3", 9.35], ["#pc3", "#w-pip3", 9.7]].forEach(function (c, j) {
+            tl.fromTo(c[0], { y: 520, rotation: j === 1 ? 0 : (j ? 6 : -6), opacity: 0 }, { y: 0, rotation: j === 1 ? 0 : (j ? 2 : -2), opacity: 1, duration: .65, ease: "back.out(1.6)", immediateRender: true }, c[2])
+              .to(c[0], { y: -14, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 3 }, c[2] + .8 + j * .1)
+;
+            T(c[1], { y: -14, duration: .5, ease: "sine.inOut", yoyo: true, repeat: 3 }, c[2] + .8 + j * .1);
+          });
+          tl.to("#wheel", { rotation: 300, svgOrigin: "96 90", duration: 2.2, ease: "power3.out" }, 9.9);
+          blink("bun3", 10.6); blink("pip3", 11.1);
+          // S3 -> S4 zoom through
+          tl.to("#s3", { scale: 1.6, opacity: 0, transformOrigin: "50% 45%", duration: .5, ease: "power2.in" }, 12.3)
+            .fromTo("#s4", { scale: .85, opacity: 0 }, { scale: 1, opacity: 1, duration: .55, ease: "power3.out" }, 12.5);
+          // S4 end
+          tl.from("#s4-name .o", { y: -260, scaleY: 1.3, opacity: 0, duration: .6, ease: "back.out(2.4)", stagger: .07 }, 12.7)
+            .from("#s4-line", { y: 30, opacity: 0, duration: .5 }, 13.3)
+            .from("#s4-btn", { scale: .6, opacity: 0, duration: .5, ease: "back.out(2.4)" }, 13.6)
+            .from("#s4-bg .dot", { scale: 0, transformOrigin: "50% 50%", duration: .4, ease: "back.out(3)", stagger: .03 }, 12.8);
+          enter("#w-bun4", 13.0); enter("#w-pip4", 13.15); enter("#w-toto4", 13.3);
+          hop("#w-pip4", 14.4, 36, 3); blink("toto4", 14.6);
+          T("#w-bun4", { r: -5, duration: .45, ease: "sine.inOut", yoyo: true, repeat: 3 }, 14.3);
+          T("#w-toto4", { r: 5, duration: .45, ease: "sine.inOut", yoyo: true, repeat: 3 }, 14.4);
+          tl.to("#s4-name .o", { y: -16, duration: .25, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: .06 }, 15.2);
+          if (tl.duration() < 16.5) tl.to({}, { duration: 16.5 - tl.duration() });
+          window.__timelines["plush-mascot-launch"] = tl;
+        })();
+      </script>
+    </div>
+  </body>
+</html>

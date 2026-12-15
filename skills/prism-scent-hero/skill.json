@@ -1,0 +1,195 @@
+{
+  "slug": "prism-scent-hero",
+  "category": "work",
+  "kind": "generator",
+  "tier": "free",
+  "name_en": "Prism Scent Hero",
+  "name_zh": "棱镜香水首屏",
+  "summary_en": "A draggable crystal bottle casts a moving spectrum across a three-scent perfume collection.",
+  "summary_zh": "拖动水晶瓶，墙上的彩虹随切面移动。点选三款香水，瓶中颜色从底部升起。",
+  "tagline_en": "Turn the glass. Follow the light.",
+  "tagline_zh": "转动瓶身，看光谱换香。",
+  "description_en": "Give each of three perfumes a name, a colour and a story. The page prints the house name on a cut-glass flacon and sets the scent beside it in large serif type. Top, heart and base notes stay in view. Discover opens a short portrait of the perfume.\n\nDrag the bottle to steer the spectrum. Choose the next scent and the glass makes a half-turn as fresh colour rises through the liquid. Light sweeps across the wall and leaves behind the new palette.\n\nThe example is one offline HTML file. It includes the type, 3D scene and interaction code. A seven-second film and four gallery images show the layout on desktop and phone.",
+  "description_zh": "为三款香水填入名字、配色和故事。品牌名随瓶身转动，左侧大字呈现香名，下方列出前调、中调和后调。点击 Discover 可以读到每款香气的来历。\n\n拖动瓶身，光谱随着玻璃切面偏转。选择下一款时，瓶子转过半圈，新颜色从瓶底升起，墙面也随光带染上新的色调。\n\n字体、三维场景和交互都在一个离线 HTML 文件里。随附七秒预览和四张桌面与手机图集。",
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "en": "Build a launch page for our three eau de parfums.",
+      "zh": "给我们三款香水做一个新品首屏。"
+    },
+    {
+      "en": "Let visitors turn the glass bottle and move a rainbow across the wall.",
+      "zh": "我想让访客转动玻璃瓶，带着墙上的彩虹一起动。"
+    },
+    {
+      "en": "Show the top, heart and base notes beside each scent.",
+      "zh": "每款香水旁边都要能看到前中后调。"
+    },
+    {
+      "en": "Make a perfume catalogue I can open offline at a pop-up.",
+      "zh": "给快闪店做一个离线也能打开的香水目录。"
+    }
+  ],
+  "roles": [
+    {
+      "en": "Perfumer",
+      "zh": "调香师"
+    },
+    {
+      "en": "Brand designer",
+      "zh": "品牌设计师"
+    },
+    {
+      "en": "Creative director",
+      "zh": "创意总监"
+    },
+    {
+      "en": "Front-end developer",
+      "zh": "前端开发者"
+    }
+  ],
+  "for_who": [
+    "Independent fragrance houses launching three scents",
+    "Art directors presenting colour and scent studies",
+    "Teams preparing an offline boutique demo"
+  ],
+  "not_for": [
+    "Stores requiring checkout or inventory management",
+    "Campaigns that need an exact replica of a specific manufactured bottle",
+    "Optical engineering or fluid simulation"
+  ],
+  "inputs": [
+    {
+      "name": "brand",
+      "en": "House name in Latin lettering",
+      "required": true,
+      "example": "Maison Verre"
+    },
+    {
+      "name": "scents",
+      "en": "Three split names, notes in top-to-base order, prices and stories",
+      "required": true,
+      "example": "Ambre Nuit / Bitter orange, Labdanum, Amber resin / $185"
+    },
+    {
+      "name": "palette",
+      "en": "Wall, type, accent and liquid hex colours per perfume",
+      "required": false,
+      "example": "#f2e5d2 / #2c1b11 / #894017 / #d67115"
+    },
+    {
+      "name": "volume",
+      "en": "Bottle size displayed beside Discover",
+      "required": false,
+      "example": "50 ml"
+    },
+    {
+      "name": "capture_script",
+      "en": "Two timed selections for the recorded preview",
+      "required": false,
+      "example": "[[1.5,1],[4,2]]"
+    }
+  ],
+  "outputs": [
+    "One responsive offline HTML page with embedded fonts and WebGL2 scene",
+    "Seven-second 1440×810 H.264 preview at 60 fps",
+    "Static and animated WebP covers, three desktop stills and one phone still"
+  ],
+  "requirements": {
+    "runtime": [
+      "node>=18",
+      "esbuild@0.24.2 (npm)",
+      "three@0.169.0 (npm)",
+      "python>=3.9"
+    ],
+    "browser": false,
+    "api_keys": [],
+    "cost": "Free to build and run. No API keys or paid media.",
+    "optional": "Full visual checks and recording use Playwright, Chrome or Chromium and Pillow. FFmpeg and img2webp encode the preview and loop."
+  },
+  "faq": [
+    {
+      "q_en": "What happens when I drag the glass?",
+      "q_zh": "拖动玻璃瓶会发生什么？",
+      "a_en": "The bottle rotates in 3D. Its angle steers the spectrum on the wall and its motion rocks the liquid edge.",
+      "a_zh": "瓶身在三维空间中转动，墙面光谱跟着偏转，液面也会轻晃。"
+    },
+    {
+      "q_en": "Can I use my own perfume names?",
+      "q_zh": "能换成自己的香名吗？",
+      "a_en": "Yes. Edit the three entries in the example JSON and rebuild. The bundled type supports Latin lettering.",
+      "a_zh": "可以，改示例 JSON 的三款香水再构建。内嵌字体支持拉丁字符。"
+    },
+    {
+      "q_en": "Does the page need a video connection?",
+      "q_zh": "页面播放需要联网吗？",
+      "a_en": "No. All of the glass and light are rendered locally. The MP4 is a separate demonstration.",
+      "a_zh": "不需要。玻璃与光效在本地实时绘制，MP4 单独用来预览。"
+    },
+    {
+      "q_en": "Is the rainbow physically measured?",
+      "q_zh": "彩虹是实测的折射效果吗？",
+      "a_en": "The shell uses physical transmission. A separate shader paints a stylised spectrum and responds to the angle of the bottle.",
+      "a_zh": "外壳使用物理透射材质，彩虹由独立着色器根据瓶身角度绘制，是风格化的模拟。"
+    },
+    {
+      "q_en": "How does it work on phones?",
+      "q_zh": "手机上如何操作？",
+      "a_en": "Drag above the scent names or tap the arrows. The text sits below the bottle. Reduced motion makes each selection immediate.",
+      "a_zh": "在香名上方拖动或轻点箭头，文案排在瓶子下方。开启减少动态效果后，选香会直接切换。"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "PROMPT.md",
+    "package.json",
+    "package-lock.json",
+    "src/page.html",
+    "src/app.js",
+    "src/studio.js",
+    "src/base.js",
+    "scripts/build.py",
+    "scripts/check.py",
+    "scripts/media.py",
+    "scripts/capture_pw.js",
+    "scripts/rules.json",
+    "examples/maison-verre.json",
+    "out/maison-verre/index.html",
+    "out/preview.mp4",
+    "cover.anim.webp",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE",
+    "CHECK.txt"
+  ],
+  "runs_on": [
+    "Claude Code",
+    "Claude.ai (code execution)",
+    "Codex CLI",
+    "Cursor",
+    "any agent with Node + Python"
+  ],
+  "cover": "cover.webp",
+  "gallery": [
+    "gallery/01.webp",
+    "gallery/02.webp",
+    "gallery/03.webp",
+    "gallery/04-phone.webp"
+  ],
+  "format": {
+    "width": 1440,
+    "height": 810,
+    "responsive_min_width": 390,
+    "preview_duration_s": 7
+  },
+  "tested": {
+    "date": "2026-12-12",
+    "command": "python3 scripts/check.py examples/maison-verre.json",
+    "result": "CHECK OK"
+  },
+  "license": "MIT",
+  "version": "1.0.0",
+  "updated": "2026-12-12"
+}

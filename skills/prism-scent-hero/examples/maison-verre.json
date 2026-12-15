@@ -1,0 +1,19 @@
+{
+  "brand":"Maison Verre", "lang":"en", "page_title":"Maison Verre — The Prism Collection",
+  "collection":"The Prism Collection", "kind":"Eau de Parfum", "edition":"Édition 01",
+  "tags":["Top","Heart","Base"], "volume":"50 ml", "cta":"Discover", "close":"Close",
+  "hint":"Drag to rotate", "prev":"Previous scent", "next":"Next scent", "index":"Fragrances",
+  "camera":{"fov":30,"pos":[0,0.68,9],"center":[0.56,0.5]},
+  "camera_mobile":{"fov":34,"pos":[0,0.75,15.2],"center":[0.5,0.275]},
+  "motion":{"intro":0.6,"turn":1.5,"idle":0.23,"frequency":1.35,"stiffness":120,"damping":18},
+  "capture_script":[[1.5,1],[4,2]],
+  "metal":"#efc27f","stopper":"#251d19","paper":"#fffaf2",
+  "scents":[
+    {"first":"Ambre","last":"Nuit","notes":["Bitter orange","Labdanum","Amber resin"],"price":"$185","bg":"#f2e5d2","ink":"#2c1b11","accent":"#894017","liquid":"#d67115",
+     "story":"A curl of orange peel falls on a hot stove. As the sparks fade, warm labdanum and amber linger in the wood of the room."},
+    {"first":"Iris","last":"Pâle","notes":["Pink pepper","Orris butter","White musk"],"price":"$195","bg":"#e8e3ef","ink":"#251d30","accent":"#65447d","liquid":"#9771be",
+     "story":"The cool side of a silk pillow. A flash of pink pepper wakes the powdery iris, then fades into the soft scent of clean skin."},
+    {"first":"Vétiver","last":"Clair","notes":["Green mandarin","Clary sage","Vetiver root"],"price":"$175","bg":"#e4ebd9","ink":"#182819","accent":"#365829","liquid":"#869b45",
+     "story":"Dawn in a citrus grove. Rub a leaf between your palms and breathe in the sharp green oil. Underfoot, wet roots hold the last of the rain."}
+  ]
+}

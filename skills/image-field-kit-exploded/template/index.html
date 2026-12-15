@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Field Kit Exploded</title><style>
+*{box-sizing:border-box}body{margin:0;background:#323336;font:500 20px Arial,sans-serif}.canvas{position:relative;width:var(--w);height:var(--h);background:var(--bg);color:var(--fg);overflow:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}.mast,.folio{position:absolute;left:4.3%;right:4.3%;display:flex;justify-content:space-between;z-index:2;font:700 21px ui-monospace,monospace;letter-spacing:.08em;padding:0 0 15px;border-bottom:1px solid var(--accent)}
+.mast{top:5%}.folio{bottom:4.5%;border:0;border-top:1px solid var(--accent);padding:15px 0 0}
+h1,p{margin:0}h1{font:500 106px/.93 Georgia,serif;letter-spacing:-.065em;text-wrap:balance}.tag{font:650 24px ui-monospace,monospace;color:var(--accent)}.frame{position:absolute;overflow:hidden}
+.portrait .frame{inset:12% 9% 16%}.portrait .full .frame{inset:9% 4.3% 17%}.portrait .full img{object-position:50% 38%}.portrait .studio img{object-position:50% 38%}.portrait h1{position:absolute;left:9%;right:6%;bottom:7.7%;font-size:76px}.portrait .tag{position:absolute;bottom:11%;right:8%;font-size:21px;color:var(--fg)}
+.portrait .folio{bottom:3.3%}
+.weather .frame{inset:20% 29% 14% 4.3%;border:1px solid #656b392d}.weather .frame img{object-fit:contain;mix-blend-mode:multiply}
+.weather .caption{position:absolute;left:73%;right:4.3%;top:30%;display:grid;gap:25px}.weather h1{font-size:78px}.weather p{font:500 26px/1.28 Georgia,serif}
+.weather .bar{position:absolute;top:14%;left:4.3%;font:600 33px ui-monospace;color:var(--accent)}
+.boards .frame{inset:16% 31% 13% 4.3%;border:1px solid #fff3}.boards img{object-fit:cover}.boards .caption{position:absolute;left:72%;right:4.3%;top:25%;display:grid;gap:23px}
+.boards h1{font-size:80px}.boards .cut{font-size:20px;padding-bottom:9px;border-bottom:1px solid #ffffff4a}.chips{display:flex;gap:13px}.chips span{width:35px;height:35px;border-radius:50%;background:var(--c);border:1px solid #fff5}
+.field .frame{left:5%;top:22%;width:59%;aspect-ratio:3/2;mix-blend-mode:multiply}.field img{object-fit:contain}.field h1{font-size:83px}.field .caption{position:absolute;left:68%;right:4.3%;top:16%;z-index:3;display:grid;gap:20px}
+.field ol{list-style:none;padding:0;margin:8px 0 0}.field li{font:21px ui-monospace;padding:6px 0;border-bottom:1px solid #28423350;color:var(--fg)}
+.field .leader{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply;pointer-events:none}
+.tools{position:fixed;right:9px;bottom:9px;display:flex;gap:5px;background:#121212;padding:6px;z-index:5;border-radius:100px}.tools a{display:block;border-radius:100px;min-width:29px;text-align:center;padding:6px 11px;color:#fff;text-decoration:none;font:600 14px Arial}.tools a[aria-current="true"]{background:#bbb;color:#141414}
+.export .tools{display:none}
+</style></head><body class="field" style="--bg:#ecece2;--fg:#24312b;--accent:#456d56;--w:1440px;--h:1080px">
+<main class="canvas" aria-label="Field Kit Exploded artwork"></main>
+<nav class="tools" aria-label="Variants"><a href="#v0" aria-label="Variant 1">01</a><a href="#v1" aria-label="Variant 2">02</a><a href="#v2" aria-label="Variant 3">03</a><a href="#v3" aria-label="Variant 4">04</a></nav>
+<script>const DATA={"name": "Field Kit Exploded", "type": "field", "imprint": "STUDIO EDITION", "set": [["Field Compass", "SPECIMEN / 01", "Hinged cover · Crystal · Needle · Dial · Shell", "Weathered brass / Slate", "assets/01.jpg"], ["Mechanical Pencil", "SPECIMEN / 02", "Push button · Spring · Clutch · Barrel · Nose", "Brushed alloy / Graphite", "assets/02.jpg"], ["Pocket Paint Tin", "SPECIMEN / 03", "Top shell · Hinge · Palette · Pigments · Base", "Painted steel / Ceramic", "assets/03.jpg"], ["LED Survey Light", "SPECIMEN / 04", "Loop · Shade · Diffuser · Board · Base", "Brass / Frosted acrylic", "assets/04.jpg"]]};
+
+const host=document.querySelector('.canvas'), type=DATA.type;
+window.VARIANTS=DATA.set;
+const E=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function draw(){
+ const fragment=location.hash, i=Math.min(3,Number(fragment.match(/^#v([0-3])$/)?.[1]||0));
+ const [title,tag,note,mode,asset]=window.VARIANTS[i];
+ host.className='canvas '+mode;
+ let photo='<figure class="frame" style="margin:0"><img src="'+E(asset)+'" alt="'+E(title)+'"></figure>';
+ const label='<span class="tag">'+E(tag)+'</span>', heading='<h1>'+E(title)+'</h1>';
+ const info='<header class="mast"><span>'+E(DATA.name)+'</span><span>0'+(i+1)+' / 04</span></header>';
+ const footer='<footer class="folio"><span>'+E(mode==='studio'||mode==='full'?note:mode)+'</span><span>'+E(DATA.imprint)+'</span></footer>';
+ let body='';
+ if(type==='portrait')body=heading+label;
+ if(type==='weather')body='<div class="bar">OBSERVATION / '+(i+1)+'</div><div class="caption">'+label+heading+'<p>'+E(note)+'</p></div>';
+ if(type==='boards')body='<div class="caption">'+label+heading+note.split(' · ').map(x=>'<div class="cut">'+E(x)+'</div>').join('')+'<div class="chips"><span style="--c:#151e30"></span><span style="--c:#4a668d"></span><span style="--c:#deb079"></span></div></div>';
+ if(type==='field'){
+
+   const callouts = [
+      [[62,15],[61,32],[61,49],[61,60],[58,80]],
+      [[52,8],[52,18],[52,30],[52,52],[52,82]],
+      [[69,16],[63,33],[68,45],[67,61],[64,80]],
+      [[49,11],[54,30],[57,51],[58,69],[60,85]]
+   ];
+   const paths = callouts[i].map(([x,y],j) =>
+      '<path d="M'+x+' '+y+'H78l5 2H87"/><circle cx="'+x+'" cy="'+y+'" r=".46" fill="currentColor"/>'+
+      '<text x="88.5" y="'+(y+3)+'" fill="currentColor" stroke="none" font-size="2.9">0'+(j+1)+'</text>'
+   ).join('');
+   photo=photo.replace('</figure>','<svg class="leader" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".18" aria-hidden="true">'+paths+'</svg></figure>');
+   body='<div class="caption">'+label+heading+'<ol>'+note.split(' · ').map((x,j)=>'<li>0'+(j+1)+' &nbsp; '+E(x)+'</li>').join('')+'</ol></div>';
+ }
+ host.innerHTML=info+photo+body+footer;
+ document.querySelectorAll('.tools a').forEach((a,n)=>a.setAttribute('aria-current',String(i===n)));
+
+}
+window.addEventListener('hashchange',draw);draw();
+</script></body></html>

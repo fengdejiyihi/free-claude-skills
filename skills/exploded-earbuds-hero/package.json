@@ -1,0 +1,1 @@
+{"name":"exploded-earbuds-hero","version":"1.0.0","private":true,"license":"MIT","dependencies":{"three":"0.169.0","esbuild":"0.24.2","@fontsource/inter":"5.2.5","@fontsource/dm-mono":"5.2.5"},"scripts":{"build":"python3 scripts/build.py examples/kestrel-audio.json out/kestrel-audio/index.html","check":"python3 scripts/check.py examples/kestrel-audio.json"}}

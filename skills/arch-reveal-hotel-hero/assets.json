@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "skill": "arch-reveal-hotel-hero",
+  "note": "Showcase assets are hosted on AI Relay. Before running this Skill, run scripts/fetch_assets.py if it exists; otherwise download every file below into this Skill folder at its path (skip files that already exist with the right sha256) and check each sha256. No key is needed.",
+  "base_url": "https://relay.dreamcavy.com",
+  "total_bytes": 1634050,
+  "files": [
+    {
+      "path": "assets/img/arrival-phone.webp",
+      "sha256": "cc5a90a892759ff3c9e95f36714b568a9337bd553f0ecdcba8937f3f1bdb76ac",
+      "bytes": 197568,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/cc5a90a892759ff3c9e95f36714b568a9337bd553f0ecdcba8937f3f1bdb76ac"
+    },
+    {
+      "path": "assets/img/arrival-wide.webp",
+      "sha256": "97666261591fa5fe5cf4ef893467b29de2408920e7d57b86312f488158f3c4a8",
+      "bytes": 195710,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/97666261591fa5fe5cf4ef893467b29de2408920e7d57b86312f488158f3c4a8"
+    },
+    {
+      "path": "assets/img/bar-phone.webp",
+      "sha256": "5f497555784b58b6664f4b3834375b564c05d27408f0e64bc486a200cfabf1da",
+      "bytes": 135808,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/5f497555784b58b6664f4b3834375b564c05d27408f0e64bc486a200cfabf1da"
+    },
+    {
+      "path": "assets/img/bar-wide.webp",
+      "sha256": "7a6d97fcddf3453eb7edadefd8820892ccecc3d55ece69bf87c2dccae3e055e3",
+      "bytes": 134900,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/7a6d97fcddf3453eb7edadefd8820892ccecc3d55ece69bf87c2dccae3e055e3"
+    },
+    {
+      "path": "assets/img/pool-phone.webp",
+      "sha256": "c3b90d8bba43168dee4d8f3c5f334ee7971df92ed8e065b801a369bf95f27263",
+      "bytes": 294660,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/c3b90d8bba43168dee4d8f3c5f334ee7971df92ed8e065b801a369bf95f27263"
+    },
+    {
+      "path": "assets/img/pool-wide.webp",
+      "sha256": "52aa49be0f1c12130aeb44a7c069b5642d8fcb26d017c7cf7f7cc787ce254493",
+      "bytes": 282844,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/52aa49be0f1c12130aeb44a7c069b5642d8fcb26d017c7cf7f7cc787ce254493"
+    },
+    {
+      "path": "assets/img/suite-phone.webp",
+      "sha256": "dcdac10616d664dae16d58be46cf33e743a406325a1a6d2d9dace6751a4a49e4",
+      "bytes": 189198,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/dcdac10616d664dae16d58be46cf33e743a406325a1a6d2d9dace6751a4a49e4"
+    },
+    {
+      "path": "assets/img/suite-wide.webp",
+      "sha256": "af0af1c86026c376b1a2f381c12f22be7ac3fb8601f9fec9ec80a7aa9e0123fa",
+      "bytes": 203362,
+      "url": "https://relay.dreamcavy.com/skills/arch-reveal-hotel-hero/assets/af0af1c86026c376b1a2f381c12f22be7ac3fb8601f9fec9ec80a7aa9e0123fa"
+    }
+  ]
+}

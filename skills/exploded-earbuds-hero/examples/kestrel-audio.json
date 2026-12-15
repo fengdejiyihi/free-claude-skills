@@ -1,0 +1,18 @@
+{
+  "lang":"en", "page_title":"Kestrel Audio — Arc One", "brand":"Kestrel Audio",
+  "product":"Arc One", "subtitle":"True wireless noise-cancelling earbuds",
+  "section":"Product anatomy", "edition":"KA–01", "finish":"Lunar silver",
+  "specs":[["42 dB","Noise reduction"],["10 mm","Dynamic driver"],["32 h","With case"]],
+  "labels":[["Touch plate","Capacitive"],["Battery","58 mAh"],["Logic board","6 layers"],["Driver","Ø 10 mm"],["Housing","Aluminium"],["Acoustic mesh","0.18 mm"],["Ear tip","Silicone · M"]],
+  "demo":"Play demo", "pause":"Pause", "resume":"Resume", "hint":"Scroll or drag",
+  "closed":"Assembled", "open":"Exploded", "slider":"Separation", "fallback":"Component index",
+  "palette":{
+    "paper":"#dfdfdc","halo":"#f6f5f2","ink":"#17191b","muted":"#54585a","accent":"#ff5018",
+    "shell":"#caccca","steel":"#b6babc","carbon":"#26282b","seal":"#101116","tip":"#434649",
+    "board":"#184441","gold":"#e9af54","copper":"#ee793c","white":"#ffffff","black":"#000000","key":"#fff9f0","rim":"#e8f3ff"
+  },
+  "camera":{"fov":26,"z":12,"yaw":-0.92,"openYaw":-1.058,"roll":0.36,"openRoll":0.185,"orbit":0.14,"size":0.242,"spread":0.067},
+  "camera_mobile":{"fov":30,"z":12,"yaw":-0.91,"openYaw":-1.14,"roll":0.43,"openRoll":0.99,"orbit":0.14,"size":0.267,"spread":0.101},
+  "capture_script":{"entrance":800,"open":1200,"hold":3200,"close":4600,"seat":6200,"end":7000,"stagger":90,"pulse":360},
+  "spring":{"k":240,"damping":26}
+}

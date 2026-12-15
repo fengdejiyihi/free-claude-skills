@@ -1,0 +1,114 @@
+{
+  "brand": "Vael Ridge",
+  "page_title": "Vael Ridge, a mountain lodge at 2,140 m",
+  "lang": "en",
+  "accent": "#F2C38B",
+  "nav": [
+    "Stay",
+    "Trails",
+    "Dining",
+    "Journal"
+  ],
+  "cta_nav": "Book a stay",
+  "cta_primary": "Check availability",
+  "cta_secondary": "See the rooms",
+  "hint": "Scroll",
+  "transition_seconds": 1.1,
+  "capture_script": [
+    [
+      1.45,
+      1
+    ],
+    [
+      3.05,
+      2
+    ],
+    [
+      4.65,
+      3
+    ]
+  ],
+  "chapters": [
+    {
+      "name": "Dawn",
+      "time": "05:40",
+      "temp": "-2 °C",
+      "elev": 2480,
+      "title": [
+        "Wake above",
+        "the <em>cloud line</em>"
+      ],
+      "body": "Twelve rooms on a south-facing shelf at 2,140 metres, reached by one gravel road and a great deal of quiet.",
+      "image": {
+        "wide": "asset:images/01-dawn-wide.webp",
+        "phone": "asset:images/01-dawn-phone.webp",
+        "focus": 0.6,
+        "focus_phone": 0.6
+      },
+      "mist": 0.45,
+      "mist_color": "#c9c3c8",
+      "stars": 0
+    },
+    {
+      "name": "Noon",
+      "time": "12:15",
+      "temp": "9 °C",
+      "elev": 1760,
+      "title": [
+        "Walk the river",
+        "to <em>the glacier</em>"
+      ],
+      "body": "Trails leave from the boot room. Pick up a packed lunch and a paper map, and be back before the light turns.",
+      "image": {
+        "wide": "asset:images/02-noon-wide.webp",
+        "phone": "asset:images/02-noon-phone.webp",
+        "focus": 0.62,
+        "focus_phone": 0.6
+      },
+      "mist": 0.06,
+      "mist_color": "#dfe8ef",
+      "stars": 0
+    },
+    {
+      "name": "Dusk",
+      "time": "18:50",
+      "temp": "4 °C",
+      "elev": 2140,
+      "title": [
+        "Stay for the",
+        "<em>last light</em>"
+      ],
+      "body": "Dinner is cooked over larch wood and served at one long table, while the peaks go pink, then grey.",
+      "image": {
+        "wide": "asset:images/03-dusk-wide.webp",
+        "phone": "asset:images/03-dusk-phone.webp",
+        "focus": 0.66,
+        "focus_phone": 0.62
+      },
+      "mist": 0.3,
+      "mist_color": "#8c8fa6",
+      "stars": 0
+    },
+    {
+      "name": "Night",
+      "time": "22:30",
+      "temp": "-6 °C",
+      "elev": 2140,
+      "title": [
+        "Sleep where",
+        "the <em>stars</em> start"
+      ],
+      "body": "No streetlights for forty kilometres. The sauna stays warm until midnight, and every window faces the ridge.",
+      "image": {
+        "wide": "asset:images/04-night-wide.webp",
+        "phone": "asset:images/04-night-phone.webp",
+        "focus": 0.66,
+        "focus_phone": 0.62
+      },
+      "mist": 0.12,
+      "mist_color": "#1d2638",
+      "stars": 1
+    }
+  ],
+  "grain": 0.035
+}

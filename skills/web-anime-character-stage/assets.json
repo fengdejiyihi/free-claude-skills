@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "skill": "web-anime-character-stage",
+  "note": "Showcase assets are hosted on AI Relay. Before running this Skill, run scripts/fetch_assets.py if it exists; otherwise download every file below into this Skill folder at its path (skip files that already exist with the right sha256) and check each sha256. No key is needed.",
+  "base_url": "https://relay.dreamcavy.com",
+  "total_bytes": 76462,
+  "files": [
+    {
+      "path": "template/assets/5f8775d729cd.webp",
+      "sha256": "5f8775d729cdf96fb0cd2ca82cda54c7706a8fc62f48e563c976429e084df1c9",
+      "bytes": 59452,
+      "url": "https://relay.dreamcavy.com/skills/web-anime-character-stage/assets/5f8775d729cdf96fb0cd2ca82cda54c7706a8fc62f48e563c976429e084df1c9"
+    },
+    {
+      "path": "template/assets/6cc2957ffcaf.webp",
+      "sha256": "6cc2957ffcaf98ad48aa59770c0a57ab644eae736ef5ac1adc6638610f24e78a",
+      "bytes": 17010,
+      "url": "https://relay.dreamcavy.com/skills/web-anime-character-stage/assets/6cc2957ffcaf98ad48aa59770c0a57ab644eae736ef5ac1adc6638610f24e78a"
+    }
+  ]
+}

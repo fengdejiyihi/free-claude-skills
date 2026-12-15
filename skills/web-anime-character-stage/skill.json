@@ -1,0 +1,115 @@
+{
+  "slug": "web-anime-character-stage",
+  "category": "create",
+  "kind": "doc",
+  "tier": "free",
+  "tier_if_approved": "pro",
+  "name_en": "Interactive Anime Character Stage",
+  "name_zh": "动漫角色互动舞台页",
+  "summary_en": "A dark stage page for an original character. A full-body anime girl stands in a spotlight with floating particles; she breathes, blinks at random, leans toward the cursor and hops when clicked, with her lines typed into a speech bubble. A side panel switches 6 motion states and 4 stage lights, and below sit her profile, a voice-line wall and this week's schedule.",
+  "summary_zh": "一个深色舞台风格的角色主页：聚光灯和漂浮粒子中间站着一位全身动漫角色，她会呼吸、随机眨眼、跟着鼠标微微倾身，点她就跳一下并在气泡里说出台词。侧边面板切换 6 种动作状态和 4 套舞台灯光，下方是角色资料、台词墙和本周日程。",
+  "tagline": {
+    "zh": "给你的原创角色做一个会呼吸、会眨眼、会说话的互动舞台页",
+    "en": "Give your original character a stage page where she breathes",
+    "blinks and talks": null
+  },
+  "you_get": {
+    "zh": [
+      "2 帧像素对齐的全身立绘（睁眼 / 闭眼，GPT Image 生成），附抠图与眨眼贴片脚本 cutout.py",
+      "呼吸、眨眼、跟随鼠标、点击小跳 + 打字气泡、6 种动作状态、4 套灯光，全部由代码完成",
+      "角色资料卡、台词墙（点击即在舞台上说出）、本周日程，桌面和手机都已排好版"
+    ],
+    "en": [
+      "Two pixel-aligned full-body frames (eyes open and closed) generated with GPT Image, plus `template/cutout.py` for background removal and the blink patch",
+      "Breathing, blinking, cursor lean, click-to-hop with typed speech bubbles, 6 motion states and 4 stage lights, all in code",
+      "A profile card, a voice-line wall that plays on stage and a weekly schedule, laid out for desktop and mobile"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "虚拟主播和原创角色的个人主页",
+      "游戏或动画企划的角色介绍页",
+      "活动、展会的角色互动展示"
+    ],
+    "en": [
+      "Home pages for VTubers and original characters",
+      "Character intro pages for games and anime projects",
+      "Interactive character booths for events"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "需要骨骼绑定、口型同步的 Live2D 模型",
+      "真人照片或已有版权角色"
+    ],
+    "en": [
+      "Rigged Live2D models with lip sync",
+      "Real people or existing copyrighted characters"
+    ]
+  },
+  "style_tags": [
+    "Anime",
+    "Character Stage",
+    "Dark",
+    "Interactive"
+  ],
+  "roles": [
+    {
+      "zh": "虚拟主播",
+      "en": "VTuber"
+    },
+    {
+      "zh": "独立游戏开发者",
+      "en": "Indie game developer"
+    },
+    {
+      "zh": "插画师",
+      "en": "Illustrator"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "给我的原创角色“白石凛”做一个会眨眼会说话的舞台主页",
+      "en": "Make a stage page for my original character Rin Shiraishi that blinks and talks"
+    },
+    {
+      "zh": "做一个虚拟主播介绍页，有直播日程和可以点的台词",
+      "en": "Build a VTuber intro page with a stream schedule and clickable voice lines"
+    },
+    {
+      "zh": "把我们游戏的女主角做成活动页上的互动角色，灯光换成金色",
+      "en": "Turn our game's heroine into an interactive character for the event page with golden stage lights"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1440,
+    "height": 900,
+    "duration_s": null,
+    "type": "web"
+  },
+  "variables": [],
+  "generation": {
+    "method": "GPT Image 角色立绘 + 代码动效",
+    "images": 2,
+    "retries": 0,
+    "gen_minutes": 2,
+    "render_minutes": 1,
+    "notes": [
+      "立绘：GPT Image 生成同一姿势的全身动漫角色两帧（睁眼 / 闭眼），第二帧以第一帧为参考保证像素对齐，纯深色背景便于抠图",
+      "代码：抠图后分上下身两层做呼吸，3–5 秒随机眨眼，跟随鼠标倾身与灯光视差，点击说话气泡 + 小跳，6 种动作状态、4 套舞台灯光、粒子与聚光灯",
+      "使用时：Skill 按你的角色设定写立绘提示词、生成两帧并做对齐检查，运行 cutout.py 抠图，再把台词、资料和日程写进 CHARACTER 数据"
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "slug": "valley-scroll-journey",
+  "category": "web",
+  "kind": "generator",
+  "tier": "free",
+  "name_en": "Valley Scroll Journey",
+  "name_zh": "山谷一镜到底首屏",
+  "summary_en": "Scroll pushes through four photos of one valley, from dawn to night.",
+  "summary_zh": "滚动一次，镜头穿过薄雾推进到同一山谷的下一个时段",
+  "tagline_en": "A day at your place, in four scrolls.",
+  "tagline_zh": "四次滚动，走完一天",
+  "description_en": "Turns four photographs of one place and four short chapters into a film-like hero. The example plates are original AI images of a fictional alpine valley, made from the prompts in assets/image-prompts.json, so you can generate a matching set for your own place or drop in real photos.\n\nEach scroll step is one chapter. The camera pushes into the current view with a touch of motion blur, a band of mist rolls up the frame, and the next time of day settles into place while the old headline lifts out and the new one rises in. Code-made mist drifts low in the valley, the night stars twinkle, and a chapter index and live readout (elevation, temperature, time) make it feel like a guided journey.\n\nYou get one self-contained HTML file (photos, fonts and engine inline, about 2.4 MB), a self-check and a 7-second preview video.",
+  "description_zh": "把同一个地方的四张照片和四段短章节做成电影感首屏。示例底图是一座虚构高山山谷的原创 AI 图片，按 assets/image-prompts.json 里的提示词生成，你可以照着给自己的地方生成一套，也可以直接换成实拍照片。\n\n每滚动一次就是一章：镜头带着一点动态模糊推进当前画面，一层薄雾从画面下方卷上来，下一个时段的画面落定；旧标题上移淡出、新标题升起。山谷低处有代码生成的流动薄雾，夜晚的星星会闪烁，右侧章节索引和实时读数（海拔、温度、时间）让它像一段有人带路的旅程。\n\n交付一个自包含 HTML 文件（照片、字体和引擎都内嵌，约 2.4 MB），附自检和 7 秒预览视频。",
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "en": "Make a cinematic homepage for our mountain hotel",
+      "zh": "给我们的山地酒店做个电影感首页"
+    },
+    {
+      "en": "Scroll story hero for a hiking brand, dawn to night",
+      "zh": "给户外品牌做个从清晨到夜晚的滚动叙事首屏"
+    },
+    {
+      "en": "Turn our four best photos into a hero that feels like a film opening",
+      "zh": "把我们最好的四张照片做成像电影片头的首屏"
+    },
+    {
+      "en": "Hero for a cabin retreat with a starry night ending",
+      "zh": "给山间小屋度假做个以星空收尾的首屏"
+    }
+  ],
+  "roles": [
+    {
+      "en": "Hotel and travel marketer",
+      "zh": "酒旅营销"
+    },
+    {
+      "en": "Outdoor brand",
+      "zh": "户外品牌"
+    },
+    {
+      "en": "Web designer",
+      "zh": "网页设计"
+    },
+    {
+      "en": "Founder",
+      "zh": "创始人"
+    }
+  ],
+  "for_who": [
+    "Lodges, hotels, retreats and tour operators with a view worth showing",
+    "Outdoor and travel brands that want a story told in four beats",
+    "Teams with good photos, or an image model, who want them to open like a film"
+  ],
+  "not_for": [
+    "Places where you can't get four photos from roughly the same spot and style",
+    "Pages that need a true 3D fly-through (this is a camera move over photos)",
+    "Long scrolling pages; this is a single snapping hero"
+  ],
+  "inputs": [
+    {
+      "name": "brand",
+      "en": "Place or brand name",
+      "required": true,
+      "example": "Vael Ridge"
+    },
+    {
+      "name": "chapters",
+      "en": "4 chapters: name, time, temperature, elevation, two-line title, one-sentence body",
+      "required": true,
+      "example": "Dawn · 05:40 · Wake above the cloud line"
+    },
+    {
+      "name": "images",
+      "en": "Per chapter: a 16:9 photo and a 2:3 phone photo of the same place, or generate them from assets/image-prompts.json",
+      "required": true,
+      "example": "01-dawn-wide.png, 01-dawn-phone.png"
+    },
+    {
+      "name": "mood",
+      "en": "Per chapter: mist amount and colour, star twinkle, the column to keep centred on narrow screens",
+      "required": false,
+      "example": "mist 0.45 #c9c3c8, stars 1 at night"
+    },
+    {
+      "name": "ctas",
+      "en": "Nav and button labels",
+      "required": false,
+      "example": "Book a stay / Check availability"
+    }
+  ],
+  "outputs": [
+    "Single HTML file, 1440x810 design, responsive to 390 px",
+    "7 s 1440x810 60 fps MP4 preview",
+    "cover.webp and gallery stills from real renders"
+  ],
+  "requirements": {
+    "runtime": [
+      "node>=18",
+      "esbuild (npm)",
+      "three@0.169.0 (npm)",
+      "python>=3.9"
+    ],
+    "browser": false,
+    "api_keys": [],
+    "cost": "Free to run, no API key. For your own plates you need four photos of your place, or an image model to make them.",
+    "optional": "WebKitGTK + Xvfb (Linux) only for the self-check renders and the 7-second preview video."
+  },
+  "faq": [
+    {
+      "q_en": "Is this a video background?",
+      "q_zh": "这是视频背景吗？",
+      "a_en": "No. Four still photos are moved live in a shader (push-in, motion blur, mist wipe, drifting mist, twinkling stars), so it follows the pointer, stays crisp and weighs less than a few seconds of HD video.",
+      "a_zh": "不是。四张静态照片在着色器里实时运动（推镜、动态模糊、薄雾转场、流动薄雾、星星闪烁），会轻微跟随鼠标，画面清晰，体积比几秒高清视频还小。"
+    },
+    {
+      "q_en": "Can I use my own photos?",
+      "q_zh": "能用我们自己的照片吗？",
+      "a_en": "Yes. For each chapter give a 16:9 photo for desktop and a 2:3 one for phones, darker on the left (desktop) and at the bottom (phone) where the text sits. Run scripts/prep_images.py on the folder, then build.",
+      "a_zh": "可以。每章准备一张 16:9 的桌面图和一张 2:3 的手机图，桌面图左侧、手机图下方要偏暗，留给文字。对文件夹运行 scripts/prep_images.py，再 build 即可。"
+    },
+    {
+      "q_en": "How were the example images made?",
+      "q_zh": "示例图片是怎么来的？",
+      "a_en": "With Codex's built-in image tool, from the prompts in assets/image-prompts.json: the same valley, lodge and photographic style in every image, plus composition rules that leave room for the text. They are original and show a fictional place.",
+      "a_zh": "用 Codex 自带的生图工具，按 assets/image-prompts.json 里的提示词生成：每张都是同一个山谷、同一座木屋、同一种摄影风格，并按构图规则给文字留出位置。图片是原创的，画的是虚构地点。"
+    },
+    {
+      "q_en": "How do visitors move between chapters?",
+      "q_zh": "访客怎么切换章节？",
+      "a_en": "One wheel gesture, swipe, arrow key or click on the chapter index moves exactly one chapter, so every frame they land on is composed.",
+      "a_zh": "滚轮一下、手指一划、方向键或点右侧章节索引，都正好前进或后退一章，停下的每一帧都是构好图的。"
+    },
+    {
+      "q_en": "What about reduced motion and older devices?",
+      "q_zh": "减少动态效果和老设备呢？",
+      "a_en": "With reduced motion the chapters cut without the push, mist or drift. Without WebGL the first photo stays behind the same text and index.",
+      "a_zh": "开了减少动态效果时，章节直接切换，没有推镜、薄雾和漂移；没有 WebGL 时，第一张照片会留在同样的文字和索引后面。"
+    }
+  ],
+  "files": [
+    "SKILL.md",
+    "PROMPT.md",
+    "package.json",
+    "src/page.html",
+    "src/app.js",
+    "src/base.js",
+    "scripts/build.py",
+    "scripts/check.py",
+    "scripts/media.py",
+    "scripts/capture.py",
+    "scripts/rules.json",
+    "examples/vael-ridge.json",
+    "out/vael-ridge/index.html",
+    "out/preview.mp4",
+    "scripts/prep_images.py",
+    "assets/image-prompts.json",
+    "assets/images/"
+  ],
+  "runs_on": [
+    "Claude Code",
+    "Claude.ai (code execution)",
+    "Codex CLI",
+    "Cursor",
+    "any agent with Node + Python"
+  ],
+  "cover": "cover.webp",
+  "gallery": [
+    "gallery/01.webp",
+    "gallery/02.webp",
+    "gallery/03.webp",
+    "gallery/04-phone.webp"
+  ],
+  "format": {
+    "width": 1440,
+    "height": 810,
+    "responsive_min_width": 390,
+    "preview_duration_s": 7
+  },
+  "tested": {
+    "date": "2026-12-12",
+    "command": "python3 scripts/check.py examples/vael-ridge.json",
+    "result": "CHECK OK"
+  },
+  "license": "MIT",
+  "version": "1.1.0",
+  "updated": "2026-12-12"
+}

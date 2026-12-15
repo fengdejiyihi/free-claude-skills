@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we ship every week — sketchnote deck</title>
+<style id="slideStyle">
+
+  :root { --ink:#1b1a17; --paper:#fbf8ef; --yel:#ffd43b; --yel2:#ffe98a; --red:#e8492f; --blue:#2f6fd6; }
+  html, body { margin:0; padding:0; background:#2a2925; }
+  body:not(.print) { overflow:hidden; width:100vw; height:100vh; }
+  .slide { width:1920px; height:1080px; position:relative; overflow:hidden; box-sizing:border-box;
+    background:var(--paper); color:var(--ink); font-family:'Patrick Hand', 'Comic Sans MS', cursive; }
+  body:not(.print) .slide { position:absolute; left:0; top:0; transform-origin:0 0; display:none;  }
+  body:not(.print) .slide.active { display:block; }
+  body.print { background:#fff; }
+  body.print .slide { display:block; }
+  .slide::before { content:''; position:absolute; inset:0; pointer-events:none; z-index:0; opacity:.55;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>"); }
+  .art { position:absolute; left:0; top:0; width:1920px; height:1080px; z-index:1; overflow:visible; }
+  .t { position:absolute; z-index:2; }
+  .mk { font-family:'Permanent Marker','Patrick Hand', cursive; font-weight:400; letter-spacing:.5px; }
+  .cv { font-family:'Caveat', cursive; font-weight:700; }
+  .hl { background:linear-gradient(176deg, transparent 52%, var(--yel) 52%, var(--yel) 90%, transparent 91%); padding:0 .08em; margin:0 -.04em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  .ac { font-family:'Caveat', cursive; font-style:normal; font-weight:700; color:var(--acc); }
+  .kick { font-family:'Caveat', cursive; font-weight:700; font-size:46px; color:var(--acc); }
+  h1, h2, p { margin:0; }
+  h2.title { font-family:'Permanent Marker','Patrick Hand', cursive; font-weight:400; font-size:92px; line-height:1.02; }
+  .body { font-size:38px; line-height:1.25; }
+  .foot { position:absolute; z-index:2; bottom:42px; left:110px; right:110px; display:flex; justify-content:space-between;
+    font-family:'Caveat', cursive; font-weight:700; font-size:32px; color:#6d675a; }
+
+:root{--acc:#e8492f}
+:root{--sans:'Patrick Hand',cursive}
+.slide{font-size:16px;font-weight:400;line-height:normal}
+.slide.night{filter:invert(1) hue-rotate(180deg)}
+.slide.recolored [fill="#e8492f"]{fill:var(--acc)}
+.slide.recolored [stroke="#e8492f"]{stroke:var(--acc)}
+.chart-edit{z-index:4}
+.slide [data-look=headline]{font-weight:800!important;letter-spacing:-.03em;font-family:var(--sans)!important}
+.slide [data-look=body]{font-weight:400!important;letter-spacing:normal;font-family:var(--sans)!important}
+.slide [data-look=accent],.slide [data-look=accent] em{color:var(--acc)!important;fill:var(--acc)!important}
+</style>
+<style>
+html,body{height:100%;margin:0}
+body:not(.print){overflow:hidden}
+:where(#deck *):not(:where(.slide,.slide *)){box-sizing:border-box;margin:0;padding:0}
+#deck .slide{position:absolute;display:block;visibility:visible;left:0;top:0}
+.print #deck .slide{position:relative}
+
+[hidden],body:not(.editing) .editor,body:not(.reader) #pill,body:not(.present) #nav{display:none!important}
+#deck{height:100%;background:#f4f4f3;font:500 12px system-ui,sans-serif;color:#242321;--edge:#e4e3e0;--side:208px;--bar:60px}
+button{border:1px solid transparent;font:600 13px system-ui,sans-serif;cursor:pointer;background:none;color:inherit;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;padding:0 11px;height:36px;white-space:nowrap}
+button:hover:not(:disabled){background:#0000000a}
+button:focus-visible,input:focus,textarea:focus{outline:2px solid #a94724;outline-offset:1px}
+button:disabled{opacity:.34;cursor:default}
+.icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#screen{height:100%;overflow:auto;overflow-anchor:none;scrollbar-width:thin}
+#stage{position:relative;inset:auto;height:auto;width:100%;max-width:1200px;margin:auto;padding:40px 0 92px}
+.card,.mini{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:13px;box-shadow:0 0 0 1px #dacfc0,0 9px 28px #3a260a0a}
+.slide{text-align:left;white-space:normal;transform-origin:0 0;transform:scale(var(--zoom,1))}
+.reader #screen{padding:0 3vw}
+.reader .page+.page{margin-top:28px}
+#pill,#nav{display:flex;align-items:center;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:6px;gap:5px;background:#272625b5;color:white;border:1px solid #fff5;border-radius:16px;box-shadow:0 8px 28px #0002;backdrop-filter:blur(16px)}
+#pill button{min-width:77px;height:37px;border-radius:10px}
+#pill #edit{background:white;color:#211f1d}
+#pill #present:hover,#nav button:hover{background:#fff2}
+#bar,#tools,#railhead,#tools>div,#listcap{display:flex;align-items:center}
+#bar{height:var(--bar);background:white;padding:0 22px;border-bottom:1px solid var(--edge);gap:14px;position:relative;z-index:3}
+#bar .icon{width:17px}
+#notice{margin-right:auto;color:#67645f;font-size:11px}
+.divider{height:20px;width:1px;background:var(--edge)}
+#bar #play,#menu,#panel,.add,#toolsRail,#styles button,#papers button{background:white;border:1px solid var(--edge)}
+#bar #play:hover,#styles button:hover,#papers button:hover,.add:hover{background:#faf7f3;border-color:#b3aea7}
+#exports{position:relative}
+#bar #export{background:#242321;color:white}
+#bar #export:hover{background:#43413d}
+#menu,#message{position:absolute;right:0;top:44px;width:202px;padding:6px;border-radius:12px;box-shadow:0 10px 28px #18161022}
+#menu button{width:100%;justify-content:space-between}
+#menu small{font:500 11px ui-monospace,monospace;color:#706c64}
+#message{background:white;color:#9f3411}
+#message:empty{display:none}
+#sidebar{position:absolute;top:var(--bar);bottom:0;width:var(--side);background:#fafafa;border-right:1px solid var(--edge);display:flex;flex-direction:column}
+#listcap{font-size:11px;color:#66635f;justify-content:space-between;padding:0 20px;flex:none;height:49px}
+#rail{overflow:auto;scrollbar-width:none;padding:0 14px 24px}
+.thumb{display:block;width:100%;height:auto;padding:8px;gap:0;margin-bottom:9px;border-radius:11px;font:500 11px system-ui;cursor:grab}
+.thumb[aria-current=true]{background:#ececeb;border-color:#aaa8a3}
+.thumb.over{box-shadow:inset 0 -3px var(--acc)}
+.thumb>*{pointer-events:none}
+.mini{display:block;border-radius:4px;box-shadow:0 0 0 1px #0002}
+.caption{display:flex;align-items:center;gap:8px;margin-top:8px;line-height:15px}
+.caption small{color:#777;font-size:11px}
+.caption span,#title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.editing #workspace{position:absolute;inset:var(--bar) 0 0 var(--side);padding:53px 0 0}
+.editing #screen{padding:0 118px 0 32px}
+.editing #stage{padding:11px 0 68px;max-width:1200px}
+#tools{position:absolute;inset:0 118px auto 32px;height:53px;justify-content:space-between;gap:14px;max-width:1200px;margin:auto}
+#tools>div{gap:6px;min-width:0}
+#crumb{flex:none;color:#706e6b}
+#tools #actions{flex:none}
+#actions button,#close,#toolsRail button,#nav button{padding:0;width:33px;height:33px}
+#actions .divider{margin-right:3px}
+.gap{height:76px;padding-bottom:6px;display:grid;place-items:center}
+.add{height:29px;width:34px;padding:0}
+#toolsRail{position:absolute;right:14px;top:50%;transform:translateY(-50%);border-radius:14px;box-shadow:0 6px 22px #0001;display:grid;gap:6px;padding:7px 4px;color:#686764}
+#toolsRail .icon{width:20px;height:20px}
+#toolsRail button{height:35px;width:34px}
+#toolsRail .divider{height:1px;width:24px;margin:2px auto}
+#panel{position:absolute;right:14px;top:16px;bottom:16px;width:300px;max-width:94vw;border-radius:17px;box-shadow:0 14px 42px #0001;padding:14px 18px;overflow:auto}
+#railhead{justify-content:space-between;font-size:14px;margin:0 -3px 18px 0}
+#panel p{color:#6b6760;line-height:1.55;margin-bottom:14px;overflow-wrap:anywhere}
+#panel h4{font-size:12px;margin:22px 0 12px}
+#styles button,#hits button{justify-content:flex-start;width:100%;margin-bottom:8px}
+#styles button{height:52px}
+#headline{font-size:19px;font-weight:800}
+#bodyText{font-size:15px;font-weight:400}
+#accentText{color:var(--acc)}
+#palette,#papers{display:flex;gap:12px;padding:2px}
+#palette button{width:34px;height:34px;border-radius:50%;background:var(--swatch)}
+#panel [aria-pressed=true]{outline:1.5px solid #242321;outline-offset:3px}
+#papers button{flex:1}
+#papers #dark{background:#242321;color:white}
+textarea,input{background:white;border:1px solid #d9d7d3;border-radius:9px;width:100%;padding:11px;font:400 14px/1.55 system-ui;color:inherit}
+textarea{height:calc(100vh - 245px);min-height:90px;resize:none}
+#hits{margin-top:14px}
+#hits button{white-space:normal;height:auto;min-height:38px;text-align:left;padding:8px;font-size:12px;overflow-wrap:anywhere}
+[contenteditable]{cursor:text;caret-color:var(--acc)}
+[contenteditable]:empty{min-width:8px;min-height:1em}
+[contenteditable]:hover,[contenteditable]:focus{outline:2px solid var(--acc);outline-offset:5px}
+[contenteditable]:hover:not(:focus){outline-style:dashed}
+.chart-edit{position:absolute;white-space:nowrap;min-width:30px}
+.reader #workspace{height:100%}
+.present #deck{background:black}
+.present #screen{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.present #stage{width:min(100vw,177.77778vh);max-width:none;padding:0}
+.present .page:not(.current){display:none}
+.present .card{box-shadow:none;border-radius:0}
+#nav{bottom:18px;padding:5px 9px;font-size:12px;background:#232222b8}
+#nav #exit{width:auto;padding:0 9px;font-size:12px}
+#count{min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
+.print #deck,.print #workspace,.print #screen{display:contents}
+.print #stage{padding:0;max-width:none}
+.print .slide{transform:none}
+@media(max-width:900px){
+ #deck{--side:150px}
+ #bar{gap:3px;padding:0 8px}
+ #bar button{padding:0 7px}
+ .editing #screen{padding:0 72px 0 15px}
+ #tools{left:15px;right:72px}
+ #crumb,#sort{display:none}
+}
+@media(max-width:650px){
+ #deck{--side:0px;--bar:80px}
+ #sidebar,#bar .divider,#tools>div:first-child{display:none}
+ #bar{flex-wrap:wrap;justify-content:center}
+ #notice{width:100%;text-align:center}
+ #bar button{padding:0 5px;font-size:12px;gap:3px}
+ #bar .icon{width:14px}
+ #play .icon,#export .icon{display:none}
+ #tools{justify-content:center}
+}
+</style>
+</head>
+<body>
+<svg id="artDefs" width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="7" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="marker" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="2" seed="3" result="g"/>
+      <feColorMatrix in="g" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.4 1.25" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+    <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#1b1a17" stroke-width="3.2"/>
+    </pattern>
+    <pattern id="hatchY" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="14" height="14" fill="#ffd43b"/><line x1="0" y1="0" x2="0" y2="14" stroke="#e0a800" stroke-width="3"/>
+    </pattern>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2.6" fill="#1b1a17"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div id="deck">
+  <header id="bar" class="editor">
+    <span id="notice"></span>
+    <button id="undo"></button><button id="redo"></button><i class="divider"></i>
+    <button id="language"></button><button id="done"></button><button id="play"></button>
+    <div id="exports">
+      <button id="export" aria-expanded="false" aria-controls="menu"></button>
+      <div id="menu" hidden>
+        <button id="pptx">PowerPoint <small>.pptx</small></button>
+        <button id="pdf">PDF <small>.pdf</small></button>
+      </div>
+      <div id="message" role="status"></div>
+    </div>
+  </header>
+  <aside id="sidebar" class="editor">
+    <div id="listcap"><span id="total"></span><span id="sort"></span></div>
+    <div id="rail"></div>
+  </aside>
+  <main id="workspace">
+    <div class="editor" id="tools">
+      <div><span id="crumb"></span><strong id="title"></strong></div>
+      <div id="actions">
+        <button id="speaker"></button><i class="divider"></i><button id="up"></button><button id="down"></button>
+        <button id="duplicate"></button><button id="delete"></button>
+      </div>
+    </div>
+    <div id="screen"><div id="stage"></div></div>
+    <div id="toolsRail" class="editor">
+      <button id="find"></button><button id="text"></button><i class="divider"></i>
+      <button id="theme"></button><button id="notes"></button>
+    </div>
+    <aside id="panel" class="editor" hidden>
+      <div id="railhead"><strong id="panelTitle"></strong><button id="close"></button></div>
+      <div id="styles"><p id="hint"></p><button id="headline"></button><button id="bodyText"></button><button id="accentText"></button></div>
+      <div id="colors"><h4 id="colorLabel"></h4><div id="palette"></div><h4 id="paperLabel"></h4><div id="papers"><button id="light"></button><button id="dark"></button></div></div>
+      <div id="memo"><p id="subject"></p><textarea id="note" spellcheck="false"></textarea></div>
+      <div id="search"><input type="search" id="query"><div id="hits"></div></div>
+    </aside>
+  </main>
+  <div id="pill"><button id="edit"></button><button id="present"></button></div>
+  <div id="nav"><button id="prev"></button><output id="count"></output><button id="next"></button><i class="divider"></i><button id="exit"></button></div>
+</div>
+<script src="vendor/media.js"></script>
+<script src="vendor/pptxgen.bundle.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
+
+<script>
+
+/* =====================================================================
+   DECK DATA — edit this object only. Markup inside strings:
+   *word*  = yellow highlighter     _word_ = red handwritten accent
+   \n      = line break
+   ===================================================================== */
+const DECK = {
+  footer: "Tidewater Studio · Platform team",
+  event: "Autumn offsite 2026",
+  slides: [
+    { type: "title",
+      notes: "We shipped every week for a year. Here is what changed for the people who had to make that happen.",
+      kicker: "Offsite sketchnotes · Sept 2026",
+      title: "How we ship\n*every* week.",
+      sub: "52 releases in 52 weeks — what changed, what broke, what we'd do again.",
+      presenter: "Mara Quint + the Platform crew",
+      tag: "v4.52 → prod!" },
+    { type: "agenda",
+      notes: "Start with the cost of waiting a quarter. Then walk through the weekly routine, the numbers and one week on the calendar.",
+      title: "Today's map",
+      items: [
+        { label: "Where we started", note: "the quarterly crunch", icon: "storm" },
+        { label: "The weekly loop", note: "plan · build · ship", icon: "loop" },
+        { label: "What the numbers say", note: "a year of data", icon: "chart" },
+        { label: "A week, day by day", note: "the actual calendar", icon: "calendar" },
+        { label: "Lessons + next", note: "steal these", icon: "bulb" }
+      ] },
+    { type: "statement",
+      notes: "We kept changes under four hundred lines so a reviewer could follow the whole change and a rollback would stay small.",
+      kicker: "The one idea behind all of it",
+      text: "Small batches\nbeat *big bangs*.",
+      note: "Every change < 400 lines. Every week. No exceptions.",
+      left: "1 giant release", right: "52 tiny ones" },
+    { type: "imageText",
+      notes: "A fix could wait three months for release. By then, merging eleven weeks of work often took the whole night.",
+      kicker: "Where we started",
+      title: "The quarterly\n_crunch_",
+      bullets: [
+        "11-week branches nobody dared to merge",
+        "Release day = an all-nighter + pizza",
+        "1 in 6 releases rolled back",
+        "Customers waited ~3 months for fixes"
+      ],
+      caption: "me, every March / June / Sept / Dec" },
+    { type: "threeCol",
+      notes: "On Monday we choose a few slices. We merge behind flags during the week and watch the graphs together on Friday.",
+      kicker: "The fix",
+      title: "Our weekly loop in *3 moves*",
+      cols: [
+        { icon: "map", head: "Plan", when: "Monday", text: "Pick 3–5 slices small enough to finish by Thursday." },
+        { icon: "wrench", head: "Build", when: "Tue → Thu", text: "Trunk-based. Behind flags. Reviewed same day." },
+        { icon: "rocket", head: "Ship", when: "Friday 11:00", text: "One button. Watch the graphs. Lunch." }
+      ] },
+    { type: "chart",
+      notes: "Compare the first and last bars. As releases became more frequent, the wait from idea to production fell from nineteen days to three.",
+      kicker: "What the numbers say",
+      title: "Releases per quarter",
+      unit: "releases",
+      data: [ ["Q3 '25", 1], ["Q4 '25", 2], ["Q1 '26", 7], ["Q2 '26", 12], ["Q3 '26", 13] ],
+      callout: "13× more\nreleases",
+      stats: [ { big: "19d → 3d", small: "idea-to-prod lead time" }, { big: "1 in 40", small: "releases rolled back (was 1 in 6)" } ] },
+    { type: "quote",
+      notes: "In\u00e9s was on call through the change. Ask the room which part of a release they still find unpredictable.",
+      quote: "Friday deploys stopped being scary the week we made them *boring*.",
+      who: "Inés Ferraz",
+      role: "Site reliability, on-call 3 yrs" },
+    { type: "timeline",
+      notes: "Wednesday gives support and design time to catch problems. By Thursday we can narrow the scope before the Friday release.",
+      kicker: "The actual calendar",
+      title: "A week, day by day",
+      steps: [
+        { day: "Mon", head: "Slice it", text: "30-min planning, cards on the wall", icon: "map" },
+        { day: "Tue", head: "Build", text: "Pair, push to trunk, flag it off", icon: "wrench" },
+        { day: "Wed", head: "Review", text: "Demo to support + design", icon: "eye" },
+        { day: "Thu", head: "Freeze", text: "Cut release, run the checklist", icon: "check" },
+        { day: "Fri", head: "Ship!", text: "11:00 deploy, flags on by 14:00", icon: "rocket" }
+      ] },
+    { type: "lessons",
+      notes: "Take one habit back to your team. Try a flag, write down the checklist, or cut one item to protect the date.",
+      kicker: "Steal these",
+      title: "3 things we'd tell past us",
+      stickies: [
+        { n: "1", head: "Flags > branches", text: "Merge unfinished work. Hide it, don't hoard it." },
+        { n: "2", head: "Make it boring", text: "A checklist on paper beats a hero at 2 a.m." },
+        { n: "3", head: "Cut scope, not dates", text: "Friday is fixed. The slice gets smaller." }
+      ] },
+    { type: "closing",
+      notes: "What is the smallest change your team could ship this week? Bring a candidate to the platform channel.",
+      title: "Ship small.\nShip _often_.\nSleep *fine*.",
+      ask: "Questions? Doodles? Come find us.",
+      contact: "#platform-weekly  ·  mara.quint@tidewater.studio" }
+  ]
+};
+
+/* ======================= drawing helpers ======================= */
+let _s = 11;
+const seed = n => { _s = n * 7919 % 2147483647 || 1; };
+const rnd = () => { _s = _s * 16807 % 2147483647; return (_s - 1) / 2147483646; };
+const jit = a => (rnd() - .5) * 2 * a;
+const INK = '#1b1a17', YEL = '#ffd43b', RED = '#e8492f', BLUE = '#2f6fd6', PAPER = '#fbf8ef';
+const f1 = n => Math.round(n * 10) / 10;
+
+function md(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/\*(.+?)\*/g, '<span class="hl">$1</span>')
+    .replace(/_(.+?)_/g, '<em class="ac">$1</em>')
+    .replace(/\n/g, '<br>');
+}
+function line(x1, y1, x2, y2, a = 3) {
+  const mx = (x1 + x2) / 2 + jit(a * 1.4), my = (y1 + y2) / 2 + jit(a * 1.4);
+  return `M${f1(x1 + jit(a))} ${f1(y1 + jit(a))} Q${f1(mx)} ${f1(my)} ${f1(x2 + jit(a))} ${f1(y2 + jit(a))}`;
+}
+function rect(x, y, w, h, a = 4, passes = 2) {
+  let d = '';
+  for (let p = 0; p < passes; p++) {
+    const o = p ? 6 : 0;
+    d += line(x - o, y, x + w + o, y, a) + line(x + w, y - o, x + w, y + h + o, a) +
+         line(x + w + o, y + h, x - o, y + h, a) + line(x, y + h + o, x, y - o, a);
+  }
+  return d;
+}
+function smooth(pts, close) {
+  if (close) pts = pts.concat([pts[0], pts[1]]);
+  let d = `M${f1((pts[0][0] + pts[1][0]) / 2)} ${f1((pts[0][1] + pts[1][1]) / 2)}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x, y] = pts[i], [nx, ny] = pts[i + 1];
+    d += ` Q${f1(x)} ${f1(y)} ${f1((x + nx) / 2)} ${f1((y + ny) / 2)}`;
+  }
+  return d;
+}
+function circ(cx, cy, rx, ry = rx, a = .05, turns = 1.12) {
+  const n = 18, pts = [], st = rnd() * 6.28;
+  for (let i = 0; i <= n * turns; i++) {
+    const t = st + i / n * 6.283, k = 1 + jit(a);
+    pts.push([cx + Math.cos(t) * rx * k, cy + Math.sin(t) * ry * k]);
+  }
+  return smooth(pts);
+}
+function blob(cx, cy, rx, ry = rx, a = .06) {
+  const n = 14, pts = [];
+  for (let i = 0; i < n; i++) { const t = i / n * 6.283, k = 1 + jit(a); pts.push([cx + Math.cos(t) * rx * k, cy + Math.sin(t) * ry * k]); }
+  return smooth(pts, true) + 'Z';
+}
+function arrow(x1, y1, x2, y2, bend = 0, w = 6, col = INK, head = 30) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  const cx = mx - dy / L * bend, cy = my + dx / L * bend;
+  const ang = Math.atan2(y2 - cy, x2 - cx);
+  const h1 = [x2 - Math.cos(ang - .5) * head, y2 - Math.sin(ang - .5) * head];
+  const h2 = [x2 - Math.cos(ang + .5) * head, y2 - Math.sin(ang + .5) * head];
+  return `<path d="M${f1(x1)} ${f1(y1)} Q${f1(cx)} ${f1(cy)} ${f1(x2)} ${f1(y2)} M${f1(h1[0])} ${f1(h1[1])} L${f1(x2)} ${f1(y2)} L${f1(h2[0])} ${f1(h2[1])}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+const P = (d, o = {}) => `<path d="${d}" fill="${o.fill || 'none'}" stroke="${o.stroke || INK}" stroke-width="${o.w || 5}" stroke-linecap="round" stroke-linejoin="round"${o.op ? ` opacity="${o.op}"` : ''}${o.extra || ''}/>`;
+// marker box: offset fill + double-pass outline
+function box(x, y, w, h, fill = 'none', sw = 5) {
+  let s = '';
+  if (fill !== 'none') s += `<path d="${blob(x + w / 2 + 10, y + h / 2 + 10, w / 2 + 2, h / 2 + 2, .015).replace(/Z$/, 'Z')}" fill="${fill}" stroke="none"/>`
+    .replace(/d="[^"]+"/, `d="M${x + 12} ${y + 14} L${x + w + 10} ${y + 8} L${x + w + 6} ${y + h + 12} L${x + 6} ${y + h + 8}Z"`);
+  return s + P(rect(x, y, w, h, 3.5), { w: sw });
+}
+function stars(list) { return list.map(([x, y, r]) => P(`M${x - r} ${y} L${x + r} ${y} M${x} ${y - r} L${x} ${y + r} M${x - r * .6} ${y - r * .6} L${x + r * .6} ${y + r * .6} M${x + r * .6} ${y - r * .6} L${x - r * .6} ${y + r * .6}`, { w: 4 })).join(''); }
+function sparkles(list) { return list.map(([x, y, r]) => P(`M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r}Z`, { w: 4, fill: YEL })).join(''); }
+
+/* ---------- doodle icons (drawn in a 120x120 box, centred at 0,0) ---------- */
+const ICON = {
+  rocket: () => P(`M0 -58 C30 -36 34 0 22 30 L-22 30 C-34 0 -30 -36 0 -58Z`, { fill: '#fff', w: 5 }) +
+    P(circ(0, -12, 13), { fill: '#bfe0ff', w: 5 }) +
+    P(`M-22 8 L-44 34 L-26 40 Z M22 8 L44 34 L26 40 Z`, { fill: YEL, w: 5 }) +
+    P(`M-14 34 Q-12 58 0 70 Q12 58 14 34`, { fill: RED, w: 5 }) + P(`M-6 36 Q0 52 6 36`, { fill: YEL, w: 3 }) +
+    P(`M-17 -30 Q0 -40 17 -30`, { w: 4 }),
+  map: () => P(`M-52 -36 L-18 -48 L18 -36 L52 -48 L52 40 L18 52 L-18 40 L-52 52Z`, { fill: '#fff' }) +
+    P(`M-18 -48 L-18 40 M18 -36 L18 52`, { w: 4 }) + P(`M-40 30 Q-24 0 -4 12 Q14 24 30 -10`, { w: 4, extra: ' stroke-dasharray="2 10"' }) +
+    P(`M24 -22 L38 -8 M38 -22 L24 -8`, { stroke: RED, w: 6 }) + `<path d="M-52 -36 L-18 -48 L-18 40 L-52 52Z" fill="${YEL}" opacity=".9"/>` + P(`M-52 -36 L-18 -48 L-18 40 L-52 52Z`),
+  wrench: () => P(`M-44 44 L4 -4`, { w: 22 }) + P(`M-44 44 L4 -4`, { w: 11, stroke: YEL }) +
+    P(`M4 -4 C-6 -30 18 -54 42 -46 L24 -28 L30 -14 L44 -8 L60 -24 C66 0 42 22 18 12`, { fill: '#fff', w: 5 }) + P(circ(-40, 40, 4), { w: 4 }),
+  storm: () => P(`M-50 6 C-66 6 -66 -26 -42 -26 C-40 -50 -6 -56 4 -36 C18 -54 52 -44 46 -18 C66 -16 64 10 44 10Z`, { fill: '#d9d4c7', w: 5 }) +
+    P(`M-6 10 L-20 38 L-4 38 L-16 64 L18 26 L2 26 L12 10`, { fill: YEL, w: 5 }) + P(`M-38 22 L-44 36 M30 22 L24 38`, { w: 4, stroke: BLUE }),
+  loop: () => P(`M-40 -8 A42 42 0 1 1 -18 34`, { w: 7 }) + P(`M-48 -30 L-40 -6 L-16 -14`, { w: 7 }) +
+    P(circ(0, 0, 14), { fill: YEL, w: 5 }),
+  chart: () => P(`M-52 52 L-52 -52 M-56 50 L56 50`, { w: 5 }) + P(rect(-40, 10, 20, 38, 1.5, 1), { fill: '#fff', w: 4 }) +
+    `<rect x="-38" y="12" width="18" height="36" fill="url(#hatch)"/>` + P(rect(-10, -10, 20, 58, 1.5, 1), { w: 4 }) +
+    `<rect x="-8" y="-8" width="16" height="56" fill="${YEL}"/>` + P(rect(-10, -10, 20, 58, 1.5, 1), { w: 4 }) +
+    P(rect(20, -34, 20, 82, 1.5, 1), { w: 4 }) + `<rect x="22" y="-32" width="16" height="80" fill="${RED}" opacity=".85"/>` + P(rect(20, -34, 20, 82, 1.5, 1), { w: 4 }),
+  calendar: () => P(rect(-50, -38, 100, 88, 2, 1), { fill: '#fff' }) + `<path d="M-50 -38 L50 -38 L50 -14 L-50 -14Z" fill="${RED}"/>` + P(rect(-50, -38, 100, 88, 2, 1)) +
+    P(`M-28 -50 L-28 -28 M28 -50 L28 -28`, { w: 7 }) + P(`M-34 4 L-22 4 M-6 4 L6 4 M22 4 L34 4 M-34 28 L-22 28 M-6 28 L6 28`, { w: 6 }) + P(circ(28, 28, 13), { w: 4, stroke: RED }),
+  bulb: () => P(`M-26 18 C-48 -4 -40 -50 0 -52 C40 -50 48 -4 26 18 L22 32 L-22 32Z`, { fill: YEL }) +
+    P(`M-20 42 L20 42 M-16 52 L16 52`, { w: 6 }) + P(`M-10 14 L-6 -8 L0 4 L6 -8 L10 14`, { w: 4 }) +
+    P(`M-64 -40 L-76 -48 M64 -40 L76 -48 M-70 0 L-84 0 M70 0 L84 0 M0 -64 L0 -78`, { w: 5 }),
+  eye: () => P(`M-56 0 Q0 -48 56 0 Q0 48 -56 0Z`, { fill: '#fff' }) + P(circ(0, 0, 20), { fill: BLUE, w: 5 }) + `<circle cx="0" cy="0" r="8" fill="${INK}"/><circle cx="6" cy="-6" r="4" fill="#fff"/>`,
+  check: () => P(rect(-46, -46, 92, 92, 2.5, 1), { fill: '#fff' }) + P(`M-30 2 L-8 26 L40 -38`, { w: 10, stroke: '#20a35a' }),
+};
+const sketchIcon = (name, x, y, s = 1, rot = 0) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${(ICON[name] || ICON.bulb)()}</g>`;
+
+/* ---------- doodle person ---------- */
+function person(x, y, s, o = {}) {
+  const shirt = o.shirt || YEL, skin = o.skin || '#fff', pose = o.pose || 'down';
+  let g = '';
+  // legs + shoes
+  g += P(`M-20 186 L-26 296 M20 186 L28 296`, { w: 30 }) ;
+  g += `<ellipse cx="-34" cy="302" rx="26" ry="12" fill="${INK}"/><ellipse cx="36" cy="302" rx="26" ry="12" fill="${INK}"/>`;
+  // arms (outlined tubes)
+  const arms = {
+    down: ['M-46 78 Q-70 130 -60 182', 'M46 78 Q70 130 60 182', [-60, 188], [60, 188]],
+    wave: ['M-46 78 Q-70 130 -60 182', 'M46 78 Q100 50 108 -18', [-60, 188], [110, -28]],
+    cheer: ['M-46 78 Q-100 40 -104 -20', 'M46 78 Q100 40 104 -20', [-106, -30], [106, -30]],
+    point: ['M-46 78 Q-70 130 -60 182', 'M46 78 Q110 96 170 76', [-60, 188], [182, 74]],
+    hold: ['M-46 78 Q-62 140 -20 150', 'M46 78 Q62 140 20 150', [-14, 150], [14, 150]],
+    head: ['M-46 78 Q-96 40 -50 -30', 'M46 78 Q96 40 50 -30', [-44, -36], [44, -36]],
+  }[pose];
+  const torso = `M-50 74 Q0 56 50 74 L44 192 Q0 200 -44 192Z`;
+  g += P(arms[0], { w: 26 }) + P(arms[1], { w: 26 });
+  g += P(torso, { fill: shirt, w: 5 });
+  if (o.stripes) g += `<path d="M-48 110 L48 110 M-47 140 L47 140 M-46 170 L46 170" stroke="${INK}" stroke-width="5" opacity=".85"/>`;
+  g += P(arms[0], { w: 15, stroke: shirt }) + P(arms[1], { w: 15, stroke: shirt });
+  g += P(`M-18 66 Q0 84 18 66`, { w: 4 });
+  g += P(circ(arms[2][0], arms[2][1], 13, 13, .05, 1.02), { fill: skin, w: 4.5 }) + P(circ(arms[3][0], arms[3][1], 13, 13, .05, 1.02), { fill: skin, w: 4.5 });
+  // head
+  g += P(`M-10 42 L-10 62 M10 42 L10 62`, { w: 5 });
+  g += P(blob(0, 0, 46, 50, .03), { fill: skin, w: 5 });
+  // hair
+  const hair = {
+    bun: `<path d="M-48 -6 C-52 -56 46 -62 48 -8 C30 -30 -8 -36 -48 -6Z" fill="${INK}"/>` + P(circ(0, -60, 18), { fill: INK }),
+    curly: `<path d="M-50 4 C-70 -20 -50 -64 -10 -58 C10 -76 60 -60 52 -20 C66 -6 56 10 48 6 C40 -24 -10 -36 -44 -14Z" fill="${INK}"/>` +
+      [[-52, -10], [-40, -42], [-12, -58], [20, -58], [46, -38], [54, -6]].map(([a, b]) => P(circ(a, b, 12), { w: 4, fill: INK })).join(''),
+    short: `<path d="M-48 -2 C-54 -54 40 -66 50 -10 C38 -30 6 -22 -16 -40 C-24 -22 -40 -18 -48 -2Z" fill="${INK}"/>`,
+    cap: `<path d="M-50 -8 C-50 -60 50 -60 50 -8Z" fill="${o.capCol || RED}" stroke="${INK}" stroke-width="5"/><path d="M40 -12 L86 -6 L48 2Z" fill="${o.capCol || RED}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`,
+    long: `<path d="M-50 40 C-62 -10 -50 -58 0 -56 C50 -58 62 -10 52 44 L40 44 C44 10 38 -20 24 -30 C0 -10 -30 -20 -38 -26 C-44 0 -38 24 -40 44Z" fill="${INK}"/>`,
+  }[o.hair || 'short'];
+  g += hair;
+  // face
+  const ey = o.glasses ? 4 : 2;
+  g += `<circle cx="-16" cy="${ey}" r="5" fill="${INK}"/><circle cx="16" cy="${ey}" r="5" fill="${INK}"/>`;
+  if (o.glasses) g += P(circ(-16, 4, 14, 13, .03, 1.02), { w: 4 }) + P(circ(16, 4, 14, 13, .03, 1.02), { w: 4 }) + P(`M-2 4 L2 4`, { w: 4 });
+  g += P(`M-26 -14 Q-16 -20 -6 -14 M6 -14 Q16 -20 26 -14`, { w: 4 });
+  g += o.mouth === 'o' ? P(circ(0, 26, 7, 9), { fill: INK, w: 3 }) :
+       o.mouth === 'flat' ? P(`M-12 26 Q0 22 12 26`, { w: 4.5 }) :
+       P(`M-16 20 Q0 38 16 20`, { w: 4.5, fill: '#fff' });
+  g += `<ellipse cx="-28" cy="18" rx="8" ry="5" fill="${RED}" opacity=".35"/><ellipse cx="28" cy="18" rx="8" ry="5" fill="${RED}" opacity=".35"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})${o.flip ? ' scale(-1 1)' : ''}">${g}</g>`;
+}
+function laptop(x, y, s) {
+  return `<g transform="translate(${x} ${y}) scale(${s})">` +
+    P(`M-120 -150 L120 -150 L126 10 L-126 10Z`, { fill: '#fff', w: 6 }) +
+    `<path d="M-104 -134 L104 -134 L108 -6 L-108 -6Z" fill="#2b2a27"/>` +
+    P(`M-86 -110 L-20 -110 M-74 -86 L30 -86 M-74 -62 L4 -62 M-86 -38 L-30 -38`, { stroke: YEL, w: 7 }) +
+    P(`M40 -64 L56 -46 L88 -96`, { stroke: '#4fd18b', w: 10 }) +
+    P(`M-160 10 L160 10 L176 40 L-176 40Z`, { fill: '#d9d4c7', w: 6 }) + P(`M-30 24 L30 24`, { w: 5 }) + `</g>`;
+}
+
+/* ======================= slide templates ======================= */
+const R = {};
+const foot = (i) => `<div class="foot"><span>${DECK.footer}</span><span>${DECK.event} · ${i + 1}/${DECK.slides.length}</span></div>`;
+const svg = inner => `<svg class="art" viewBox="0 0 1920 1080"><g filter="url(#wob)">${inner}</g></svg>`;
+
+R.title = (d, i) => {
+  seed(1);
+  let a = '';
+  // big yellow sun blob behind the scene
+  a += `<path d="${blob(1430, 520, 360, 340, .05)}" fill="${YEL}" opacity=".9"/>`;
+  a += P(circ(1430, 520, 372, 352, .04, 1.08), { w: 5 });
+  // launch smoke clouds
+  [[1260, 760, 70], [1340, 790, 84], [1440, 800, 78], [1540, 780, 66], [1610, 760, 54]].forEach(([x, y, r]) => a += P(blob(x, y, r, r * .8, .08), { fill: '#fff', w: 5 }));
+  a += laptop(1430, 800, 1.05);
+  // rocket mid-launch
+  a += P(`M1430 620 Q1426 540 1436 470 M1404 600 Q1398 540 1410 490 M1458 600 Q1466 540 1458 488`, { w: 5, extra: ' stroke-dasharray="14 16"' });
+  a += sketchIcon('rocket', 1440, 330, 2.6, 8);
+  a += sparkles([[1180, 260, 26], [1700, 230, 32], [1760, 470, 20], [1130, 450, 18]]);
+  a += stars([[1300, 170, 16], [1640, 130, 14]]);
+  // people
+  a += person(1120, 560, 1.12, { pose: 'cheer', hair: 'curly', shirt: '#fff', stripes: true });
+  a += person(1760, 590, 1.05, { pose: 'wave', hair: 'bun', shirt: RED, glasses: true, flip: true });
+  // tag label with arrow
+  a += box(1520, 880, 340, 86, '#fff', 5);
+  a += arrow(1560, 900, 1520, 830, -30, 5);
+  // presenter underline
+  a += P(line(110, 930, 820, 925, 3), { w: 6 });
+  a += P(rect(110, 110, 600, 76, 3), { w: 5 });
+  return `<section class="slide">${svg(a)}
+    <div class="t kick" style="left:136px;top:118px">${md(d.kicker)}</div>
+    <h1 class="t mk" style="left:104px;top:250px;font-size:138px;line-height:1.06;width:900px">${md(d.title)}</h1>
+    <p class="t body" style="left:110px;top:640px;width:840px;font-size:44px">${md(d.sub)}</p>
+    <p class="t cv" style="left:110px;top:858px;font-size:52px">${md(d.presenter)}</p>
+    <p class="t mk" style="left:1530px;top:898px;font-size:38px;width:330px;white-space:nowrap;text-align:center">${md(d.tag)}</p>
+  </section>`;
+};
+
+R.agenda = (d, i) => {
+  seed(2);
+  let a = '', t = '';
+  const pts = [[260, 480], [640, 790], [1000, 480], [1370, 790], [1720, 480]];
+  // winding dashed road
+  let road = `M120 640 C180 380 280 380 ${pts[0][0]} ${pts[0][1]}`;
+  for (let k = 1; k < pts.length; k++) { const [px, py] = pts[k - 1], [x, y] = pts[k]; road += ` C${px + 160} ${py} ${x - 160} ${y} ${x} ${y}`; }
+  a += P(road, { w: 50, stroke: '#ece6d6' }) + P(road, { w: 5, extra: ' stroke-dasharray="20 18"' });
+  d.items.forEach((it, k) => {
+    const [x, y] = pts[k];
+    a += P(blob(x, y, 62, 62, .05), { fill: k % 2 ? '#fff' : YEL, w: 6 });
+    const up = k % 2 === 0;
+    a += sketchIcon(it.icon, x, up ? y + 175 : y - 175, .85, jit(6));
+    t += `<div class="t mk" style="left:${x - 60}px;top:${y - 46}px;width:120px;text-align:center;font-size:68px">${k + 1}</div>`;
+    const ty = up ? y + 262 : y - 380;
+    t += `<div class="t" style="left:${x - 190}px;top:${ty}px;width:380px;text-align:center">
+      <div class="mk" style="font-size:40px;line-height:1.05">${md(it.label)}</div>
+      <div class="cv" style="font-size:38px;color:#6d675a">${md(it.note)}</div></div>`;
+  });
+  a += `<path d="M1810 360 L1810 270 L1880 292 L1810 314" fill="${RED}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>` + P(`M1810 360 L1810 260`, { w: 6 });
+  return `<section class="slide">${svg(a)}
+    <h2 class="t title" style="left:110px;top:80px">${md(d.title)}</h2>
+    <div class="t kick" style="left:640px;top:120px;transform:rotate(-4deg)">← 5 stops, ~25 minutes</div>
+    ${t}${foot(i)}</section>`;
+};
+
+R.statement = (d, i) => {
+  seed(3);
+  let a = '';
+  a += '<g transform="translate(0 52)">';
+  // left: one giant explosive box
+  a += '<g transform="translate(51 129) scale(.85)">';
+  a += P(`M150 830 L230 690 L170 640 L290 610 L300 500 L390 590 L470 520 L470 640 L560 680 L470 740 L520 840Z`, { fill: RED, w: 6 });
+  a += P(`M250 800 L300 720 L270 690 L340 680 L360 620 L400 680 L450 650 L440 720 L480 760 L420 780 L440 820Z`, { fill: YEL, w: 4 });
+  a += P(rect(300, 720, 120, 110, 3), { fill: YEL, w: 5 });
+  a += '</g>';
+  a += P(`M120 860 L640 860`, { w: 5 });
+  // right: neat stack of tiny boxes
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6 - r; c++) {
+    const x = 1350 + c * 74 + r * 37, y = 790 - r * 66;
+    a += `<path d="M${x + 6} ${y + 6} L${x + 66} ${y + 4} L${x + 64} ${y + 60} L${x + 4} ${y + 58}Z" fill="${(r + c) % 3 ? '#fff' : YEL}"/>` + P(rect(x, y, 60, 56, 2, 1), { w: 4.5 });
+  }
+  a += P(`M1320 860 L1840 860`, { w: 5 });
+  a += arrow(640, 740, 1300, 740, -60, 7, INK, 40);
+  a += '</g>';
+  return `<section class="slide">${svg(a)}
+    <div class="t kick" style="left:0;right:0;top:110px;text-align:center">${md(d.kicker)}</div>
+    <h2 class="t mk" style="left:0;right:0;top:180px;text-align:center;font-size:170px;line-height:1.02">${md(d.text)}</h2>
+    <p class="t cv" style="left:0;right:0;top:548px;text-align:center;font-size:52px;color:#4a463d">${md(d.note)}</p>
+    <p class="t mk" style="left:150px;top:920px;width:420px;text-align:center;font-size:40px">${md(d.left)}</p>
+    <p class="t mk" style="left:1340px;top:920px;width:480px;text-align:center;font-size:40px">${md(d.right)}</p>
+    <p class="t cv" style="left:820px;top:812px;font-size:44px;color:${RED};transform:rotate(-3deg)">so much calmer →</p>
+    ${foot(i)}</section>`;
+};
+
+R.imageText = (d, i) => {
+  seed(4);
+  let a = '';
+  // frame for illustration
+  a += `<path d="M120 150 L960 136 L972 900 L128 912Z" fill="#fff"/>` + P(rect(120, 140, 850, 765, 4));
+  // desk
+  a += P(`M170 760 L920 760 L920 790 L170 790Z`, { fill: '#d9b98a', w: 5 }) + P(`M220 790 L220 880 M870 790 L870 880`, { w: 8 });
+  // tall pile of papers
+  for (let k = 0; k < 12; k++) { const y = 740 - k * 30, x = 640 + jit(14); a += P(rect(x, y, 200, 24, 2, 1), { fill: k % 4 === 1 ? YEL : '#fff', w: 4 }); }
+  // clock
+  a += P(circ(300, 280, 70), { fill: '#fff', w: 6 }) + P(`M300 280 L300 236 M300 280 L334 296`, { w: 6 }) + P(`M240 214 L222 196 M360 214 L378 196`, { w: 6 });
+  a += `<text x="236" y="400" font-family="Caveat" font-weight="700" font-size="38" fill="${RED}">3:47 a.m.</text>`;
+  // coffee cups
+  [[220, 712], [290, 720], [360, 708]].forEach(([x, y], k) => {
+    a += P(`M${x - 26} ${y - 40} L${x + 26} ${y - 40} L${x + 20} ${y + 40} L${x - 20} ${y + 40}Z`, { fill: k === 1 ? RED : '#fff', w: 5 });
+    a += P(`M${x - 8} ${y - 56} Q${x - 18} ${y - 74} ${x - 6} ${y - 90} M${x + 10} ${y - 56} Q${x} ${y - 74} ${x + 12} ${y - 90}`, { w: 3.5 });
+  });
+  // stressed person behind desk
+  a += person(500, 470, .92, { pose: 'head', hair: 'short', shirt: BLUE, mouth: 'o' });
+  a += P(`M430 410 Q424 430 434 440 Q444 430 430 410Z M572 400 Q566 420 576 430 Q586 420 572 400Z`, { fill: '#bfe0ff', w: 3.5 });
+  a += P(`M420 360 L396 340 M500 342 L500 316 M580 360 L604 340`, { w: 5 });
+  // laptop with red X on desk
+  a += `<g transform="translate(470 760) scale(.6)">` + P(`M-120 -150 L120 -150 L126 10 L-126 10Z`, { fill: '#fff', w: 7 }) + `<path d="M-104 -134 L104 -134 L108 -6 L-108 -6Z" fill="#2b2a27"/>` +
+    P(`M-40 -110 L40 -30 M40 -110 L-40 -30`, { stroke: RED, w: 14 }) + P(`M-160 10 L160 10 L176 40 L-176 40Z`, { fill: '#d9d4c7', w: 7 }) + `</g>`;
+  a += `<path d="${blob(330, 140, 160, 38, .03)}" fill="${YEL}"/>`;
+  // checkboxes for bullets
+  d.bullets.forEach((b, k) => { const y = 520 + k * 98; a += P(rect(1060, y, 44, 44, 2, 1), { fill: '#fff', w: 5 }) + P(`M1064 ${y + 4} L1100 ${y + 40} M1100 ${y + 4} L1064 ${y + 40}`, { stroke: RED, w: 6 }); });
+  a += arrow(380, 980, 360, 905, 20, 5);
+  return `<section class="slide">${svg(a)}
+    <div class="t kick" style="left:1060px;top:150px">${md(d.kicker)}</div>
+    <h2 class="t title" style="left:1060px;top:215px;font-size:110px">${md(d.title)}</h2>
+    ${d.bullets.map((b, k) => `<p class="t body" style="left:1135px;top:${514 + k * 98}px;width:700px;font-size:42px">${md(b)}</p>`).join('')}
+    <p class="t cv" style="left:410px;top:958px;font-size:40px;color:#4a463d">${md(d.caption)}</p>
+  </section>`;
+};
+
+R.threeCol = (d, i) => {
+  seed(5);
+  let a = '', t = '';
+  const xs = [130, 700, 1270], w = 520;
+  d.cols.forEach((c, k) => {
+    const x = xs[k];
+    a += box(x, 330, w, 560, k === 1 ? YEL : '#fff', 6);
+    a += P(blob(x + w / 2, 470, 96, 96, .05), { fill: k === 1 ? '#fff' : YEL, w: 5 });
+    a += sketchIcon(c.icon, x + w / 2, 470, 1.15, jit(6));
+    a += P(line(x + 90, 726, x + w - 90, 726, 2), { w: 4, extra: ' stroke-dasharray="3 12"' });
+    t += `<div class="t" style="left:${x}px;top:590px;width:${w}px;text-align:center">
+       <div class="mk" style="font-size:66px;line-height:1">${md(c.head)}</div>
+       <div class="cv" style="font-size:42px;color:${RED};margin-top:2px">${md(c.when)}</div></div>
+       <p class="t body" style="left:${x + 50}px;top:748px;width:${w - 100}px;text-align:center;font-size:38px">${md(c.text)}</p>`;
+    if (k < 2) a += arrow(x + w + 6, 600, x + w + 54, 600, -18, 6, INK, 24);
+  });
+  a += arrow(1660, 320, 360, 320, 150, 5, RED, 30).replace('stroke-width="5"', 'stroke-width="5" stroke-dasharray="16 14"');
+  return `<section class="slide">${svg(a)}
+    <div class="t kick" style="left:130px;top:70px">${md(d.kicker)}</div>
+    <h2 class="t title" style="left:130px;top:120px">${md(d.title)}</h2>
+    <div class="t cv" style="left:1360px;top:200px;font-size:40px;color:${RED};transform:rotate(-4deg)">…and repeat, every week</div>
+    ${t}${foot(i)}</section>`;
+};
+
+R.chart = (d, i) => {
+  seed(6);
+  let a = '', t = '';
+  const x0 = 200, y0 = 880, cw = 1000, ch = 520, max = Math.max(...d.data.map(v => v[1])) * 1.15;
+  a += P(`M${x0} ${y0 - ch - 30} L${x0} ${y0} L${x0 + cw + 30} ${y0}`, { w: 6 });
+  a += P(`M${x0 - 14} ${y0 - ch - 10} L${x0} ${y0 - ch - 34} L${x0 + 14} ${y0 - ch - 10}`, { w: 6 });
+  const bw = cw / d.data.length;
+  d.data.forEach(([lab, v], k) => {
+    const h = v / max * ch, x = x0 + 30 + k * bw, w = bw - 60, last = k === d.data.length - 1;
+    a += `<path d="M${x + 8} ${y0 - h + 8} L${x + w + 6} ${y0 - h + 4} L${x + w + 4} ${y0} L${x + 6} ${y0}Z" fill="${last ? YEL : 'url(#hatch)'}" opacity="${last ? 1 : .55}"/>`;
+    a += P(rect(x, y0 - h, w, h, 2.5, 1), { w: 5 });
+    t += `<div class="t mk" style="left:${x - 20}px;top:${y0 - h - 74}px;width:${w + 40}px;text-align:center;font-size:52px">${v}</div>`;
+    t += `<div class="t cv" style="left:${x - 30}px;top:${y0 + 12}px;width:${w + 60}px;text-align:center;font-size:40px">${md(lab)}</div>`;
+  });
+  // callout circle around last bar
+  const lx = x0 + 30 + (d.data.length - 1) * bw, lh = d.data[d.data.length - 1][1] / max * ch;
+  a += P(circ(lx + (bw - 60) / 2, y0 - lh - 40, 110, 64, .05, 1.15), { stroke: RED, w: 6 });
+  a += arrow(x0 + 330, 360, lx - 70, y0 - lh - 50, -70, 6, RED);
+  // stat cards
+  d.stats.forEach((s, k) => { a += box(1320, 300 + k * 290, 480, 240, k ? '#fff' : YEL, 6); });
+  return `<section class="slide">${svg(a)}
+    <div class="t kick" style="left:130px;top:70px">${md(d.kicker)}</div>
+    <h2 class="t title" style="left:130px;top:120px">${md(d.title)}</h2>
+    <p class="t cv" style="left:${x0 + 60}px;top:330px;font-size:58px;line-height:.95;color:${RED};width:360px;transform:rotate(-5deg)">${md(d.callout)}</p>
+    ${t}
+    ${d.stats.map((s, k) => `<div class="t" style="left:1350px;top:${340 + k * 290}px;width:420px">
+      <div class="mk" style="font-size:78px;line-height:1.05">${md(s.big)}</div>
+      <div class="body" style="font-size:36px">${md(s.small)}</div></div>`).join('')}
+    ${foot(i)}</section>`;
+};
+
+R.quote = (d, i) => {
+  seed(7);
+  let a = '';
+  a += P(`M300 140 C120 150 110 640 330 660 L620 664 L560 800 L760 664 L1560 650 C1790 640 1780 160 1560 150Z`, { fill: '#fff', w: 7 });
+  a += P(`M318 160 C150 172 140 620 340 640`, { w: 3, op: .5 });
+  a += `<text x="230" y="390" font-family="Permanent Marker" font-size="260" fill="${YEL}" stroke="${INK}" stroke-width="5">“</text>`;
+  a += person(540, 720, .82, { pose: 'point', hair: 'long', shirt: '#2fb38a', glasses: false });
+  a += sparkles([[1700, 760, 26], [1600, 860, 18]]);
+  return `<section class="slide">${svg(a)}
+    <p class="t mk" style="left:420px;top:230px;width:1220px;font-size:76px;line-height:1.16">${md(d.quote)}</p>
+    <div class="t" style="left:700px;top:790px">
+      <div class="mk" style="font-size:54px">— ${md(d.who)}</div>
+      <div class="cv" style="font-size:44px;color:#5b564a">${md(d.role)}</div></div>
+    ${foot(i)}</section>`;
+};
+
+R.timeline = (d, i) => {
+  seed(8);
+  let a = '', t = '';
+  const n = d.steps.length, x0 = 230, span = 1460, y = 600;
+  a += P(`M120 ${y} C600 ${y - 30} 1200 ${y + 30} 1780 ${y}`, { w: 8 });
+  a += P(`M1750 ${y - 26} L1790 ${y} L1750 ${y + 26}`, { w: 8 });
+  d.steps.forEach((s, k) => {
+    const x = x0 + k * span / (n - 1), last = k === n - 1, up = k % 2 === 0;
+    a += P(blob(x, y, 52, 52, .05), { fill: last ? RED : (up ? YEL : '#fff'), w: 6 });
+    a += sketchIcon(s.icon, x, up ? y - 190 : y + 190, .9, jit(5));
+    a += P(`M${x} ${up ? y - 60 : y + 60} L${x} ${up ? y - 110 : y + 110}`, { w: 4, extra: ' stroke-dasharray="4 10"' });
+    t += `<div class="t mk" style="left:${x - 60}px;top:${y - 34}px;width:120px;text-align:center;font-size:40px;${last ? 'color:#fff' : ''}">${md(s.day)}</div>`;
+    const ty = up ? y + 80 : y - 330;
+    t += `<div class="t" style="left:${x - 160}px;top:${ty}px;width:320px;text-align:center">
+       <div class="mk" style="font-size:46px">${md(s.head)}</div>
+       <div class="body" style="font-size:34px;line-height:1.15">${md(s.text)}</div></div>`;
+  });
+  a += sparkles([[1790, 330, 22], [1640, 290, 16]]);
+  return `<section class="slide">${svg(a)}
+    <div class="t kick" style="left:130px;top:70px">${md(d.kicker)}</div>
+    <h2 class="t title" style="left:130px;top:120px">${md(d.title)}</h2>
+    ${t}${foot(i)}</section>`;
+};
+
+R.lessons = (d, i) => {
+  seed(9);
+  let a = '', t = '';
+  const cols = [YEL, '#fff', '#ffd9cf'];
+  d.stickies.forEach((nn, k) => {
+    const x = 150 + k * 560, y = 330 + (k % 2) * 50, rot = [-3, 2, -1.5][k];
+    a += `<g transform="rotate(${rot} ${x + 240} ${y + 260})">` +
+      `<path d="M${x + 14} ${y + 16} L${x + 494} ${y + 10} L${x + 490} ${y + 506} L${x + 8} ${y + 500}Z" fill="#00000018"/>` +
+      `<path d="M${x} ${y} L${x + 480} ${y - 4} L${x + 476} ${y + 490} L${x + 4} ${y + 486}Z" fill="${cols[k]}"/>` + P(rect(x, y, 478, 488, 3, 1), { w: 5 }) +
+      `<path d="M${x + 170} ${y - 26} L${x + 310} ${y - 20} L${x + 306} ${y + 30} L${x + 166} ${y + 24}Z" fill="#d7e8f7" opacity=".85"/>` +
+      P(circ(x + 90, y + 100, 52), { w: 6, stroke: RED }) + `</g>`;
+    t += `<div class="t" style="left:${x}px;top:${y}px;width:480px;height:490px;transform:rotate(${rot}deg)">
+       <div class="mk" style="position:absolute;left:62px;top:52px;width:56px;text-align:center;font-size:80px;line-height:1;color:${RED}">${md(nn.n)}</div>
+       <div class="mk" style="position:absolute;left:46px;top:180px;width:400px;font-size:56px;line-height:1.05">${md(nn.head)}</div>
+       <div class="body" style="position:absolute;left:46px;top:320px;width:400px;font-size:38px">${md(nn.text)}</div></div>`;
+  });
+  return `<section class="slide">${svg(a)}
+    <div class="t kick" style="left:130px;top:70px">${md(d.kicker)}</div>
+    <h2 class="t title" style="left:130px;top:120px">${md(d.title)}</h2>
+    ${t}${foot(i)}</section>`;
+};
+
+R.closing = (d, i) => {
+  seed(10);
+  let a = '';
+  a += `<path d="${blob(1400, 560, 420, 400, .05)}" fill="${YEL}"/>`;
+  a += person(1250, 380, 1.15, { pose: 'wave', hair: 'curly', shirt: '#fff', stripes: true });
+  a += person(1560, 400, 1.1, { pose: 'cheer', hair: 'bun', shirt: RED, glasses: true });
+  a += sparkles([[1100, 240, 28], [1760, 220, 34], [1830, 560, 22], [1020, 620, 18]]);
+  // confetti
+  for (let k = 0; k < 26; k++) { const x = 980 + rnd() * 880, y = 130 + rnd() * 240, r = rnd() * 60; a += `<rect x="${f1(x)}" y="${f1(y)}" width="16" height="7" fill="${[RED, BLUE, INK, '#2fb38a'][k % 4]}" transform="rotate(${f1(r)} ${f1(x)} ${f1(y)})"/>`; }
+  a += P(`M960 900 L1860 900`, { w: 6 });
+  a += box(110, 760, 760, 110, '#fff', 5);
+  return `<section class="slide">${svg(a)}
+    <h2 class="t mk" style="left:110px;top:130px;font-size:132px;line-height:1.08">${md(d.title)}</h2>
+    <p class="t cv" style="left:110px;top:620px;font-size:64px;color:${RED}">${md(d.ask)}</p>
+    <p class="t body" style="left:140px;top:790px;font-size:38px">${md(d.contact)}</p>
+    ${foot(i)}</section>`;
+};
+
+
+const $ = h => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+</script>
+<script src="editor.js"></script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+  "name": "valley-scroll-journey",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Valley Scroll Journey",
+  "scripts": {
+    "build": "python3 scripts/build.py examples/vael-ridge.json out/vael-ridge/index.html",
+    "check": "python3 scripts/check.py examples/vael-ridge.json"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "0.169.0"
+  }
+}

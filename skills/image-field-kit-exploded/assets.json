@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "skill": "image-field-kit-exploded",
+  "note": "Showcase assets are hosted on AI Relay. Before running this Skill, run scripts/fetch_assets.py if it exists; otherwise download every file below into this Skill folder at its path (skip files that already exist with the right sha256) and check each sha256. No key is needed.",
+  "base_url": "https://relay.dreamcavy.com",
+  "total_bytes": 240555,
+  "files": [
+    {
+      "path": "template/assets/01.jpg",
+      "sha256": "0bba5301103052a26720eb3f57adc32316eccfe55aadf6c215dbabb5b43ee439",
+      "bytes": 71167,
+      "url": "https://relay.dreamcavy.com/skills/image-field-kit-exploded/assets/0bba5301103052a26720eb3f57adc32316eccfe55aadf6c215dbabb5b43ee439"
+    },
+    {
+      "path": "template/assets/03.jpg",
+      "sha256": "00097bca34e2500eb67458d9e951a8d6a6934004d472c8156291ba0cc45b19be",
+      "bytes": 88442,
+      "url": "https://relay.dreamcavy.com/skills/image-field-kit-exploded/assets/00097bca34e2500eb67458d9e951a8d6a6934004d472c8156291ba0cc45b19be"
+    },
+    {
+      "path": "template/assets/02.jpg",
+      "sha256": "a8804b825c22389b2ff332667e4e9b62d6ac10b436f233ea5ddb085fa9b00df8",
+      "bytes": 35469,
+      "url": "https://relay.dreamcavy.com/skills/image-field-kit-exploded/assets/a8804b825c22389b2ff332667e4e9b62d6ac10b436f233ea5ddb085fa9b00df8"
+    },
+    {
+      "path": "template/assets/04.jpg",
+      "sha256": "d10d2d28ad413a7df1df95e6f8efb8cfa58583ace50d7c92a7767ff4e32a9901",
+      "bytes": 45477,
+      "url": "https://relay.dreamcavy.com/skills/image-field-kit-exploded/assets/d10d2d28ad413a7df1df95e6f8efb8cfa58583ace50d7c92a7767ff4e32a9901"
+    }
+  ]
+}

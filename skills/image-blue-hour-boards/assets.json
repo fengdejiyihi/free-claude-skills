@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "skill": "image-blue-hour-boards",
+  "note": "Showcase assets are hosted on AI Relay. Before running this Skill, run scripts/fetch_assets.py if it exists; otherwise download every file below into this Skill folder at its path (skip files that already exist with the right sha256) and check each sha256. No key is needed.",
+  "base_url": "https://relay.dreamcavy.com",
+  "total_bytes": 870819,
+  "files": [
+    {
+      "path": "template/assets/01.jpg",
+      "sha256": "70ea420cdef8ad3bd9d3c249ce681b443f4f21a19db1a83657fe420b7f9810d9",
+      "bytes": 198913,
+      "url": "https://relay.dreamcavy.com/skills/image-blue-hour-boards/assets/70ea420cdef8ad3bd9d3c249ce681b443f4f21a19db1a83657fe420b7f9810d9"
+    },
+    {
+      "path": "template/assets/03.jpg",
+      "sha256": "81cb54c7112532295b2ad246e00dc40eb4d545775b7e7c3143a0176e1b6f2008",
+      "bytes": 260467,
+      "url": "https://relay.dreamcavy.com/skills/image-blue-hour-boards/assets/81cb54c7112532295b2ad246e00dc40eb4d545775b7e7c3143a0176e1b6f2008"
+    },
+    {
+      "path": "template/assets/02.jpg",
+      "sha256": "b6efc087d323c521609269da68377e01c54e5ca325e91c7193d3a006dd43370f",
+      "bytes": 186279,
+      "url": "https://relay.dreamcavy.com/skills/image-blue-hour-boards/assets/b6efc087d323c521609269da68377e01c54e5ca325e91c7193d3a006dd43370f"
+    },
+    {
+      "path": "template/assets/04.jpg",
+      "sha256": "fd44fc17a7aed279af70ec1e8d07090290c9eb527d0b3931a18897fb0bd644f4",
+      "bytes": 225160,
+      "url": "https://relay.dreamcavy.com/skills/image-blue-hour-boards/assets/fd44fc17a7aed279af70ec1e8d07090290c9eb527d0b3931a18897fb0bd644f4"
+    }
+  ]
+}

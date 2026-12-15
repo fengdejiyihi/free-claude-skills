@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skill": "web-cobalt-designer",
+  "note": "Showcase assets are hosted on AI Relay. Before running this Skill, run scripts/fetch_assets.py if it exists; otherwise download every file below into this Skill folder at its path (skip files that already exist with the right sha256) and check each sha256. No key is needed.",
+  "base_url": "https://relay.dreamcavy.com",
+  "total_bytes": 66756,
+  "files": [
+    {
+      "path": "template/assets/f4d8b7b5a727.webp",
+      "sha256": "f4d8b7b5a727fbdb84960101228a3d74afdc48ec68eedbe6f9d1610193f2ad43",
+      "bytes": 66756,
+      "url": "https://relay.dreamcavy.com/skills/web-cobalt-designer/assets/f4d8b7b5a727fbdb84960101228a3d74afdc48ec68eedbe6f9d1610193f2ad43"
+    }
+  ]
+}

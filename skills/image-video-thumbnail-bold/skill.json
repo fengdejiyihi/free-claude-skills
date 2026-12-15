@@ -1,0 +1,103 @@
+{
+  "slug": "image-video-thumbnail-bold",
+  "category": "create",
+  "kind": "image",
+  "tier": "free",
+  "name_en": "Bold Video Thumbnail Kit",
+  "name_zh": "爆款视频封面模板",
+  "summary_en": "A YouTube-style thumbnail system with a huge outlined headline, an illustrated host and hero object with sticker outlines and rim light, and red circles, arrows and price stickers. It ships four finished looks for tech review, cooking, travel and personal finance.",
+  "summary_zh": "YouTube 风格的视频封面系统：超大描边标题、带白色贴纸描边和轮廓光的插画人物与主体物，再加上红圈、箭头和价格贴纸。内置数码测评、美食、旅行、理财 4 套完整配色和场景。",
+  "tagline": {
+    "zh": "做一张高点击率的视频封面",
+    "en": "Make a click-worthy video thumbnail"
+  },
+  "you_get": {
+    "zh": [
+      "4 套成品封面：数码测评、15 分钟拉面、里斯本穷游、一年存一万",
+      "可换表情、发型、服装和手势的插画主播，以及手机、拉面、电车、存钱罐四种主体",
+      "标题、强调色、角标、红圈箭头和频道名都在数据里一键修改"
+    ],
+    "en": [
+      "Four finished thumbnails: tech review, 15-minute ramen, Lisbon on a budget and a savings story",
+      "An illustrated host with swappable expression, hair, outfit and hand pose, plus phone, ramen, tram and piggy-bank subjects",
+      "Headline, accent colour, badge, circle-and-arrow callout and channel name all live in one data object"
+    ]
+  },
+  "good_for": {
+    "zh": [
+      "YouTube 与 B 站视频封面",
+      "播客和课程的单集封面",
+      "社媒视频的首帧图"
+    ],
+    "en": [
+      "YouTube and video-platform thumbnails",
+      "Podcast and course episode covers",
+      "First frames for social video"
+    ]
+  },
+  "not_for": {
+    "zh": [
+      "需要真人照片抠图的封面",
+      "低调极简的品牌视觉"
+    ],
+    "en": [
+      "Thumbnails that need a real photo cut-out",
+      "Quiet",
+      "minimal brand visuals"
+    ]
+  },
+  "style_tags": [
+    "YouTube",
+    "Bold Type",
+    "Sticker Outline",
+    "Illustrated"
+  ],
+  "roles": [
+    {
+      "zh": "视频博主",
+      "en": "YouTuber"
+    },
+    {
+      "zh": "美食创作者",
+      "en": "Food creator"
+    },
+    {
+      "zh": "理财博主",
+      "en": "Finance creator"
+    }
+  ],
+  "says": [
+    {
+      "en": "Reproduce the showcase exactly as shipped, no changes",
+      "zh": "原样做出展示里的效果，不改任何内容"
+    },
+    {
+      "zh": "给我这期耳机测评做个封面，标题写「别急着买」",
+      "en": "Make a thumbnail for my headphone review that says DON'T BUY YET"
+    },
+    {
+      "zh": "做一张旅行视频封面：东京 5 天只花 3000 元",
+      "en": "Make a travel thumbnail: Tokyo for 5 days on $500"
+    },
+    {
+      "zh": "把理财那套改成紫色，标题改成「我还清了 8 万贷款」",
+      "en": "Turn the finance one purple and change the headline to I PAID OFF $80K"
+    }
+  ],
+  "styles": null,
+  "version": "1.0.0",
+  "updated": "2026-12-10",
+  "runs_on": [
+    "Claude Code",
+    "Codex",
+    "Cursor"
+  ],
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "duration_s": null,
+    "type": "image"
+  },
+  "variables": [],
+  "tier_if_approved": "free"
+}

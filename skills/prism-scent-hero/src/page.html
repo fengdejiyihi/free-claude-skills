@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<!--FONTS: instrument-serif-latin-400-normal.woff2, instrument-serif-latin-400-italic.woff2, inter-latin-500-normal.woff2, dm-mono-latin-400-normal.woff2-->
+<style>
+/*FONT_FACES*/
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pad:5vw;--serif:'Instrument Serif',serif;--small:clamp(10px,.81vw,14px)}
+body{color:var(--ink);background:var(--bg);font:500 14px Inter,sans-serif;overflow:hidden}
+main{position:relative;width:100vw;height:100dvh;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;touch-action:pan-y;cursor:grab}
+canvas:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:none;cursor:pointer;background:none;transition:background .2s,color .2s}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.capture *{transition:none!important}
+small,.mono,dt{font:400 var(--small) 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
+header,footer,.row,.actions,#logo,#hint,#type,.pick,.arrows{display:flex;align-items:center}
+header,footer{position:absolute;left:var(--pad);right:var(--pad);justify-content:space-between;pointer-events:none}
+header{top:4.7%;height:38px}
+#logo{gap:12px;font:400 clamp(26px,2.4vw,42px)/1 var(--serif);letter-spacing:-.035em}
+#logo svg{width:1.07em;height:1.07em}
+#edition{display:flex;align-items:center;gap:18px}
+#edition:before{content:'';width:50px;height:1px;background:currentColor}
+#collection{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.21em}
+article{position:absolute;left:var(--pad);top:50%;transform:translateY(-50%);width:33vw}
+#type{gap:15px;color:var(--accent)}
+#type:before{content:'';background:currentColor;width:32px;height:1px}
+h1{font:400 min(9vw,15vh)/.88 var(--serif);letter-spacing:-.048em;margin:3.5vh 0 5.2vh}
+em{display:block;margin-left:.52em;color:var(--accent);font-weight:400}
+dl{display:grid;grid-template-columns:6.6em 1fr;align-items:baseline;row-gap:1.22vh;font-size:clamp(13px,1.06vw,18px)}
+dt{color:var(--accent)}
+.actions{margin-top:5vh;gap:1.65vw}
+#open{background:var(--ink);color:var(--paper);border-radius:60px;padding:0 1.9em;display:flex;align-items:center;gap:2em;height:clamp(44px,6.6vh,62px)}
+#open:hover{background:var(--accent)}
+#open svg,.arrows svg{width:22px;height:16px}
+#value{font-size:clamp(13px,1vw,18px);white-space:nowrap}
+#value i{margin:0 .8em;opacity:.5;font-style:normal}
+nav{position:absolute;right:var(--pad);top:50%;transform:translateY(-50%);width:14.4vw;min-width:150px}
+.pick{width:100%;gap:1vw;font:400 clamp(18px,1.65vw,36px) var(--serif);letter-spacing:-.01em;padding:2.25vh 0;border-bottom:1px solid color-mix(in srgb,currentColor 26%,transparent);text-align:left}
+.pick:first-child{border-top:1px solid color-mix(in srgb,currentColor 26%,transparent)}
+.pick[aria-pressed=true],.pick:hover{color:var(--accent)}
+.pick[aria-pressed=true] span{font-style:italic}
+.pick:after{content:'';width:7px;height:7px;transform:rotate(45deg);margin-left:auto}
+.pick[aria-pressed=true]:after{background:currentColor}
+footer{bottom:4.7%}
+.arrows{gap:10px;pointer-events:auto}
+.arrows button,dialog button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid currentColor}
+.arrows button:hover,dialog button:hover{color:var(--bg);background:var(--ink)}
+#prev svg{transform:rotate(180deg)}
+#hint{gap:13px}
+#hint svg{width:40px;height:19px}
+#counter{display:flex;gap:12px;align-items:center;margin-right:14px}
+#counter:after{content:'';order:1;background:var(--ink);width:44px;height:1px}
+#counter span{order:2}
+dialog{margin:auto;width:min(450px,90vw);padding:36px;border:0;background:var(--paper);color:var(--ink);border-radius:4px}
+dialog::backdrop{background:#24171155;backdrop-filter:blur(8px)}
+dialog button{margin-left:auto;width:38px;height:38px;font-size:20px}
+h2{font:400 52px/1 var(--serif);margin:18px 0}p{line-height:1.8}
+@media(max-width:760px),(max-aspect-ratio:6/5){
+:root{--pad:6vw;--small:10px}
+header{top:2%;height:34px}
+#collection,#hint,#counter,#edition:before{display:none}
+nav{top:51%;left:var(--pad);right:var(--pad);width:auto;display:flex;justify-content:space-between;gap:4vw}
+.pick,.pick:first-child{border-top:none;font:400 clamp(16px,4.6vw,24px) var(--serif);padding:11px 0;justify-content:center;gap:5px}
+.pick[aria-pressed=true]{border-color:currentColor}
+.pick small{font-size:9px;letter-spacing:0}
+.pick:after{display:none}
+article{top:58%;width:88vw;transform:none}
+h1{font-size:min(15vw,8vh);margin:1.8vh 0 3.5vh;line-height:1}
+em{display:inline;margin-left:.13em}
+dl{row-gap:.9vh;font-size:14px}
+.actions{margin-top:4.6vh;gap:6vw}
+#open{height:48px}
+footer{bottom:auto;top:27.5%;transform:translateY(-50%)}
+.arrows{width:100%;justify-content:space-between;pointer-events:none}
+.arrows button{pointer-events:auto;width:36px;height:36px}
+}
+@media(max-height:680px){.actions{margin-top:2vh}h1{margin:1.4vh 0 2vh}dl{font-size:12px}#open{height:39px}header{top:2%}}
+@media(max-height:680px) and (min-width:761px) and (min-aspect-ratio:6/5){footer{bottom:2%}}
+@media(max-height:535px){body{overflow-y:auto}main{min-height:535px}canvas{height:100dvh}header{top:8px}article{top:max(270px,57vh)}nav{top:max(230px,49vh)}footer{top:27.5vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+<div id="logo"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2 20 20 2 38 20 20 38Z M9 20 20 2 31 20 20 38Z M16 20 20 2 24 20 20 38Z M2 20H38"/></svg><span id="brand"></span></div>
+<small id="collection"></small><small id="edition"></small>
+</header>
+<article>
+<small id="type"></small>
+<div id="copy"><h1 aria-live="polite"><span id="first"></span> <em id="last"></em></h1>
+<dl></dl></div>
+<div class="actions"><button id="open"><span id="cta"></span><svg viewBox="0 0 24 16" fill="none" stroke="currentColor"><path d="M1 8h21m-7-7 7 7-7 7"/></svg></button><div id="value"></div></div>
+</article>
+<nav></nav>
+<footer>
+<small id="hint"><svg viewBox="0 0 42 20" fill="none" stroke="currentColor"><path d="M12 4C-3 6-3 14 21 14S45 6 30 4M16 9l5 5-5 5"/></svg></small>
+<div class="arrows"><small id="counter"></small><button id="prev"></button><button id="next"></button></div>
+</footer>
+</main>
+<dialog aria-labelledby="name"><form method="dialog"><button>×</button></form><small id="storyType"></small><h2 id="name"></h2><p></p></dialog>
+<script type="application/json" id="config">{{CONFIG}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

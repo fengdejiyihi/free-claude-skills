@@ -9,6 +9,8 @@
   <a href="https://relay.dreamcavy.com/en/skills/deck-kids-lesson?ref=github"><img src="https://relay.dreamcavy.com/media/skills/e7d1f5d6b9dc2ea65889a9c2d09a7fc1585ef706c86d1232ca22bdfeba5a8abc.webp" width="32%" alt="deck-kids-lesson"></a>
 </p>
 
+<p align="center">These 18 are free. The full library of 400+ Skills is at <a href="https://relay.dreamcavy.com/en?ref=github">relay.dreamcavy.com</a>, 50% off until Dec 26.</p>
+
 <p align="center">
   <a href="https://relay.dreamcavy.com/en?ref=github"><img src="https://img.shields.io/badge/See_every_demo-relay.dreamcavy.com-111?style=for-the-badge" alt="See every demo"></a>
   <a href="https://relay.dreamcavy.com/zh?ref=github"><img src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87%E7%AB%99-%E7%9C%8B%E6%BC%94%E7%A4%BA-111?style=for-the-badge" alt="中文站"></a>

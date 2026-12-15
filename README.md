@@ -1,5 +1,7 @@
 # Free Claude Skills: videos, websites, slide decks and images
 
+**English** | [简体中文](README.zh-CN.md)
+
 18 free Agent Skills that make **finished work**, not snippets: short films, multi-page websites, editable slide decks and image sets. Each folder is a working `SKILL.md` for Claude Code, Codex, Cursor and other agents.
 
 Watch every demo and browse 400+ more Skills at **[relay.dreamcavy.com](https://relay.dreamcavy.com/en?ref=github)**.
@@ -69,4 +71,4 @@ Read relay.dreamcavy.com/skills/<slug> and follow the instructions to install th
 
 These are the free ones. The full library has 400+ Skills for films, sites, decks and images, with demo videos and all showcase assets: [relay.dreamcavy.com](https://relay.dreamcavy.com/en?ref=github).
 
-Each Skill folder carries its own LICENSE file.
+Each Skill folder carries its own license notes in a LICENSE or NOTICE file.

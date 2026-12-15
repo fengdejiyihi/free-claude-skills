@@ -1,0 +1,24 @@
+{
+  "name": "dreamcavy-skills",
+  "owner": {
+    "name": "DreamCavy",
+    "url": "https://relay.dreamcavy.com/en"
+  },
+  "description": "Free Agent Skills that make finished videos, websites, slide decks and images.",
+  "plugins": [
+    {
+      "name": "free-creative-skills",
+      "source": "./",
+      "description": "18 free Skills for short films, multi-page websites, editable slide decks and image sets.",
+      "category": "creative",
+      "homepage": "https://relay.dreamcavy.com/en",
+      "keywords": [
+        "video",
+        "website",
+        "slides",
+        "images",
+        "design"
+      ]
+    }
+  ]
+}
